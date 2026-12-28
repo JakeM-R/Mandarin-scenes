@@ -26,3 +26,11 @@ Same files and same rules for showing them as Li Ming. What differs, in the play
 - **Lining up the desk:** its back edge is at 1180 of 1688 in `bg3.jpg` and crosses her 345px down her 455px picture, so `--by = min(0, H - tilt - ((455-345)*k - 16) - bh*1180/1688)`. Leave out Li Ming's lower limit (`H-bh`): with a tall answer panel it would pull the desk away from her. The panel covers the gap.
 - `#floor` starts lower than his (650px tall, not 704), so the desk front shows.
 - `bg3.jpg` has the desk in it but not the plant. No window frames picture is needed unless planes fly past.
+
+## Lesson 3's voice
+
+The desk woman is `zf_099`. `voice/rec3.py` recorded her; `voice/alt.py` made the better take of 没关系. Clips ending `-f` are 1.55 times normal speed, on purpose.
+
+## The room's chosen style
+
+`room/style/` holds the "Painted film" samples: one corner of the room with four window views, and the scripts that painted them (`st2.py` is the modern version Jake chose). They are still pictures. The live room doesn't look like this yet.

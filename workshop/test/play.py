@@ -56,5 +56,5 @@ def go(p,les,seed,err=0,size=(390,844),fast=8,country='au',shots=None,limit=200,
     st=g.evaluate("localStorage.getItem('scene')");b.close();return st
 if __name__=='__main__':
     with sync_playwright() as p:
-        go(p,'01',1);go(p,'01',2,.35,(375,667))
-        go(p,'02',3,shots='L2');go(p,'02',4,.35,(375,620),country='id');go(p,'02',5,.2,(430,932),country='us',name='Bartholomew');go(p,'02',6,.5,country='nl')
+        for a in [('01',1),('01',2,.35,(375,667)),('02',3),('02',4,.35,(375,620),8,'id'),('03',5),('03',6,.35,(375,667),8,'nz'),('03',7,.5,(430,932),8,'us'),('03',8,.1)]:
+            if len(sys.argv)<2 or a[0] in sys.argv[1:]:go(p,*a)

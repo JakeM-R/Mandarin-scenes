@@ -37,6 +37,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 #cam,#dusk{position:absolute;inset:0;overflow:hidden}
 #pan{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(-50%,var(--by,0px)) scale(var(--z,1));transition:transform .7s cubic-bezier(.3,0,.2,1)}
 #pan.on{transition:transform 3s cubic-bezier(.35,0,.3,1)}
+#desk{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(-50%,var(--by,0px));transition:transform .7s cubic-bezier(.3,0,.2,1);pointer-events:none}#desk img{display:block;width:100%;height:100%}
 #bg,#frm{position:absolute;left:0;top:0;width:100%;height:auto}#sky,#hall{position:absolute;inset:0}
 .wk{position:absolute;left:0;overflow:hidden;will-change:transform}.wk div{width:1200%;height:100%;background-size:100% 100%;animation:st 1.12s steps(12) infinite;will-change:transform}@keyframes st{to{transform:translateX(-100%)}}
 .wk.rf{opacity:.2}
@@ -45,7 +46,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 #li{position:absolute;left:50%;bottom:-46px;width:390px;height:455px;margin-left:-195px;transform-origin:50% 100%;transform:translate(var(--x),calc(var(--t)*-1)) scale(var(--k));transition:transform .7s cubic-bezier(.3,0,.2,1)}
 #li.walk{transition-duration:1.7s;transition-timing-function:cubic-bezier(.3,0,.4,1)}
 #li.off{transform:translate(430px,calc(var(--t)*-1)) scale(var(--k))}
-#li.lean{transform:translate(var(--x),calc(var(--t)*-1)) scale(calc(var(--k)*1.08))}
+#li.lean{transform:translate(var(--x),calc(var(--t)*-1)) scale(calc(var(--k)*var(--lean,1.08)))}
 #li.walk #br{animation:wk .46s ease-in-out infinite}
 @keyframes wk{50%{transform:translateY(-7px)}}
 #br{position:absolute;inset:0;transform-origin:50% 100%;animation:br 4.6s ease-in-out infinite}
@@ -133,7 +134,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 <body>
 <div id="app">
 <div id="cam"><div id="pan"><img id="bg" alt=""><div id="sky"></div><img id="frm" alt="" hidden><div id="hall"></div></div><div id="dusk"></div>
-<div id="li" class="off"><div id="br"><img src="a/body.png" alt="Li Ming, in a navy jacket and red scarf" style="left:0;top:0;width:390px;height:455px"><img class="e" id="e1" src="a/eyes1.png" alt=""><img class="e" id="e4" src="a/eyes4.png" alt=""><img class="e" id="e5" src="a/eyes5.png" alt=""><img class="m" id="m2" src="a/mouth2.png" alt=""><img class="m" id="m3" src="a/mouth3.png" alt=""><img class="m" id="m4" src="a/mouth4.png" alt=""><img class="m" id="m5" src="a/mouth5.png" alt=""></div></div><div id="floor"></div></div>
+<div id="li" class="off" data-p><div id="br"><img src="a/body.png" alt="Li Ming, in a navy jacket and red scarf" style="left:0;top:0;width:390px;height:455px"><img class="e" id="e1" src="a/eyes1.png" alt=""><img class="e" id="e4" src="a/eyes4.png" alt=""><img class="e" id="e5" src="a/eyes5.png" alt=""><img class="m" id="m2" src="a/mouth2.png" alt=""><img class="m" id="m3" src="a/mouth3.png" alt=""><img class="m" id="m4" src="a/mouth4.png" alt=""><img class="m" id="m5" src="a/mouth5.png" alt=""></div></div><div id="desk" hidden><img alt=""></div><div id="floor"></div></div>
 <div id="ttl"></div>
 <button id="bub" class="gone"></button>
 <div id="me"></div>
@@ -143,6 +144,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 <script src="countries.js"></script>
 <script src="lesson01.js"></script>
 <script src="lesson02.js"></script>
+<script src="lesson03.js"></script>
 <script>
 {
 const ALL=Object.keys(LESSONS).sort(),ask=new URLSearchParams(location.search).get('l'),ID=LESSONS[ask]?ask:'01',NEXT=ALL[ALL.indexOf(ID)+1],$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)');
@@ -164,6 +166,9 @@ if(RAW.country)for(const [i,en,z,p,mc,mk,the] of COUNTRIES){const e=(the?'the ':
 const bind=()=>{if(!RAW.country)return RAW;const c=nation(S.country),[g,h]=['us','gb','ca'].filter(i=>i!=S.country).sort(()=>Math.random()-.5).map(nation);let t=JSON.stringify(RAW);
   for(const[k,v]of[['C',c],['G',g],['H',h]])t=t.replaceAll(`{${k}}`,v.z).replaceAll(`{${k.toLowerCase()}}`,v.id).replaceAll(`{${k}E}`,v.e).replaceAll(`{${k}S}`,v.s);return JSON.parse(t)};
 let L=RAW;
+// who's in front of you: Li Ming, unless the lesson says someone else
+const WHO={under:46,...RAW.who},he=WHO.she?t=>t.replace(/\bhis\b/g,'her').replace(/\bhim\b/g,'her').replace(/\bHe\b/g,'She').replace(/\bhe\b/g,'she'):t=>t;
+if(RAW.who){const l=$('li'),px=(e,[x,y,w,h])=>Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});l.style.bottom=-WHO.under+'px';l.querySelectorAll('img').forEach(e=>{e.src=e.getAttribute('src').replace('a/','a/'+WHO.img);if(e.className=='e')px(e,WHO.e);if(e.className=='m')px(e,WHO.m)});l.querySelector('img').alt=WHO.alt;$('app').style.setProperty('--lean',WHO.lean);$('desk').hidden=false;$('desk').firstChild.src='a/'+WHO.desk;$('floor').style.height='650px'}
 document.title=`Lesson ${ID}: ${RAW.title}`;$('bg').src='a/'+RAW.bg;$('bg').alt=RAW.bgAlt;if(RAW.frames){$('frm').src='a/'+RAW.frames;$('frm').hidden=false}
 if(RAW.glass){const m=`url(a/${RAW.glass}) 0 0/100% auto no-repeat`;$('sky').style.webkitMask=m;$('sky').style.mask=m}if(RAW.origin)$('pan').style.transformOrigin=RAW.origin;
 const rnd=a=>a[Math.floor(Math.random()*a.length)],mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
@@ -188,7 +193,7 @@ const guard=id=>{if(id!==run)throw new Gone()};
 const sleep=(ms,id=run)=>new Promise((r,j)=>setTimeout(()=>id===run?r():j(new Gone()),ms/(window.__fast||1)));
 let tok=0;const hush=()=>{tok++;A.onended=A.onerror=null;A.pause();playing=0;face.mouth=0;draw()};
 const play=(f,slow)=>new Promise(res=>{hush();const me=tok,id=run,c=L.clips[f];let done=false;const end=()=>{if(done||me!==tok)return;done=true;playing=0;face.mouth=0;draw();A.onended=A.onerror=null;res()};
-A.onended=end;A.onerror=()=>{if(url[f]&&me===tok){for(const k in url)delete url[k];A.src='a/'+f+'.mp3';A.play().catch(()=>setTimeout(end,900))}else end()};A.src=url[f]||'a/'+f+'.mp3';A.preservesPitch=A.webkitPreservesPitch=true;A.playbackRate=(slow||(c&&S.speed=='Slow'&&!f.endsWith('-s'))?.86:1)*(window.__fast||1);
+A.onended=end;A.onerror=()=>{if(url[f]&&me===tok){for(const k in url)delete url[k];A.src='a/'+f+'.mp3';A.play().catch(()=>setTimeout(end,900))}else end()};A.src=url[f]||'a/'+f+'.mp3';A.preservesPitch=A.webkitPreservesPitch=true;A.playbackRate=(slow||(c&&S.speed=='Slow'&&!/-[sf]$/.test(f))?.86:1)*(window.__fast||1);
 if(c)playing=1;const p=A.play();p&&p.catch(e=>{if(e.name!='NotSupportedError'&&e.name!='AbortError')setTimeout(end,900)});
 const tick=()=>{if(done||me!==tok)return;if(id!==run)return hush();if(c){const q=+c.m[Math.floor(A.currentTime/.08)]||0;if(q!==face.mouth){face.mouth=q;draw()}}requestAnimationFrame(tick)};tick()});
 const say=async(list,m='wait',slow)=>{const id=run;mood(m);for(const f of list){await play(slow&&L.clips[f+'-s']?f+'-s':f,slow);guard(id);await sleep(260)}};
@@ -200,8 +205,8 @@ const root=(k,v)=>app.style.setProperty(k,v);
 const sa=()=>(parseFloat(getComputedStyle($('top')).paddingTop)||4)-4;
 const fit=(force)=>{const W0=app.clientWidth,H=app.clientHeight,h=pg.hidden&&me.childElementCount?me.offsetHeight:0,k=Math.min(.66,Math.max(.47,(H-440-sa())/455));
   const want=h?Math.floor(h/24)*24:0;if(force||want<tilt&&tilt-want>56||want>tilt||h<tilt)tilt=want;
-  const bh=(W0+150)*1688/780,by=Math.min(0,Math.max(H-bh,H-tilt-k*455*.44-bh*.525));$('floor').style.transitionDelay=h?'0s':'0s,.45s';$('floor').style.opacity=h?1:0;root('--k',k);root('--t',tilt+'px');root('--by',by+'px');
-  const head=tilt-46+k*455+6;root('--bb',Math.min(head,H-50-sa()-bub.offsetHeight)+'px');const room=Math.max(0,(W0-28-bub.offsetWidth)/2),bx=Math.max(-room,Math.min(room,PX));root('--bx',bx+'px');root('--tx',Math.max(-bub.offsetWidth/2+24,Math.min(bub.offsetWidth/2-24,PX-bx))+'px')};
+  const bh=(W0+150)*1688/780,by=WHO.desk?Math.min(0,H-tilt-((455-WHO.cross)*k-WHO.under)-bh*WHO.back):Math.min(0,Math.max(H-bh,H-tilt-k*455*.44-bh*.525));$('floor').style.transitionDelay=h?'0s':'0s,.45s';$('floor').style.opacity=h?1:0;root('--k',k);root('--t',tilt+'px');root('--by',by+'px');
+  const head=tilt-WHO.under+k*455+6;root('--bb',Math.min(head,H-50-sa()-bub.offsetHeight)+'px');const room=Math.max(0,(W0-28-bub.offsetWidth)/2),bx=Math.max(-room,Math.min(room,PX));root('--bx',bx+'px');root('--tx',Math.max(-bub.offsetWidth/2+24,Math.min(bub.offsetWidth/2-24,PX-bx))+'px')};
 addEventListener('resize',()=>fit(1));new ResizeObserver(()=>fit()).observe(me);new ResizeObserver(()=>fit()).observe(bub);
 const btn=(t,f,c='big')=>{const b=document.createElement('button');b.className=c;b.innerHTML=t;b.onclick=f;return b};
 const wait=f=>new Promise(r=>f(r));
@@ -215,18 +220,18 @@ const rate=()=>window.__fast||1;
 const ride=(e,a,b,ms)=>{const m=e.animate([{transform:a},{transform:b}],{duration:ms/rate(),fill:'both'});m.onfinish=()=>e.remove();return m};
 const walker=(kind,feet,delay=0)=>{if(still.matches)return;const id=run;setTimeout(()=>{if(id!==run)return;const u=$('pan').clientWidth/780,m=(feet-835)/1.64*u,z=2*m,W0=app.clientWidth,off=($('pan').clientWidth-W0)/2,right=kind!='coat';
   for(const rf of[1,0]){const e=el(`<div class="wk${rf?' rf':''}" style="width:${z}px;height:${z}px;top:${feet*u-(rf?0:z)}px"><div style="background-image:url(a/w-${kind}.png)"></div></div>`,$('hall'));const x=[off-z,off+W0].map(v=>`translateX(${v}px)${rf?' scaleY(-1)':''}`);if(!right)x.reverse();ride(e,x[0],x[1],(W0+z)/(1.22*m)*1000)}},delay/rate())};
-const jet=(o)=>{if(still.matches)return;const u=$('pan').clientWidth/780,w=o.w*u,e=el(`<svg class="jet" width="${w}" height="${w*.32}" viewBox="-4 0 204 64"><path d="M8 34Q3 30 14 28L150 26Q182 27 194 35Q188 42 160 43L40 42Q18 40 8 34ZM12 29L2 6H16L42 28ZM10 34L-3 29H8L30 34ZM110 38L58 57H72L138 39Z" fill="${o.c||'#262844'}"/><ellipse cx="97" cy="48" rx="10" ry="4.4" fill="${o.c||'#262844'}"/><path d="M36 33H168" stroke="#ffcf98" stroke-width="2.2" stroke-dasharray="2.4 4.2" opacity=".85"/><circle cx="100" cy="44" r="3.4" fill="#ff6a55"/></svg>`,$('sky'));const f=o.from.map(v=>v*u),t=o.to.map(v=>v*u);const g=(p,a)=>`translate(${p[0]}px,${p[1]}px) rotate(${a}deg)`;ride(e,g(f,o.a||0),g(t,o.a||0),o.ms)};
+const jet=(o)=>{if(!o)return;if(still.matches)return;const u=$('pan').clientWidth/780,w=o.w*u,e=el(`<svg class="jet" width="${w}" height="${w*.32}" viewBox="-4 0 204 64"><path d="M8 34Q3 30 14 28L150 26Q182 27 194 35Q188 42 160 43L40 42Q18 40 8 34ZM12 29L2 6H16L42 28ZM10 34L-3 29H8L30 34ZM110 38L58 57H72L138 39Z" fill="${o.c||'#262844'}"/><ellipse cx="97" cy="48" rx="10" ry="4.4" fill="${o.c||'#262844'}"/><path d="M36 33H168" stroke="#ffcf98" stroke-width="2.2" stroke-dasharray="2.4 4.2" opacity=".85"/><circle cx="100" cy="44" r="3.4" fill="#ff6a55"/></svg>`,$('sky'));const f=o.from.map(v=>v*u),t=o.to.map(v=>v*u);const g=(p,a)=>`translate(${p[0]}px,${p[1]}px) rotate(${a}deg)${o.flip?' scaleX(-1)':''}`;ride(e,g(f,o.a||0),g(t,o.a||0),o.ms)};
 const SKY=RAW.sky;
 const scenery=list=>list.forEach(([k,a,d])=>k=='jet'?jet(SKY[a]):walker(k,a,d));
 // between parts you both walk on, so the place comes closer
 const walkOn=(p,go)=>{const n=$('pan');n.classList.toggle('on',!!go);root('--z',1+p*(RAW.dolly||0));if(go)setTimeout(()=>n.classList.remove('on'),3000/rate())};
 const segs=(p,f)=>{$('segs').innerHTML=$('segs').innerHTML||L.parts.map(()=>'<i><b></b></i>').join('');[...$('segs').children].forEach((s,i)=>s.firstChild.style.width=(i<p?100:i==p?f*100:0)+'%')};
 const tick='<svg width="23" height="23" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14l5.5 5.5L21.5 7.5"/></svg>';
-const clip=c=>c=='name!'?(S.call||'hi2'):c=='end!'?(S.call||'end'):c;
+const clip=c=>c=='name!'?(WHO.voice||'')+(S.call||'hi2'):c=='end!'?(S.call||'end'):c;
 const said=c=>L.says[c.replace(/-s$/,'')]||(c.startsWith('n-')?`Good! Hello, ${S.name}!`:c.startsWith('q-')?`You’re called ${S.name}, right?`:'');
 const Nm=s=>s.replace('{N}',S.name);
 const line=(who,t,en)=>`<div class="ln"><span>${who}</span><span>${W(t)}<em>${esc(en)}</em></span></div>`;
-const nice=t=>t.replace(/^(不是|是)(?=我)/,'$1，').replace(/(王兰|李明)(是吗)/,'$1，$2').replace(/(.)(你呢)$/,'$1，$2').replace(/^(.*(吗|呢|什么|什么名字|哪国人))$/,'$1？');
+const nice=t=>t.replace(/^(不是|是|对不起|谢谢你?)(?=[我请再说])/,'$1，').replace(/(王兰|李明)(是吗)/,'$1，$2').replace(/(.)(你呢)$/,'$1，$2').replace(/^(.*(吗|呢|什么|什么名字|哪国人))$/,'$1？');
 const zhed=t=>esc(Nm(t)).replace(/[\u4e00-\u9fff]+/g,z=>`<span class="zh" lang="zh">${z}</span>`);
 // ---------- words
 const cutup=t=>{const o=[];let i=0;while(i<t.length){const k=[5,4,3,2,1].map(n=>t.slice(i,i+n)).find(x=>x=='{N}'||L.py[x]);if(k){o.push({z:k,p:''});i+=k.length}else{if(o.length)o[o.length-1].p+=t[i];i++}}return o};
@@ -240,7 +245,7 @@ const wd=(z,o)=>`<span class="wd">${word(z,o)}</span>`;
 let last=null;
 const bubble=(c,o={})=>{const t=L.clips[c].t,w=cutup(t);last={c,o};bub.className='';
   bub.innerHTML=o.hide?'<div id="dots"><i></i><i></i><i></i></div>':`<div class="ws">${w.map((x,i)=>wd(x.z,{p:x.p,g:o.g&&o.g[i],t:o.tone&&tones(x.z,w[i+1]&&w[i+1].z)})).join('')}</div>`+(o.g?'':`<div class="en">${esc(said(c))}</div>`);
-  bub.setAttribute('aria-label',o.hide?'Hear him again':`${t} ${said(c)}. Hear it again`);fit()};
+  bub.setAttribute('aria-label',o.hide?he('Hear him again'):`${t} ${said(c)}. Hear it again`);fit()};
 const speak=async(c,o={})=>{c=clip(c);const id=run;bubble(c,o);mood(o.m||'wait');bub.classList.add('talk');const w=[...bub.querySelectorAll('.wd')],n=cutup(L.clips[c].t).map(x=>x.z.length),tot=n.reduce((a,b)=>a+b,0)||1;
   const my=tok+1;const lit=()=>{if(id!==run||tok!==my)return;const f=A.duration?A.currentTime/A.duration:0;let s=0;w.forEach((e,i)=>{if(f>=s/tot*.92)e.classList.add('lit');s+=n[i]});requestAnimationFrame(lit)};
   const p=play(c,o.slow);requestAnimationFrame(lit);await p;guard(id);bub.classList.remove('talk');await sleep(180)};
@@ -269,7 +274,7 @@ const free=(q)=>wait(done=>{const id=run;let t0=performance.now(),ms=null,help=0
   const tiles=()=>{const m=el('<div class="ws mine"></div>',me),box=el('<div class="tiles"></div>',me),pick=[],B={},go=btn('That’s what I said',()=>{const k=pick.map(i=>q.tiles[i]);done({k:k.join(''),l:k,ms,help,m})},'go');
     const p=()=>{m.innerHTML='';pick.forEach((i,n)=>m.append(btn(word(q.tiles[i]),()=>{pick.splice(n,1);p()},'wd')));if(!pick.length)m.innerHTML='<span class="gap"></span>';for(const i in B)B[i].classList.toggle('used',pick.includes(+i));go.disabled=!pick.length};
     mix(q.tiles.map((z,i)=>[z,i])).forEach(([z,i])=>{B[i]=btn(wd(z),()=>{if(!pick.includes(i)){pick.push(i);p()}},'tile');box.append(B[i])});me.append(go);p()};
-  const pk=()=>{if(q.peek)me.append(btn('Show me his words',e=>{help++;e.currentTarget.remove();bubble(last.c)},'sm'))};
+  const pk=()=>{if(q.peek)me.append(btn(he('Show me his words'),e=>{help++;e.currentTarget.remove();bubble(last.c)},'sm'))};
   me.append(btn('I’ve said it',show,'go'));pk()});
 // first miss: what your words meant. second: how it starts. third: the answer
 const COUNT=['','One word','Two words','Three words'];
@@ -283,7 +288,7 @@ async function step(q){
   if(q.k=='ear'){q.r=mix(q.r);note(zhed(q.n));const pips=el(`<div class="pips">${q.r.map(()=>'<i></i>').join('')}</div>`,me),pair=el('<div class="pair"></div>',me);let pick;const b=q.o.map((t,i)=>btn(esc(t),()=>pick&&pick(i),''));pair.append(...b);hideBub();await sleep(500);
     for(let n=0;n<q.r.length;n++){const [c,a]=q.r[n];for(;;){const got=wait(r=>pick=r);speak(c,{hide:1}).catch(()=>{});const x=await got;pick=null;guard(id);quiet();b.forEach(e=>e.className='');
         if(x==a){b[x].className='yes';pips.children[n].className='d';note('Right.','ok');mood('happy');await chime('ok');guard(id);bubble(c);await beat(1500);b[x].className='';note(zhed(q.n));mood('wait');break}
-        b[x].className='nah';note('No. Here’s what he said.','no');await chime('no');guard(id);await speak(c);await beat(1500);b[x].className='';note(zhed(q.n))}}
+        b[x].className='nah';note(he('No. Here’s what he said.'),'no');await chime('no');guard(id);await speak(c);await beat(1500);b[x].className='';note(zhed(q.n))}}
     return true}
   if(q.k=='free'){hideBub();for(let miss=0;;miss++){clear();if(miss)note(nudge(miss,q.why,q.ok[0],q.tiles),'no');else note(zhed(q.n));
       const a=await free({...q});guard(id);if(q.ok.includes(a.k)){await right(q,a.m,miss?'':EN2(a.l));return !miss}
@@ -301,7 +306,7 @@ const arrive=async()=>{scenery(L.scene.arrive);for(const [i,[t,ms]] of L.arrive.
 const title=async(t)=>{$('ttl').textContent=t;$('ttl').classList.add('on');await sleep(1500);$('ttl').classList.remove('on')};
 async function start(p0=0){
   stop();L=window.__L=bind();const id=run;pg.hidden=true;$('top').hidden=false;clear();hideBub();$('li').classList.add('off');segs(p0,0);$('dusk').style.opacity=p0*L.dusk;walkOn(p0);$('hall').innerHTML=$('sky').innerHTML='';fit(1);
-  try{play('noise');await ready;if(L.country)await Promise.all([...'cgh'].flatMap(k=>L[k]).map(load));let first=true;
+  try{play('noise');await ready;if(L.country)await Promise.all([...'cgh'].flatMap(k=>L[k]||[]).map(load));let first=true;
     for(let p=p0;p<L.parts.length;p++){const P=L.parts[p];Q.at=p;save();segs(p,0);
       if(!first){clear();hideBub();mood('wait');scenery(L.scene.cut[p]);$('dusk').style.opacity=p*L.dusk;walkOn(p,1);if(P.meet){$('li').classList.add('walk','off');await sleep(1500);$('li').classList.remove('walk')}else await sleep(1100)}
       if(P.meet){await meet(P);return}
@@ -323,7 +328,7 @@ async function turn(t,w,log){
   const id=run;if(t.alt&&w.sure&&!w.wang)t={...t,...t.alt,ask:[['q'+S.call.slice(1)]]};let vk=t.v?(t.wrong&&w.wang?t.wrong:rnd(Object.keys(t.v).filter(k=>k!=t.wrong&&!t.v[k].later))):null,v=vk&&t.v[vk],cur=rnd((v||t).ask),miss=0,why='';const rec={part:t.part,id:t.id,help:0,ms:null,ok:null,tries:0,ask:cur,good:(v||t).good[0]};log.push(rec);
   clear();hideBub();if(t.noise){mood('lean');note('A plane goes over.');jet(SKY.low);await play('noise');guard(id);clear()}
   await sleep(250);if(cur.length)await speak(cur[0],{hide:1,m:t.noise?'lean':'wait'});
-  for(;;){const good=(v||t).good;clear();note(miss?why:esc(t.task),miss?'no':'');const a=await free({tiles:t.tiles,peek:cur.length});guard(id);
+  for(;;){const good=(v||t).good;clear();note(miss?why:esc(t.task),miss?'no':'');const a=await free({tiles:(v&&v.tiles)||t.tiles,peek:cur.length});guard(id);
     const r=look(t,vk,a.k),en=EN2(a.l);rec.tries++;rec.help+=a.help;rec.ms??=a.ms;if(rec.ok==null){rec.ok=r.ok?1:0;rec.you=nice(a.k)}
     if(r.knows)w.knows=1;if(r.wang)w.wang=1;else if(r.ok&&t.id=='check')w.wang=0;
     let heard=r.any?rnd(r.any):(r.say||[]).slice(0,r.asked&&r.say.length>1?-1:9);if(r.slow||r.end||r.ok&&r.noise&&w.noise)heard=[];if(r.tease&&w.tease)heard=['tease1','tease2'];if(r.ok&&t.id=='hello'&&w.tells){heard=['iam'];w.knows=1}
@@ -332,15 +337,15 @@ async function turn(t,w,log){
       for(const c of heard){await speak(c,{hide:1,m:c=='tease1'?'puzzled':'happy'});await sleep(c=='tease1'?1000:300)}if(heard.length)await beat(900);
       if(!r.then)return;vk=r.then;v=t.v[vk];cur=rnd(v.ask);miss=0;clear();await speak(cur[0],{hide:1});continue}
     a.m.classList.add('no');const what=L.why[a.k]||(L.en[a.k]?`You said “${esc(en)}”`+(/[?…!]$/.test(en)?'':'.'):fault(a.k,good));if(rec.tries==1&&!L.en[a.k])rec.why=what;
-    if(r.next){mood(r.mood||'happy');note(r.wang?(r.end?L.txt.still:L.txt.believes):`${what} He’s told you anyway.`,'no');await chime('no');guard(id);for(const c of heard)await speak(c,{m:'happy'});me.append(btn('Carry on',()=>{},'go'));await wait(z=>me.querySelector('.go').onclick=z);guard(id);return}
+    if(r.next){mood(r.mood||'happy');note(r.wang?(r.end?L.txt.still:L.txt.believes):`${what} ${he('He')}’s told you anyway.`,'no');await chime('no');guard(id);for(const c of heard)await speak(c,{m:'happy'});me.append(btn('Carry on',()=>{},'go'));await wait(z=>me.querySelector('.go').onclick=z);guard(id);return}
     miss++;mood('puzzled');note(what,'no');await chime('no');guard(id);for(const c of heard){await speak(c,{hide:1,m:r.mood||'wait'});await sleep(500)}
     if(r.then){vk=r.then;v=t.v[vk]}if(r.asked)cur=[r.say[r.say.length-1]];
-    const g=(v||t).good[0];why=nudge(miss,what,g,t.tiles);if(cur.length)await speak(cur[0],{slow:r.slow,hide:miss<3})}}
+    const g=(v||t).good[0];why=nudge(miss,what,g,(v&&v.tiles)||t.tiles);if(cur.length)await speak(cur[0],{slow:r.slow,hide:miss<3})}}
 const pace=()=>{const a=S.runs.filter(x=>x.v==3&&(x.l||'01')==ID).map(x=>x.turns.map(t=>t.ms).filter(x=>x)).filter(x=>x.length).map(x=>x.reduce((p,q)=>p+q,0)/x.length/1000);if(!a.length)return'';const n=a[a.length-1].toFixed(1);return`<p class="mu">You took ${n} seconds to answer, on average${a.length>1?`. Your first time it was ${a[0].toFixed(1)}`:''}.</p>`};
 const results=(log,w)=>{const n=log.filter(x=>x.ok).length;
 page(`<h1>${w.wang?L.txt.wrong:L.txt.met}</h1><p>${n==log.length?'Every answer right first time.':`${n} of ${log.length} answers right first time.`} ${w.wang?L.txt.fix:''}</p>${pace()}<div id="go"></div><h2>What you said</h2><div id="rows"></div>`);
-const g=$('go'),m=L.parts.length-1,on=NEXT&&S.finished.includes(ID)&&!w.wang;if(on)g.append(btn(`On to Lesson ${NEXT}`,()=>location.href='lesson.html?l='+NEXT,'big go'));g.append(btn('Meet him again',()=>start(m),on?'big':'big go'),...[...new Set(log.filter(x=>!x.ok).map(x=>x.part))].slice(0,2).map(p=>btn(`Practise: ${L.parts[p].t}`,()=>start(p))),btn('Done',()=>{stop();home()}));
-log.forEach(x=>{const r=el('<div class="row"></div>',$('rows'));if(x.ask.length)el(line('He said',x.ask.map(c=>L.clips[c].t).join(''),x.ask.map(said).join(' ')),r);else el(`<p class="mu">${esc(L.txt.silent)}</p>`,r);
+const g=$('go'),m=L.parts.length-1,on=NEXT&&S.finished.includes(ID)&&!w.wang;if(on)g.append(btn(`On to Lesson ${NEXT}`,()=>location.href='lesson.html?l='+NEXT,'big go'));g.append(btn(he('Meet him again'),()=>start(m),on?'big':'big go'),...[...new Set(log.filter(x=>!x.ok).map(x=>x.part))].slice(0,2).map(p=>btn(`Practise: ${L.parts[p].t}`,()=>start(p))),btn('Done',()=>{stop();home()}));
+log.forEach(x=>{const r=el('<div class="row"></div>',$('rows'));if(x.ask.length)el(line(he('He said'),x.ask.map(c=>L.clips[c].t).join(''),x.ask.map(said).join(' ')),r);else el(`<p class="mu">${esc(L.txt.silent)}</p>`,r);
 el(line('You said',x.you,Nm(L.en[norm(x.you)]||x.why||'')),r);if(!x.ok)el(line('Better',x.good,Nm(L.en[norm(x.good)]||'')),r)})};
 // ---------- home
 const plane='<svg width="42" height="42" viewBox="0 0 48 48" fill="#ffd0a0" aria-hidden="true"><path d="M44 5c-2-2-6-1-9 2l-7 7L8 9 5 12l16 9-8 8-6-1-3 3 7 4 4 7 3-3-1-6 8-8 9 16 3-3-5-20 7-7c3-3 4-7 2-9z"/></svg>';
@@ -352,7 +357,7 @@ page(`<div><div class="hd">${L.icon||plane}<a class="back" href="./">Your room</
 <div class="set"><span>Show words as</span><div class="seg" data-k="words"><button>Characters</button><button>Pinyin</button><button>Both</button></div></div>
 <div class="set"><span>People speak</span><div class="seg" data-k="speed"><button>Slow</button><button>Natural</button></div></div><p class="mu" id="off" ${offline?'':'hidden'}>Saved on this phone. It works with no signal.</p>`);
 const n=$('name'),go=c=>{clearInterval(beep);start(c)};n.value=S.name;const cy=$('land');if(cy){cy.value=S.country||'';cy.onchange=()=>{S.country=cy.value||null;upd()}}const need=()=>!S.name||L.country&&!S.country;
-$('go').append(btn(Q.at?`Carry on: ${esc(L.parts[Q.at].t)}`:Q.done.length?'Start again':'Start the lesson',()=>go(Q.at),'big go'),btn('I know these words. Meet him now',()=>go(L.parts.length-1),'big'));
+$('go').append(btn(Q.at?`Carry on: ${esc(L.parts[Q.at].t)}`:Q.done.length?'Start again':'Start the lesson',()=>go(Q.at),'big go'),btn(he('I know these words. Meet him now'),()=>go(L.parts.length-1),'big'));
 L.parts.forEach((c,i)=>$('list').append(btn(`${esc(c.t)}<span>${Q.done.includes(i)?'Done':''}</span>`,()=>go(i),'')));
 const call=()=>{const c=$('call'),q=L.names[S.name.toLowerCase()];c.innerHTML='';if(!q){S.call=null;return}el(`<div class="set"><span>${esc(S.name)} can be said aloud as <span class="zh" lang="zh">${q[1]}</span> ${q[2]}. Let people call you that?</span><div class="seg"><button aria-pressed="${S.call===q[0]}">Yes</button><button aria-pressed="${S.call===false}">No</button></div></div>`,c).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{S.call=i?false:q[0];save();call()})};
 const upd=()=>{S.name=n.value.trim();save();$('card').classList.toggle('need',need());if(cy)cy.classList.toggle('no',!cy.value);pg.querySelectorAll('#go button,#list button').forEach(b=>b.disabled=need());call()};
