@@ -2,7 +2,7 @@
 
 Stand in front of someone in China and talk to them. Free Mandarin speaking practice that runs in the browser, works offline, and has no accounts, tracking or running cost.
 
-**Open it:** https://jakem-r.github.io/mandarin-scenes/
+**Open it:** https://jakem-r.github.io/Mandarin-scenes/
 
 On an iPhone, open that in Safari, then Share, then Add to Home Screen.
 
