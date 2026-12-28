@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mandarin Scenes</title>
+<meta name="description" content="Stand in front of someone in China and talk to them. Free Mandarin speaking practice.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mandarin Scenes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111420">
+<style>
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(fonts/outfit-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF}
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(fonts/outfit-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-21FF}
+@font-face{font-family:Outfit;font-weight:500;font-display:swap;src:url(fonts/outfit-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-display:swap;src:url(fonts/libre-baskerville-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-style:italic;font-display:swap;src:url(fonts/libre-baskerville-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif SC';font-display:swap;src:url(fonts/noto-serif-sc.woff2) format('woff2')}
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#111420;--ink:#f4e9e2;--dim:#c6bdc8;--warm:#ffd0a0;--line:rgba(255,214,170,.42);--hair:rgba(244,233,226,.2);--red:#e2483d;--ok:#b6dcb0;--no:#f5ad94;--paper:#f3eadb;--navy:#27305a;--t:0px;--k:.62;--x:0px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0b0d16;color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+[hidden]{display:none!important}
+p{margin:0}
+#app{position:relative;max-width:480px;height:100vh;height:100dvh;margin:auto;overflow:hidden;overflow:clip;isolation:isolate;background:var(--bg)}
+.zh{font-family:'Noto Serif SC','Songti SC',serif}
+h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+/* the hall fills the screen; the camera tilts to make room for your words */
+#cam,#dusk{position:absolute;inset:0;overflow:hidden}
+#pan{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(-50%,var(--by,0px));transition:transform .7s cubic-bezier(.3,0,.2,1)}
+#bg,#frm{position:absolute;left:0;top:0;width:100%;height:auto}#sky,#hall{position:absolute;inset:0}
+.wk{position:absolute;left:0;overflow:hidden;will-change:transform}.wk div{width:1200%;height:100%;background-size:100% 100%;animation:st 1.12s steps(12) infinite;will-change:transform}@keyframes st{to{transform:translateX(-100%)}}
+.wk.rf{opacity:.2}
+.jet{position:absolute;left:0;top:0}.jet circle{animation:bk 1.1s steps(1) infinite}@keyframes bk{50%{opacity:.1}}
+#dusk{background:#141a3c;opacity:0;transition:opacity 4s}
+#li{position:absolute;left:50%;bottom:-46px;width:390px;height:455px;margin-left:-195px;transform-origin:50% 100%;transform:translate(var(--x),calc(var(--t)*-1)) scale(var(--k));transition:transform .7s cubic-bezier(.3,0,.2,1)}
+#li.walk{transition-duration:1.7s;transition-timing-function:cubic-bezier(.3,0,.4,1)}
+#li.off{transform:translate(430px,calc(var(--t)*-1)) scale(var(--k))}
+#li.lean{transform:translate(var(--x),calc(var(--t)*-1)) scale(calc(var(--k)*1.08))}
+#li.walk #br{animation:wk .46s ease-in-out infinite}
+@keyframes wk{50%{transform:translateY(-7px)}}
+#br{position:absolute;inset:0;transform-origin:50% 100%;animation:br 4.6s ease-in-out infinite}
+@keyframes br{50%{transform:translateY(-1.5px) scale(1.004,1.008)}}
+#floor{position:absolute;left:0;right:0;bottom:-600px;height:704px;background:linear-gradient(rgba(14,17,29,0),rgba(14,17,29,.86) 78px,rgba(14,17,29,.97) 128px);opacity:0;transform:translateY(calc(var(--t)*-1));transition:transform .7s cubic-bezier(.3,0,.2,1),opacity .3s;pointer-events:none}
+#li img{position:absolute}
+.e,.m{opacity:0}
+.e{left:138px;top:71.5px;width:118.5px;height:80.5px}.m{left:167px;top:160.5px;width:68px;height:42px}
+#top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:6px;padding:calc(4px + var(--st)) 8px 0 20px}
+#segs{flex:1;display:flex;gap:5px}#segs i{flex:1;height:3px;border-radius:2px;background:rgba(244,233,226,.32);overflow:hidden}#segs b{display:block;height:100%;width:0;background:var(--ink);transition:width .5s}
+#leave{width:44px;height:44px;display:grid;place-items:center}
+/* a word: how it sounds, how it's written, what it means */
+.ws{display:flex;flex-wrap:wrap;gap:4px 14px}
+.wd{display:grid;justify-items:center;align-content:start;text-align:center}
+.wd b{font-weight:400;font-size:27px;line-height:1.3}.wd i{font-style:normal;font-size:15px;line-height:1.3}.wd em{font-style:normal;font-size:15px;line-height:1.35}
+.tn{display:flex;height:17px}.tn path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40}
+/* his words come from him */
+#bub{position:absolute;left:50%;bottom:0;max-width:calc(100% - 28px);width:max-content;background:var(--paper);color:var(--navy);border-radius:16px;padding:9px 18px 11px;text-align:left;transform:translate(calc(-50% + var(--bx,0px)),calc(var(--bb)*-1));transition:transform .7s cubic-bezier(.3,0,.2,1),opacity .18s}
+#bub::after{content:"";position:absolute;left:calc(50% + var(--tx,0px));top:100%;border:9px solid transparent;border-top:13px solid var(--paper);border-bottom:0;margin-left:-9px}
+#bub.gone{opacity:0;pointer-events:none}
+#bub .wd{transition:opacity .15s}#bub.talk .wd:not(.lit){opacity:.38}
+#bub .wd i{color:#5b5468}#bub .wd em{color:#8a3f2f}#bub .tn{color:#8a3f2f}
+#bub .en{font-size:15px;color:#5b5468;margin-top:2px}
+#dots{display:flex;gap:7px;padding:9px 4px 8px}#dots i{width:9px;height:9px;border-radius:50%;background:var(--navy);opacity:.45}#bub.talk #dots i{animation:dt .8s ease-in-out infinite}#dots i:nth-child(2){animation-delay:.12s!important}#dots i:nth-child(3){animation-delay:.24s!important}
+@keyframes dt{50%{transform:translateY(-6px);opacity:1}}
+/* your side: only as tall as what's in it */
+#me{isolation:isolate;position:absolute;left:0;right:0;bottom:0;padding:0 20px max(24px,calc(var(--sb) + 8px));display:grid;gap:14px;justify-items:center;text-align:center}
+#me>*{animation:up .28s ease-out .16s backwards}@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.note .zh{white-space:nowrap}
+.note{font-size:18px;line-height:1.38;max-width:31ch;text-wrap:balance}
+.note.ok,.mine.ok{color:var(--ok)}.note.no,.mine.no{color:var(--no)}
+.note svg{vertical-align:-5px;margin-right:7px}
+.mine{justify-content:center;min-height:62px;align-items:end;gap:6px 6px}
+.mine .wd{padding:4px 8px 5px;border-bottom:2px solid transparent;border-radius:4px 4px 0 0;min-width:46px;transition:color .2s,background .2s}
+.mine .todo{color:rgba(244,233,226,.66)}.mine .todo .tn{opacity:.7}
+.mine .now{border-color:var(--warm);color:var(--ink)}
+.mine .said{color:var(--warm)}.mine.ok .wd{color:var(--ok)}
+.mine .flip{background:rgba(255,208,160,.17);border-color:var(--warm);color:var(--warm);border-radius:8px}
+.mine .turn{animation:tu .34s ease-out}@keyframes tu{0%{transform:rotateX(90deg)}}
+.mine .gap{width:52px;height:56px;border-bottom:2px solid rgba(255,214,170,.55);border-radius:0}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{min-width:54px;min-height:56px;padding:3px 11px 5px;border-radius:9px;background:#262c45;color:var(--ink);box-shadow:0 2px 0 #0a0d18;transition:opacity .15s,transform .1s}
+.tile .wd b,.tile .zh{font-size:22px}.tile .wd i{font-size:14px}.tile .nm{font-size:19px}
+.tile:active{transform:translateY(2px);box-shadow:none}
+.tile.used{opacity:.16;pointer-events:none}
+.bad{animation:bad .34s}@keyframes bad{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.pair{display:flex;gap:10px;width:100%}.pair button{flex:1;min-height:60px;border-radius:12px;background:#262c45;box-shadow:0 2px 0 #0a0d18;font-size:17px;line-height:1.25;padding:8px}
+.pair button.yes{background:var(--ok);color:#152016}.pair button.nah{color:var(--no)}
+.pips{display:flex;gap:7px}.pips i{width:8px;height:8px;border-radius:50%;background:rgba(244,233,226,.3)}.pips .d{background:var(--ok)}
+.go{background:var(--warm);color:#241a22;font-weight:500;border-radius:26px;min-height:52px;padding:0 30px;font-size:17px}
+.go:disabled{opacity:.4}
+.sm{min-height:44px;font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.mu{color:var(--dim);font-size:15px}
+#me .go+.sm{margin-top:-8px}
+#ttl{position:absolute;left:24px;top:17%;font:400 40px/1.1 'Libre Baskerville',Georgia,serif;text-shadow:0 1px 18px rgba(12,14,24,.55);opacity:0;transition:opacity .5s;pointer-events:none}#ttl.on{opacity:1}#ttl.tale{right:24px;font-size:28px;line-height:1.35;text-wrap:balance}
+.w b{display:block;font-weight:400;font-size:20px;line-height:1.35}.w i{display:block;font-style:normal;font-size:15px}
+.ln{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 8px;align-items:baseline}.ln>span:first-child{font-size:15px;color:var(--dim)}
+.ln em{font-style:normal;font-size:15px;color:var(--dim);display:block}
+.big{min-height:54px;border:1px solid var(--line);border-radius:27px;font-size:18px;width:100%}
+.big.go{border-color:var(--warm)}
+/* pages */
+#pg{position:absolute;inset:0;overflow-y:auto;padding:calc(30px + var(--st)) 22px calc(26px + var(--sb));display:flex;flex-direction:column;gap:18px;background:rgba(15,18,29,.9)}
+#pg h1{font-size:33px;line-height:1.15}#pg h2{font-size:17px;font-weight:500;margin:6px 0 0}
+#go{display:grid;gap:8px}
+.card{background:#f3eadb;color:#2a3048;border-radius:5px;padding:13px 18px 15px;transform:rotate(-1.2deg);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.card label{display:block;font-size:14px;color:#6d6270}
+.card input{width:100%;min-height:50px;border:0;border-bottom:1.5px solid #b5a792;border-radius:0;background:transparent;font:italic 28px 'Libre Baskerville',Georgia,serif;color:#27305a;padding:0}
+.card input:focus{outline:0;border-bottom-color:#27305a}.card input::placeholder{color:#8b8077}
+.card.need{animation:need 1.25s ease-in-out infinite;box-shadow:0 0 0 3px var(--red),0 0 34px 6px rgba(226,72,61,.65)}
+@keyframes need{50%{box-shadow:0 0 0 3px var(--red),0 0 12px 2px rgba(226,72,61,.25)}}
+.set{display:grid;gap:8px}.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:46px;border:1px solid rgba(244,233,226,.32);border-radius:8px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#1b1e2d;border-color:var(--ink)}
+.list button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:50px;border-top:1px solid var(--hair);text-align:left;font-size:17px}.list span{font-size:15px;color:var(--ok)}
+.list button:disabled{opacity:.5}
+.row{border-top:1px solid var(--hair);padding:13px 0 4px;display:grid;gap:9px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="cam"><div id="pan"><img id="bg" src="a/bg.jpg" alt="An airport arrivals hall at sunset"><div id="sky"></div><img id="frm" src="a/frames.png" alt=""><div id="hall"></div></div><div id="dusk"></div>
+<div id="li" class="off"><div id="br"><img src="a/body.png" alt="Li Ming, in a navy jacket and red scarf" style="left:0;top:0;width:390px;height:455px"><img class="e" id="e1" src="a/eyes1.png" alt=""><img class="e" id="e4" src="a/eyes4.png" alt=""><img class="e" id="e5" src="a/eyes5.png" alt=""><img class="m" id="m2" src="a/mouth2.png" alt=""><img class="m" id="m3" src="a/mouth3.png" alt=""><img class="m" id="m4" src="a/mouth4.png" alt=""><img class="m" id="m5" src="a/mouth5.png" alt=""></div></div><div id="floor"></div></div>
+<div id="ttl"></div>
+<button id="bub" class="gone"></button>
+<div id="me"></div>
+<div id="top" hidden><div id="segs" aria-hidden="true"></div><button id="leave" aria-label="Leave the lesson"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+<main id="pg"></main>
+</div>
+<script src="lesson01.js"></script>
+<script>
+{
+const L=LESSON,$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={name:'',call:null,words:'Both',speed:'Natural',runs:[],at:0,done:[]};
+try{S={...S,...JSON.parse(localStorage.getItem('scene')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('scene',JSON.stringify(S))}catch(e){}};
+const rnd=a=>a[Math.floor(Math.random()*a.length)],mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const norm=s=>s.replace(/[，。！？,.!?\s]/g,'');
+const el=(h,p)=>{const d=document.createElement('div');d.innerHTML=h;const n=d.firstElementChild;p&&p.append(n);return n};
+// ---------- words: characters, pinyin or both
+const pin=t=>{let o='',i=0;while(i<t.length){if(t.startsWith('{N}',i)){o+=(o&&!/\s$/.test(o)?' ':'')+S.name;i+=3;continue}const two=t.slice(i,i+2),k=L.py[two]?two:t[i];if(L.py[k])o+=(o&&!/\s$/.test(o)?' ':'')+L.py[k];else o+=({'，':', ','。':'. ','！':'! ','？':'? '})[k]||k;i+=k.length}o=o.trim();return o};
+const cap=s=>s.replace(/(^|[!?.] )(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+const W=(t,c)=>{const h=esc(t.replace(/\{N\}/g,' '+S.name+' ').replace(/ ([，。！？])/g,'$1').trim()),p=esc(c===0?pin(t):cap(pin(t)));return'<span class="w">'+(S.words!='Pinyin'?`<b class="zh" lang="zh">${h}</b>`:`<b>${p}</b>`)+(S.words=='Both'&&p!==h?`<i>${p}</i>`:'')+'</span>'};
+const EN=k=>esc((L.en[k]||'').replace('{N}',S.name));
+// ---------- sound
+const A=new Audio(),url={};let playing=0;
+const files=[...Object.keys(L.clips),'noise','beep','ok','no'];
+const load=async f=>{try{const r=await fetch('a/'+f+'.mp3');if(r.ok)url[f]=URL.createObjectURL(await r.blob())}catch(e){}};
+const ready=Promise.all(files.map(load));
+const face={mood:'wait',mouth:0,blink:false};
+const draw=()=>{const{mood,mouth,blink}=face,on=(i,v)=>$(i).style.opacity=v?1:0;on('e1',blink);on('e4',!blink&&(mood=='happy'||mood=='lean'));on('e5',!blink&&mood=='puzzled');const r=mouth||(playing?0:mood=='happy'?4:mood=='puzzled'?5:0);for(const m of[2,3,4,5])on('m'+m,r==m)};
+const mood=m=>{face.mood=m;$('li').classList.toggle('lean',m=='lean');draw()};
+const blink=()=>setTimeout(()=>{if(!still.matches){face.blink=true;draw();setTimeout(()=>{face.blink=false;draw()},130)}blink()},2200+Math.random()*3200);
+let run=0;class Gone extends Error{}
+const guard=id=>{if(id!==run)throw new Gone()};
+const sleep=(ms,id=run)=>new Promise((r,j)=>setTimeout(()=>id===run?r():j(new Gone()),ms/(window.__fast||1)));
+let tok=0;const hush=()=>{tok++;A.onended=A.onerror=null;A.pause();playing=0;face.mouth=0;draw()};
+const play=(f,slow)=>new Promise(res=>{hush();const me=tok,id=run,c=L.clips[f];let done=false;const end=()=>{if(done||me!==tok)return;done=true;playing=0;face.mouth=0;draw();A.onended=A.onerror=null;res()};
+A.onended=end;A.onerror=()=>{if(url[f]&&me===tok){for(const k in url)delete url[k];A.src='a/'+f+'.mp3';A.play().catch(()=>setTimeout(end,900))}else end()};A.src=url[f]||'a/'+f+'.mp3';A.preservesPitch=A.webkitPreservesPitch=true;A.playbackRate=(slow||(c&&S.speed=='Slow'&&!f.endsWith('-s'))?.86:1)*(window.__fast||1);
+if(c)playing=1;const p=A.play();p&&p.catch(e=>{if(e.name!='NotSupportedError'&&e.name!='AbortError')setTimeout(end,900)});
+const tick=()=>{if(done||me!==tok)return;if(id!==run)return hush();if(c){const q=+c.m[Math.floor(A.currentTime/.08)]||0;if(q!==face.mouth){face.mouth=q;draw()}}requestAnimationFrame(tick)};tick()});
+const say=async(list,m='wait',slow)=>{const id=run;mood(m);for(const f of list){await play(slow&&L.clips[f+'-s']?f+'-s':f,slow);guard(id);await sleep(260)}};
+
+
+// ---------- the scene
+const pg=$('pg'),me=$('me'),bub=$('bub'),app=$('app');let tilt=0,PX=0;
+const root=(k,v)=>app.style.setProperty(k,v);
+const sa=()=>(parseFloat(getComputedStyle($('top')).paddingTop)||4)-4;
+const fit=(force)=>{const W0=app.clientWidth,H=app.clientHeight,h=pg.hidden&&me.childElementCount?me.offsetHeight:0,k=Math.min(.66,Math.max(.47,(H-440-sa())/455));
+  const want=h?Math.floor(h/24)*24:0;if(force||want<tilt&&tilt-want>56||want>tilt||h<tilt)tilt=want;
+  const bh=(W0+150)*1688/780,by=Math.min(0,Math.max(H-bh,H-tilt-k*455*.44-bh*.525));$('floor').style.transitionDelay=h?'0s':'0s,.45s';$('floor').style.opacity=h?1:0;root('--k',k);root('--t',tilt+'px');root('--by',by+'px');
+  const head=tilt-46+k*455+6;root('--bb',Math.min(head,H-50-sa()-bub.offsetHeight)+'px');const room=Math.max(0,(W0-28-bub.offsetWidth)/2),bx=Math.max(-room,Math.min(room,PX));root('--bx',bx+'px');root('--tx',Math.max(-bub.offsetWidth/2+24,Math.min(bub.offsetWidth/2-24,PX-bx))+'px')};
+addEventListener('resize',()=>fit(1));new ResizeObserver(()=>fit()).observe(me);new ResizeObserver(()=>fit()).observe(bub);
+const btn=(t,f,c='big')=>{const b=document.createElement('button');b.className=c;b.innerHTML=t;b.onclick=f;return b};
+const wait=f=>new Promise(r=>f(r));
+const clear=()=>{me.innerHTML=''};
+const page=h=>{clear();bub.className='gone';$('top').hidden=true;pg.hidden=false;pg.innerHTML=h;pg.scrollTop=0;fit(1)};
+const stop=()=>{run++;hush();mood('wait')};
+const move=async(x,enter)=>{const l=$('li'),id=run;if(enter){l.style.transition='none';l.classList.add('off');l.offsetWidth;l.style.transition=''}l.classList.add('walk');l.classList.remove('off');PX=x;root('--x',x+'px');fit();await sleep(enter?1750:1300,id);l.classList.remove('walk')};
+$('leave').onclick=()=>{stop();home()};
+// ---------- the hall is busy: travellers on the floor, traffic in the sky (u is one pixel of the background)
+const rate=()=>window.__fast||1;
+const ride=(e,a,b,ms)=>{const m=e.animate([{transform:a},{transform:b}],{duration:ms/rate(),fill:'both'});m.onfinish=()=>e.remove();return m};
+const walker=(kind,feet,delay=0)=>{if(still.matches)return;const id=run;setTimeout(()=>{if(id!==run)return;const u=$('pan').clientWidth/780,m=(feet-835)/1.64*u,z=2*m,W0=app.clientWidth,off=($('pan').clientWidth-W0)/2,right=kind!='coat';
+  for(const rf of[1,0]){const e=el(`<div class="wk${rf?' rf':''}" style="width:${z}px;height:${z}px;top:${feet*u-(rf?0:z)}px"><div style="background-image:url(a/w-${kind}.png)"></div></div>`,$('hall'));const x=[off-z,off+W0].map(v=>`translateX(${v}px)${rf?' scaleY(-1)':''}`);if(!right)x.reverse();ride(e,x[0],x[1],(W0+z)/(1.22*m)*1000)}},delay/rate())};
+const jet=(o)=>{if(still.matches)return;const u=$('pan').clientWidth/780,w=o.w*u,e=el(`<svg class="jet" width="${w}" height="${w*.32}" viewBox="-4 0 204 64"><path d="M8 34Q3 30 14 28L150 26Q182 27 194 35Q188 42 160 43L40 42Q18 40 8 34ZM12 29L2 6H16L42 28ZM10 34L-3 29H8L30 34ZM110 38L58 57H72L138 39Z" fill="${o.c||'#262844'}"/><ellipse cx="97" cy="48" rx="10" ry="4.4" fill="${o.c||'#262844'}"/><path d="M36 33H168" stroke="#ffcf98" stroke-width="2.2" stroke-dasharray="2.4 4.2" opacity=".85"/><circle cx="100" cy="44" r="3.4" fill="#ff6a55"/></svg>`,$('sky'));const f=o.from.map(v=>v*u),t=o.to.map(v=>v*u);const g=(p,a)=>`translate(${p[0]}px,${p[1]}px) rotate(${a}deg)`;ride(e,g(f,o.a||0),g(t,o.a||0),o.ms)};
+const SKY={land:{w:120,from:[120,470],to:[760,770],a:7,ms:9500},climb:{w:84,from:[100,700],to:[800,330],a:-13,ms:12000},low:{w:330,from:[-260,520],to:[900,300],a:-7,ms:4400,c:'#1a1c34'}};
+const scenery=list=>list.forEach(([k,a,d])=>k=='jet'?jet(SKY[a]):walker(k,a,d));
+const CUT=[[],[['coat',1010],['pack',1080,700]],[['jet','climb'],['pack',1030],['case',1095,1100]],[['coat',1090],['case',1000,500]],[['jet','land'],['case',1060],['coat',1015,900]],[['pack',1000],['coat',1050,500],['jet','climb']]];
+const segs=(p,f)=>{$('segs').innerHTML=$('segs').innerHTML||L.parts.map(()=>'<i><b></b></i>').join('');[...$('segs').children].forEach((s,i)=>s.firstChild.style.width=(i<p?100:i==p?f*100:0)+'%')};
+const tick='<svg width="23" height="23" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14l5.5 5.5L21.5 7.5"/></svg>';
+const clip=c=>c=='name!'?(S.call||'hi2'):c;
+const said=c=>L.says[c.replace(/-s$/,'')]||(c.startsWith('n-')?`Good! Hello, ${S.name}!`:c.startsWith('q-')?`You’re called ${S.name}, right?`:'');
+const Nm=s=>s.replace('{N}',S.name);
+const line=(who,t,en)=>`<div class="ln"><span>${who}</span><span>${W(t)}<em>${esc(en)}</em></span></div>`;
+const nice=t=>t.replace(/^(不是|是)(?=我)/,'$1，').replace(/(王兰|李明)(是吗)/,'$1，$2').replace(/^(.*(吗|什么|什么名字))$/,'$1？');
+const zhed=t=>esc(Nm(t)).replace(/[\u4e00-\u9fff]+/g,z=>`<span class="zh" lang="zh">${z}</span>`);
+// ---------- words
+const cutup=t=>{const o=[];let i=0;while(i<t.length){const k=[3,2,1].map(n=>t.slice(i,i+n)).find(x=>x=='{N}'||L.py[x]);if(k){o.push({z:k,p:''});i+=k.length}else{if(o.length)o[o.length-1].p+=t[i];i++}}return o};
+const T4={0:'M9 9h.1',1:'M3 4h14',2:'M3 13L17 4',3:'M2 6Q8 17 11 12T18 5',4:'M3 3L17 14'};
+const tones=(z,next)=>z=='你'&&next=='好'?[2]:L.tone[z]||[];
+const word=(z,o={})=>{const n=z=='{N}',a=n?esc(S.name):z,p=n?'':L.py[z],ch=S.words!='Pinyin'||n;
+  return(o.t?`<span class="tn">${o.t.map(k=>`<svg width="20" height="17" viewBox="0 0 20 17"><path d="${T4[k]}"/></svg>`).join('')}</span>`:'')+`<b class="${n?'nm':ch?'zh':''}" ${n?'':'lang="zh"'}>${ch?a:p}${o.p||''}</b>`+(S.words=='Both'?`<i>${p||'&nbsp;'}</i>`:'')+(o.g?`<em>${esc(o.g)}</em>`:'')};
+const wd=(z,o)=>`<span class="wd">${word(z,o)}</span>`;
+// ---------- he speaks, and the words light up as he says them
+let last=null;
+const bubble=(c,o={})=>{const t=L.clips[c].t,w=cutup(t);last={c,o};bub.className='';
+  bub.innerHTML=o.hide?'<div id="dots"><i></i><i></i><i></i></div>':`<div class="ws">${w.map((x,i)=>wd(x.z,{p:x.p,g:o.g&&o.g[i],t:o.tone&&tones(x.z,w[i+1]&&w[i+1].z)})).join('')}</div>`+(o.g?'':`<div class="en">${esc(said(c))}</div>`);
+  bub.setAttribute('aria-label',o.hide?'Hear him again':`${t} ${said(c)}. Hear it again`);fit()};
+const speak=async(c,o={})=>{const id=run;bubble(c,o);mood(o.m||'wait');bub.classList.add('talk');const w=[...bub.querySelectorAll('.wd')],n=cutup(L.clips[c].t).map(x=>x.z.length),tot=n.reduce((a,b)=>a+b,0)||1;
+  const my=tok+1;const lit=()=>{if(id!==run||tok!==my)return;const f=A.duration?A.currentTime/A.duration:0;let s=0;w.forEach((e,i)=>{if(f>=s/tot*.92)e.classList.add('lit');s+=n[i]});requestAnimationFrame(lit)};
+  const p=play(c,o.slow);requestAnimationFrame(lit);await p;guard(id);bub.classList.remove('talk');await sleep(180)};
+const quiet=()=>{hush();bub.classList.remove('talk')};
+bub.onclick=e=>{e.stopPropagation();if(last)speak(last.c,last.o).catch(()=>{})};
+const hideBub=()=>{bub.className='gone';last=null};
+const chime=f=>play(f);
+// move on by itself once there's been time to take it in; a tap goes sooner
+const beat=(ms)=>{const id=run;return wait(r=>{let d=0;const f=e=>{if(d||e&&e.target.closest('#bub,#top'))return;d=1;app.removeEventListener('click',f);r()};setTimeout(()=>app.addEventListener('click',f),250/(window.__fast||1));setTimeout(()=>f(),ms/(window.__fast||1))}).then(()=>guard(id))};
+const note=(t,c='')=>{let n=me.querySelector('.note');if(!n)n=el('<p class="note" role="status"></p>',me);n.className='note '+c;n.innerHTML=(c=='ok'?tick:'')+t;return n};
+const RIGHT=['That’s right.','Yes, that’s it.','Right.','Exactly.'];let rn=0;
+// what happens when you're right: you see it, you hear it, he answers
+const right=async(q,mine,en)=>{const id=run;me.querySelectorAll('.tiles,.go,.sm').forEach(e=>e.remove());mine&&mine.classList.add('ok');note(RIGHT[rn++%4]+(en?` <span class="mu">${esc(en)}</span>`:''),'ok');mood('happy');await chime('ok');guard(id);await sleep(160);
+  const c=q.then&&clip(q.then);if(c)await speak(c,{m:'happy',g:q.tg});if(q.tn){note(zhed(q.tn));await beat(Math.max(4200,q.tn.split(' ').length*360))}else await beat(c?1300:900)};
+// ---------- your line
+const say1=(line,o={})=>wait(done=>{const id=run;const m=o.el||el('<div class="ws mine"></div>',me);m.innerHTML='';let i=0;const b=line.map((z,n)=>{const e=btn(word(z,{t:tones(z,line[n+1]).length?tones(z,line[n+1]):[],p:o.q&&n==line.length-1?'？':''}),()=>{if(n!=i)return;if(playing)quiet();e.className='wd said';i++;if(b[i])b[i].className='wd now';else setTimeout(()=>{if(id===run)done(m)},260)},'wd '+(n?'todo':'now'));m.append(e);return e})});
+const EN2=l=>Nm(L.en[l.join('')]||'');
+const swap=(q)=>wait(done=>{const m=el('<div class="ws mine"></div>',me),l=[...q.line];let left=Object.keys(q.to).length;l.forEach((z,i)=>{const t=q.to[i],e=btn(word(z),()=>{if(!t||l[i]==t)return;l[i]=t;e.innerHTML=word(t);e.className='wd turn';if(!--left)setTimeout(()=>done([l,m]),420/(window.__fast||1))},'wd'+(t?' flip':''));if(!t)e.disabled=true;m.append(e)})});
+const fill=(q)=>wait(done=>{const pre=q.pre||[],m=el('<div class="ws mine"></div>',me),box=el('<div class="tiles"></div>',me);let i=pre.length;const paint=()=>{m.innerHTML=q.ok.map((z,n)=>n<i?wd(z):'<span class="gap"></span>').join('')};paint();
+  mix(q.tiles).forEach(z=>{const b=btn(wd(z),()=>{if(z==q.ok[i]){i++;b.classList.add('used');paint();note(zhed(q.n));if(i==q.ok.length)setTimeout(()=>done(m),260/(window.__fast||1))}else{q.miss=(q.miss||0)+1;b.classList.remove('bad');b.offsetWidth;b.classList.add('bad');mood('puzzled');setTimeout(()=>face.mood=='puzzled'&&mood('wait'),900);const g={'你':'you','我':'I','叫':'called','是':'am or are','不是':'not','什么':'what','名字':'name','吗':'the question word','{N}':'your name'};note(`<span class="zh" lang="zh">${z=='{N}'?esc(S.name):z}</span> is ${g[z]}. ${q.miss>1?`You need <span class="zh" lang="zh">${esc(Nm(q.ok[i]))}</span> next.`:i>pre.length?'Not next.':'Not first.'}`,'no')}},'tile');box.append(b)})});
+// say it first, then show it; nothing on screen gives it away
+const free=(q)=>wait(done=>{const id=run;let t0=performance.now(),ms=null,help=0;
+  const show=()=>{ms=Math.round(performance.now()-t0);clearTimeout(lean);quiet();mood('wait');me.querySelectorAll('.go,.sm').forEach(e=>e.remove());tiles()};
+  const lean=setTimeout(()=>{if(id===run&&!playing&&ms==null)mood('lean')},7000);
+  const tiles=()=>{const m=el('<div class="ws mine"></div>',me),box=el('<div class="tiles"></div>',me),pick=[],B={},go=btn('That’s what I said',()=>{const k=pick.map(i=>q.tiles[i]);done({k:k.join(''),l:k,ms,help,m})},'go');
+    const p=()=>{m.innerHTML='';pick.forEach((i,n)=>m.append(btn(word(q.tiles[i]),()=>{pick.splice(n,1);p()},'wd')));if(!pick.length)m.innerHTML='<span class="gap"></span>';for(const i in B)B[i].classList.toggle('used',pick.includes(+i));go.disabled=!pick.length};
+    mix(q.tiles.map((z,i)=>[z,i])).forEach(([z,i])=>{B[i]=btn(wd(z),()=>{if(!pick.includes(i)){pick.push(i);p()}},'tile');box.append(B[i])});me.append(go);p()};
+  const pk=()=>{if(q.peek)me.append(btn('Show me his words',e=>{help++;e.currentTarget.remove();bubble(last.c)},'sm'))};
+  me.append(btn('I’ve said it',show,'go'));pk()});
+// first miss: what your words meant. second: how it starts. third: the answer
+const COUNT=['','One word','Two words','Three words'];
+const fault=(k,goods)=>{const a=cutup(k).map(x=>x.z),left=(x,y)=>{y=[...y];return x.filter(t=>{const i=y.indexOf(t);if(i<0)return 1;y.splice(i,1)})};
+  const [g,extra,miss]=goods.map(s=>cutup(norm(s)).map(x=>x.z)).map(g=>[g,left(a,g),left(g,a)]).sort((p,q)=>p[1].length+p[2].length-q[1].length-q[2].length)[0];
+  if(!extra.length&&!miss.length)return'Right words, wrong order.';if(!miss.length)return`${COUNT[extra.length]||'Too many words,'} too many.`.replace('Too many words, too many','Too many words');if(!extra.length)return'Something’s missing.';return a.length>g.length?'Too many words, and one you need is missing.':'Those words don’t go together.'};
+const nudge=(n,why,good,tiles)=>{const g=norm(good),f=tiles.filter(t=>g.startsWith(t)).sort((a,b)=>b.length-a.length)[0],z=t=>`<span class="zh" lang="zh">${esc(Nm(t))}</span>`;return why+(n==1?' Say it again.':n==2?` Start with ${z(f)}.`:` Say ${z(nice(g))}${/？$/.test(nice(g))?'':'.'}`)};
+// ---------- the taught beats
+async function step(q){
+  const id=run;clear();q={...q};
+  if(q.k=='ear'){q.r=mix(q.r);note(zhed(q.n));const pips=el(`<div class="pips">${q.r.map(()=>'<i></i>').join('')}</div>`,me),pair=el('<div class="pair"></div>',me);let pick;const b=q.o.map((t,i)=>btn(esc(t),()=>pick&&pick(i),''));pair.append(...b);hideBub();await sleep(500);
+    for(let n=0;n<q.r.length;n++){const [c,a]=q.r[n];for(;;){const got=wait(r=>pick=r);speak(c,{hide:1}).catch(()=>{});const x=await got;pick=null;guard(id);quiet();b.forEach(e=>e.className='');
+        if(x==a){b[x].className='yes';pips.children[n].className='d';note('Right.','ok');mood('happy');await chime('ok');guard(id);bubble(c);await beat(1500);b[x].className='';note(zhed(q.n));mood('wait');break}
+        b[x].className='nah';note('No. Here’s what he said.','no');await chime('no');guard(id);await speak(c);await beat(1500);b[x].className='';note(zhed(q.n))}}
+    return true}
+  if(q.k=='free'){hideBub();for(let miss=0;;miss++){clear();if(miss)note(nudge(miss,q.why,q.ok[0],q.tiles),'no');else note(zhed(q.n));
+      const a=await free({...q});guard(id);if(q.ok.includes(a.k)){await right(q,a.m,miss?'':EN2(a.l));return !miss}
+      mood('puzzled');a.m.classList.add('no');q.why=L.en[a.k]?`That’s “${esc(EN2(a.l))}”`:fault(a.k,q.ok);if(L.en[a.k])q.why+=/[?…!]$/.test(EN2(a.l))?'':'.';await chime('no');guard(id)}}
+  // his line first, then your part appears under it
+  if(q.c)await speak(q.c,{g:q.g,hide:q.hide,m:q.m,tone:q.k=='tap'});else if(q.k!='fill'||!q.pre)hideBub();else hideBub();
+  note(zhed(q.n));let m,l=q.line;
+  if(q.k=='swap'){[l,m]=await swap(q);guard(id);note(zhed(q.say));await say1(l,{el:m,q:/什么|吗/.test(l.join(''))})}
+  if(q.k=='tap')m=await say1(l,{q:q.q});
+  if(q.k=='fill'){if(!q.pre){const g=btn('I’ve said it',()=>{},'go');me.append(g);const lean=setTimeout(()=>{if(id===run&&!playing&&g.isConnected)mood('lean')},7000);await wait(r=>g.onclick=r);clearTimeout(lean);guard(id);quiet();mood('wait');g.remove()}m=await fill(q);guard(id);l=q.ok;if(q.after){me.querySelector('.tiles').remove();note(zhed(q.after));if(q.model)speak(q.model,{tone:1}).catch(()=>{});await say1(l,{el:m,q:1})}}
+  guard(id);quiet();await right(q,m,EN2(l));return true}
+// the first thing you see: where you are, and who that is
+const tale=async(t,ms)=>{const e=$('ttl');e.className='tale';e.textContent=t;e.offsetWidth;e.classList.add('on');await beat(ms);e.classList.remove('on');await sleep(420);e.className=''};
+const arrive=async()=>{scenery([['jet','land'],['case',1040,900],['coat',1000,2600],['pack',1100,5200]]);for(const [i,[t,ms]] of L.arrive.entries()){if(i==L.arrive.length-1)move(0,true).catch(()=>{});await tale(t,ms)}};
+const title=async(t)=>{$('ttl').textContent=t;$('ttl').classList.add('on');await sleep(1500);$('ttl').classList.remove('on')};
+async function start(p0=0){
+  stop();const id=run;pg.hidden=true;$('top').hidden=false;clear();hideBub();$('li').classList.add('off');segs(p0,0);$('dusk').style.opacity=p0*.09;$('hall').innerHTML=$('sky').innerHTML='';fit(1);
+  try{play('noise');await ready;let first=true;
+    for(let p=p0;p<L.parts.length;p++){const P=L.parts[p];S.at=p;save();segs(p,0);
+      if(!first){clear();hideBub();mood('wait');scenery(CUT[p]);$('dusk').style.opacity=p*.09;if(P.meet){$('li').classList.add('walk','off');await sleep(1500);$('li').classList.remove('walk')}else await sleep(1100)}
+      if(P.meet){await meet(P);return}
+      const met=first&&!p;if(met)await arrive();
+      title(P.t).catch(()=>{});if(met){hush();await sleep(1300)}else if(first){scenery(CUT[p]);await sleep(400);await move(0,true);hush()}else await sleep(1500);first=false;mood('wait');
+      const list=[...P.beats];let n=0;while(list.length){const q=list.shift(),r=await step(q);if(P.again&&!r)list.push(q);else n++;segs(p,n/P.beats.length)}
+      if(!S.done.includes(p))S.done.push(p);save()}
+  }catch(e){if(!(e instanceof Gone)){console.error(e);home()}}}
+// ---------- the meeting, alone
+const look=(t,vk,k)=>{for(const p in t.r)if(p.split('|').includes(k)){const x=t.r[p];return x.v?(x.v[vk]?{...x.v[vk]}:{...x,v:0}):{...x}}return{say:['what'],mood:'puzzled'}};
+async function meet(P){
+  const id=run,log=[],w={noise:S.quiet!==0,tease:Math.random()<.5,tells:Math.random()<.3,sure:S.call&&Math.random()<.45};S.quiet=w.noise?0:1;save();
+  $('li').classList.add('off');title(P.t).catch(()=>{});note(esc(P.intro));me.append(btn('Walk out',()=>{},'go'));await wait(r=>me.querySelector('.go').onclick=r);guard(id);clear();play('noise');scenery([['pack',1000],['jet','climb']]);await sleep(900);await move(0,true);hush();
+  const T=L.turns.filter(t=>t.id!='again'||w.noise),mp=L.parts.length-1;
+  for(const t of L.turns){if(t.id=='again'&&(w.wang||!w.noise))continue;if(t.id=='find'&&w.knows)continue;segs(mp,T.indexOf(t)/T.length);await turn(t,w,log)}
+  segs(mp,1);clear();await speak(w.wang?'endwang':S.call||'end',{m:'happy'});mood('happy');await beat(1600);
+  S.runs.push({v:3,at:new Date().toISOString(),kind:'meet',first:log.filter(x=>x.ok).length,of:log.length,turns:log.map(({id,ok,ms,help,tries})=>({id,ok,ms,help,tries}))});if(S.runs.length>200)S.runs.shift();if(!S.done.includes(mp))S.done.push(mp);S.at=0;save();results(log,w)}
+async function turn(t,w,log){
+  const id=run;if(t.id=='check'&&w.sure&&!w.wang)t={...t,...t.alt,ask:[['q'+S.call.slice(1)]]};let vk=t.v?rnd(Object.keys(t.v)):null,v=vk&&t.v[vk],cur=rnd((v||t).ask),miss=0,why='';const rec={part:t.part,id:t.id,help:0,ms:null,ok:null,tries:0,ask:cur,good:(v||t).good[0]};log.push(rec);
+  clear();hideBub();if(t.noise){mood('lean');note('A plane goes over.');jet(SKY.low);await play('noise');guard(id);clear()}
+  await sleep(250);if(cur.length)await speak(cur[0],{hide:1,m:t.noise?'lean':'wait'});
+  for(;;){const good=(v||t).good;clear();note(miss?why:esc(t.task),miss?'no':'');const a=await free({tiles:t.tiles,peek:cur.length});guard(id);
+    const r=look(t,vk,a.k),en=EN2(a.l);rec.tries++;rec.help+=a.help;rec.ms??=a.ms;if(rec.ok==null){rec.ok=r.ok?1:0;rec.you=nice(a.k)}
+    if(r.knows)w.knows=1;if(r.wang)w.wang=1;else if(r.ok&&t.id=='check')w.wang=0;
+    let heard=r.any?rnd(r.any):(r.say||[]).slice(0,r.asked&&r.say.length>1?-1:9);if(r.slow||r.end||r.ok&&r.noise&&w.noise)heard=[];if(r.tease&&w.tease)heard=['tease1','tease2'];if(r.ok&&t.id=='hello'&&w.tells){heard=['iam'];w.knows=1}
+    me.querySelectorAll('.tiles,.go,.sm').forEach(e=>e.remove());
+    if(r.ok){a.m.classList.add('ok');note(RIGHT[rn++%4],'ok');mood('happy');await chime('ok');guard(id);await beat(350);
+      for(const c of heard){await speak(c,{hide:1,m:c=='tease1'?'puzzled':'happy'});await sleep(c=='tease1'?1000:300)}if(heard.length)await beat(900);
+      if(!r.then)return;vk=r.then;v=t.v[vk];cur=rnd(v.ask);miss=0;clear();await speak(cur[0],{hide:1});continue}
+    a.m.classList.add('no');const what=L.en[a.k]?`You said “${esc(en)}”`+(/[?…!]$/.test(en)?'':'.'):fault(a.k,good);if(rec.tries==1&&!L.en[a.k])rec.why=what;
+    if(r.next){mood(r.mood||'happy');note(r.wang?(r.end?'He believes you. You’re Wang Lan now.':'He believes you. He’ll call you Wang Lan until you correct him.'):`${what} He’s told you anyway.`,'no');await chime('no');guard(id);for(const c of heard)await speak(c,{m:'happy'});me.append(btn('Carry on',()=>{},'go'));await wait(z=>me.querySelector('.go').onclick=z);guard(id);return}
+    miss++;mood('puzzled');note(what,'no');await chime('no');guard(id);for(const c of heard){await speak(c,{hide:1,m:r.mood||'wait'});await sleep(500)}
+    if(r.then){vk=r.then;v=t.v[vk]}if(r.asked)cur=[r.say[r.say.length-1]];
+    const g=(v||t).good[0];why=nudge(miss,what,g,t.tiles);if(cur.length)await speak(cur[0],{slow:r.slow,hide:miss<3})}}
+const pace=()=>{const a=S.runs.filter(x=>x.v==3).map(x=>x.turns.map(t=>t.ms).filter(x=>x)).filter(x=>x.length).map(x=>x.reduce((p,q)=>p+q,0)/x.length/1000);if(!a.length)return'';const n=a[a.length-1].toFixed(1);return`<p class="mu">You took ${n} seconds to answer, on average${a.length>1?`. Your first time it was ${a[0].toFixed(1)}`:''}.</p>`};
+const results=(log,w)=>{const n=log.filter(x=>x.ok).length;
+page(`<h1>${w.wang?'He still thinks you’re Wang Lan.':'You met Li Ming.'}</h1><p>${n==log.length?'Every answer right first time.':`${n} of ${log.length} answers right first time.`} ${w.wang?'Tell him 不是 next time.':''}</p>${pace()}<div id="go"></div><h2>What you said</h2><div id="rows"></div>`);
+const g=$('go'),m=L.parts.length-1;g.append(btn('Meet him again',()=>start(m),'big go'),...[...new Set(log.filter(x=>!x.ok).map(x=>x.part))].slice(0,2).map(p=>btn(`Practise ${L.parts[p].t.toLowerCase()}`,()=>start(p))),btn('Done',()=>{stop();home()}));
+log.forEach(x=>{const r=el('<div class="row"></div>',$('rows'));if(x.ask.length)el(line('He said',x.ask.map(c=>L.clips[c].t).join(''),x.ask.map(said).join(' ')),r);else el('<p class="mu">You had to find out who he was.</p>',r);
+el(line('You said',x.you,Nm(L.en[norm(x.you)]||x.why||'')),r);if(!x.ok)el(line('Better',x.good,Nm(L.en[norm(x.good)]||'')),r)})};
+// ---------- home
+const plane='<svg width="42" height="42" viewBox="0 0 48 48" fill="#ffd0a0" aria-hidden="true"><path d="M44 5c-2-2-6-1-9 2l-7 7L8 9 5 12l16 9-8 8-6-1-3 3 7 4 4 7 3-3-1-6 8-8 9 16 3-3-5-20 7-7c3-3 4-7 2-9z"/></svg>';
+let beep=0,touched=false,offline=false;
+const home=()=>{hush();const id=++run;clearInterval(beep);if(S.at>=L.parts.length)S.at=0;
+page(`<div>${plane}<h1 style="margin-top:8px">Lesson 01</h1><p class="mu">${esc(L.title)}</p></div><p>${esc(L.can)}</p>
+<div class="card" id="card"><label for="name">Name</label><input id="name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Write your name"></div><div id="call"></div><div id="go"></div>
+<h2>In this lesson</h2><div class="list" id="list"></div>
+<div class="set"><span>Show words as</span><div class="seg" data-k="words"><button>Characters</button><button>Pinyin</button><button>Both</button></div></div>
+<div class="set"><span>People speak</span><div class="seg" data-k="speed"><button>Slow</button><button>Natural</button></div></div><p class="mu" id="off" ${offline?'':'hidden'}>Saved on this phone. It works with no signal.</p>`);
+const n=$('name'),go=c=>{clearInterval(beep);start(c)};n.value=S.name;
+$('go').append(btn(S.at?`Carry on: ${esc(L.parts[S.at].t)}`:S.done.length?'Start again':'Start the lesson',()=>go(S.at),'big go'),btn('I know these words. Meet him now',()=>go(L.parts.length-1),'big'));
+L.parts.forEach((c,i)=>$('list').append(btn(`${esc(c.t)}<span>${S.done.includes(i)?'Done':''}</span>`,()=>go(i),'')));
+const call=()=>{const c=$('call'),q=L.names[S.name.toLowerCase()];c.innerHTML='';if(!q){S.call=null;return}el(`<div class="set"><span>${esc(S.name)} can be said aloud as <span class="zh" lang="zh">${q[1]}</span> ${q[2]}. Let people call you that?</span><div class="seg"><button aria-pressed="${S.call===q[0]}">Yes</button><button aria-pressed="${S.call===false}">No</button></div></div>`,c).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{S.call=i?false:q[0];save();call()})};
+const upd=()=>{S.name=n.value.trim();save();$('card').classList.toggle('need',!S.name);pg.querySelectorAll('#go button,#list button').forEach(b=>b.disabled=!S.name);call()};
+n.oninput=()=>{S.call=null;upd()};n.onkeydown=e=>{if(e.key=='Enter')n.blur()};upd();
+pg.querySelectorAll('.seg[data-k]').forEach(s=>{const k=s.dataset.k,b=[...s.children],u=()=>b.forEach(x=>x.setAttribute('aria-pressed',S[k]==x.textContent));u();b.forEach(x=>x.onclick=()=>{S[k]=x.textContent;save();u()})});
+beep=setInterval(()=>{if(id!==run)return clearInterval(beep);if(touched&&!S.name&&document.activeElement!==n&&!document.hidden)play('beep')},2600)};
+addEventListener('click',()=>{if(!touched){touched=true;if(!S.name&&!pg.hidden)play('beep')}},true);
+blink();fit();home();
+// ---------- works with no signal once everything is saved on the phone
+if('serviceWorker'in navigator){const sw=navigator.serviceWorker;sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});sw.ready.then(()=>{offline=true;const o=$('off');if(o)o.hidden=false})}
+}
+</script>
+</body>
+</html>

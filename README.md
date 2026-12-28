@@ -1,0 +1,18 @@
+# Mandarin Scenes
+
+Stand in front of someone in China and talk to them. Free Mandarin speaking practice that runs in the browser, works offline, and has no accounts, tracking or running cost.
+
+**Open it:** https://jakem-r.github.io/mandarin-scenes/
+
+On an iPhone, open that in Safari, then Share, then Add to Home Screen.
+
+## Working on it
+
+- `index.html`: the app. `lesson01.js`: the lesson. `a/`: pictures and sound. `fonts/`: fonts.
+- Run `python3 tools/build.py` before every push. It rebuilds `sw.js`, which saves the app for offline use. Without it, people keep the old version.
+- `fonts/noto-serif-sc.woff2` holds only the characters the course uses. A lesson with a new character needs it rebuilt.
+- To try it locally: `python3 -m http.server`, then open http://localhost:8000.
+
+## Credits
+
+Voice made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache 2.0). Fonts are Outfit, Libre Baskerville and Noto Serif SC (Open Font License, in `fonts/`).
