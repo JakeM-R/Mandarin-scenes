@@ -8,11 +8,11 @@ On an iPhone, open that in Safari, then Share, then Add to Home Screen.
 
 ## Working on it
 
-- `index.html`: the app. `lesson01.js`: the lesson. `a/`: pictures and sound. `fonts/`: fonts.
+- `index.html`: the app. `room.html`: the 3D room that will be its menu. `lib/`: three.js r128, which draws it. `lesson01.js`: the lesson. `a/`: pictures and sound. `fonts/`: fonts.
 - Run `python3 tools/build.py` before every push. It rebuilds `sw.js`, which saves the app for offline use. Without it, people keep the old version.
 - `fonts/noto-serif-sc.woff2` holds only the characters the course uses. A lesson with a new character needs it rebuilt.
 - To try it locally: `python3 -m http.server`, then open http://localhost:8000.
 
 ## Credits
 
-Voice made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache 2.0). Fonts are Outfit, Libre Baskerville and Noto Serif SC (Open Font License, in `fonts/`).
+Voice made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache 2.0). The room is drawn with [three.js](https://threejs.org) (MIT). Fonts are Outfit, Libre Baskerville and Noto Serif SC (Open Font License, in `fonts/`).
