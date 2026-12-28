@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Desk woman test</title>
+<!-- Test page for the Lesson 3 desk woman. Not part of the app. Layout numbers match index.html except where marked HERS. -->
+<style>
+@font-face{font-family:Outfit;src:url(../../fonts/outfit-latin-400-normal.woff2)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b0e1a}
+#app{position:relative;max-width:480px;height:100vh;height:100dvh;margin:auto;overflow:hidden;isolation:isolate;background:#0e111d;color:#f4e9e2;font-family:Outfit,system-ui,sans-serif}
+#cam{position:absolute;inset:0;overflow:hidden}
+/* #pan holds the wall, #desk holds the desk front. Same size, same movement, with her in between */
+#pan,#desk{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(-50%,var(--by,0px));transition:transform .7s cubic-bezier(.3,0,.2,1);pointer-events:none}
+#pan img,#desk img{display:block;width:100%;height:100%}
+#li{position:absolute;left:50%;bottom:-16px;/* HERS (his -46) */width:390px;height:455px;margin-left:-195px;transform-origin:50% 100%;transform:translate(0,calc(var(--t)*-1)) scale(var(--k));transition:transform .7s cubic-bezier(.3,0,.2,1)}
+#li.lean{transform:translate(0,calc(var(--t)*-1)) scale(calc(var(--k)*1.06))}
+#br{position:absolute;inset:0;transform-origin:50% 100%;animation:br 4.6s ease-in-out infinite}
+@keyframes br{50%{transform:translateY(-1.5px) scale(1.004,1.008)}}
+#li img{position:absolute}.e,.m{opacity:0}
+.e{left:138px;top:75px;width:116px;height:61px}   /* HERS */
+.m{left:156px;top:142px;width:78px;height:44px}   /* HERS */
+#floor{position:absolute;left:0;right:0;bottom:-600px;height:650px;/* HERS: starts lower, so the desk front shows */background:linear-gradient(rgba(14,17,29,0),rgba(14,17,29,.84) 52px,rgba(14,17,29,.97) 84px);transform:translateY(calc(var(--t)*-1));transition:transform .7s cubic-bezier(.3,0,.2,1);pointer-events:none}
+#me{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+button{font:inherit;font-size:16px;color:inherit;min-height:52px;border:0;border-radius:9px;background:#262c45;box-shadow:0 2px 0 #0a0d18;touch-action:manipulation}
+button[aria-pressed=true]{background:#f4e9e2;color:#1d2338}
+:focus-visible{outline:2px solid #f2b56b;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#br{animation:none}#li,#pan,#desk,#floor{transition:none}}
+</style></head><body><div id="app">
+<div id="cam">
+<div id="pan"><img src="../../a/bg3.jpg" alt="An airport information desk at dusk"></div>
+<div id="li"><div id="br"><img src="../../a/dw-body.png" alt="A woman in a green blazer and a mustard scarf" style="left:0;top:0;width:390px;height:455px">
+<img class="e" id="e1" src="../../a/dw-eyes1.png" alt=""><img class="e" id="e4" src="../../a/dw-eyes4.png" alt=""><img class="e" id="e5" src="../../a/dw-eyes5.png" alt="">
+<img class="m" id="m2" src="../../a/dw-mouth2.png" alt=""><img class="m" id="m3" src="../../a/dw-mouth3.png" alt=""><img class="m" id="m4" src="../../a/dw-mouth4.png" alt=""><img class="m" id="m5" src="../../a/dw-mouth5.png" alt=""></div></div>
+<div id="desk"><img src="../../a/desk3.png" alt=""></div>
+<div id="floor"></div></div>
+<div id="me"><button data-mood="wait">Calm</button><button data-mood="happy">Delighted</button><button data-mood="puzzled">Puzzled</button><button data-mood="lean">Lean in</button><button id="blink">Blink</button><button id="talk">Talk</button></div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app'),me=$('me'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const face={mood:'wait',mouth:0,blink:false};let talking=0;
+// same rules as draw() in index.html
+const draw=()=>{const{mood,mouth,blink}=face,on=(i,v)=>$(i).style.opacity=v?1:0;
+  on('e1',blink);on('e4',!blink&&(mood=='happy'||mood=='lean'));on('e5',!blink&&mood=='puzzled');
+  const r=mouth||(talking?0:mood=='happy'?4:mood=='puzzled'?5:0);for(const m of[2,3,4,5])on('m'+m,r==m);
+  document.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mood==mood));$('talk').setAttribute('aria-pressed',!!talking)};
+const mood=m=>{face.mood=m;$('li').classList.toggle('lean',m=='lean');draw()};
+const shut=(ms=130)=>{face.blink=true;draw();setTimeout(()=>{face.blink=false;draw()},ms)};
+const blink=()=>setTimeout(()=>{if(!still.matches&&!frozen)shut();blink()},2200+Math.random()*3200);
+const talk=()=>{if(talking){clearInterval(talking);talking=0;face.mouth=0;return draw()}
+  const line='0232023320220323022000';let i=0;talking=setInterval(()=>{face.mouth=+line[i++%line.length];draw()},80);draw()};
+document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>mood(b.dataset.mood));$('blink').onclick=()=>shut(260);$('talk').onclick=talk;
+// HERS: DESK is the desk's back edge in bg3.jpg (1180 of 1688); it crosses her 345px down her 455px picture
+const DESK=1180/1688,CROSS=345,UNDER=16;
+const fit=()=>{const W=app.clientWidth,H=app.clientHeight,t=me.offsetHeight,k=Math.min(.66,Math.max(.47,(H-440)/455)),bh=(W+150)*1688/780;
+  const by=Math.min(0,H-t-((455-CROSS)*k-UNDER)-bh*DESK),s=(a,b)=>app.style.setProperty(a,b);s('--k',k);s('--t',t+'px');s('--by',by+'px')};
+addEventListener('resize',fit);new ResizeObserver(fit).observe(me);
+// ?show=calm|blink|talk2|talk3|happy|puzzled holds one expression still, for pictures
+const show=new URLSearchParams(location.search).get('show'),frozen=!!show;
+fit();draw();
+if(show){$('br').style.animation='none';const m={happy:'happy',puzzled:'puzzled',lean:'lean'}[show];if(m)mood(m);if(show=='blink')face.blink=true;if(/^talk/.test(show))face.mouth=+show[4];draw()}
+blink();
+}
+</script></body></html>
