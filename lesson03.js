@@ -1,6 +1,8 @@
 // Lesson 03: Sorry, say that again? Same shape as lesson01.js, with someone new: the desk woman.
 // Clips ending -f are far too fast, on purpose. Clips ending -s are slow.
 (window.LESSONS = window.LESSONS || {})['03'] = {
+  // for the notebook: word, pinyin, English, 1 if you say it (not just understand it)
+  words: [['对不起', 'duìbuqǐ', 'sorry', 1], ['请', 'qǐng', 'please', 1], ['再', 'zài', 'again', 1], ['说', 'shuō', 'to say, to speak', 1], ['一遍', 'yí biàn', 'one time through', 1], ['慢', 'màn', 'slow', 1], ['一点儿', 'yìdiǎnr', 'a bit', 1], ['会', 'huì', 'can', 1], ['不会', 'bú huì', 'can’t', 1], ['中文', 'Zhōngwén', 'Chinese', 1], ['谢谢', 'xièxie', 'thank you', 1], ['没关系', 'méi guānxi', 'no problem']],
   id: '03', title: 'Sorry, say that again?', country: 1,
   can: 'Get someone to repeat or slow down when you can’t follow, say you speak a little Chinese, and say thank you.',
   icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M5 12l12-5 14 5 12-5v29l-12 5-14-5-12 5z"/><path d="M17 7v29M31 12v29"/></svg>',

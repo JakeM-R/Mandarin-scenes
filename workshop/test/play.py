@@ -57,4 +57,5 @@ def go(p,les,seed,err=0,size=(390,844),fast=8,country='au',shots=None,limit=200,
 if __name__=='__main__':
     with sync_playwright() as p:
         for a in [('01',1),('01',2,.35,(375,667)),('02',3),('02',4,.35,(375,620),8,'id'),('03',5),('03',6,.35,(375,667),8,'nz'),('03',7,.5,(430,932),8,'us'),('03',8,.1)]:
-            if len(sys.argv)<2 or a[0] in sys.argv[1:]:go(p,*a)
+            if len(sys.argv)<2 or a[0] in sys.argv[1:]:
+                import json;w=json.loads(go(p,*a))['w'];print('   words tracked',len(w),'with a stroke',sum(x['n']>0 for x in w.values()))

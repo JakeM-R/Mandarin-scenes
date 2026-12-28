@@ -141,6 +141,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 <div id="top" hidden><div id="segs" aria-hidden="true"></div><button id="leave" aria-label="Leave the lesson"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
 <main id="pg"></main>
 </div>
+<script src="progress.js"></script>
 <script src="countries.js"></script>
 <script src="lesson01.js"></script>
 <script src="lesson02.js"></script>
@@ -154,11 +155,13 @@ const read=()=>{try{return JSON.parse(localStorage.getItem('scene')||'{}')||{}}c
 let S={name:'',call:null,country:null,words:'Both',speed:'Natural',runs:[],finished:[],L:{},...read()};
 if(!S.L['01'])S.L['01']={at:S.at||0,done:S.done||[]};
 if(S.L['01'].done.includes(5)&&!S.finished.includes('01'))S.finished.push('01');
-const Q=S.L[ID]=S.L[ID]||{at:0,done:[]};
-const save=()=>{const o={...read()};for(const k of['name','call','country','words','speed','runs','finished','L','quiet'])o[k]=S[k];try{localStorage.setItem('scene',JSON.stringify(o))}catch(e){}};
+const Q=new URLSearchParams(location.search).get('practise')?{at:0,done:[]}:S.L[ID]=S.L[ID]||{at:0,done:[]};
+S.w=S.w||{};S.days=S.days||[];const PR=!!new URLSearchParams(location.search).get('practise')&&S.finished.length>0,WL=PROGRESS.known(LESSONS);
+const save=()=>{const o={...read()};for(const k of['w','days','name','call','country','words','speed','runs','finished','L','quiet'])o[k]=S[k];try{localStorage.setItem('scene',JSON.stringify(o))}catch(e){}};
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 // ---------- a lesson knows every word from the lessons before it
-const RAW={...LESSONS[ID]};for(const k of['py','tone','clips','says','en','names','gl','why'])RAW[k]=Object.assign({},...ALL.filter(i=>i<=ID).map(i=>LESSONS[i][k]||{}));
+const MINE=PR?ALL.filter(i=>S.finished.includes(i)&&(!LESSONS[i].country||S.country)):ALL.filter(i=>i<=ID);
+const RAW={...LESSONS[ID]};if(PR&&MINE.some(i=>LESSONS[i].country))Object.assign(RAW,{country:1,c:['c-{c}','k-{c}'],g:['c-{g}','k-{g}'],h:['k-{h}']});for(const k of['py','tone','clips','says','en','names','gl','why'])RAW[k]=Object.assign({},...MINE.map(i=>LESSONS[i][k]||{}));
 const MARK=[/[āēīōūǖ]/,/[áéíóúǘ]/,/[ǎěǐǒǔǚ]/,/[àèìòùǜ]/],heard4=p=>(p.match(/[āēīōūǖáéíóúǘǎěǐǒǔǚàèìòùǜ]/g)||[]).map(c=>MARK.findIndex(m=>m.test(c))+1);
 const nation=i=>{const c=COUNTRIES.find(x=>x[0]==i)||['','','','','','',0];return{id:c[0],s:c[1],e:(c[6]?'the ':'')+c[1],z:c[2]}};
 if(RAW.country)for(const [i,en,z,p,mc,mk,the] of COUNTRIES){const e=(the?'the ':'')+en;RAW.py[z]=p;RAW.tone[z]=heard4(p);RAW.gl[z]=en;RAW.clips['c-'+i]={t:`你是${z}人！`,m:mc};RAW.clips['k-'+i]={t:`你是${z}人吗？`,m:mk};RAW.says['c-'+i]=`You’re from ${e}!`;RAW.says['k-'+i]=`Are you from ${e}?`}
@@ -169,7 +172,7 @@ let L=RAW;
 // who's in front of you: Li Ming, unless the lesson says someone else
 const WHO={under:46,...RAW.who},he=WHO.she?t=>t.replace(/\bhis\b/g,'her').replace(/\bhim\b/g,'her').replace(/\bHe\b/g,'She').replace(/\bhe\b/g,'she'):t=>t;
 if(RAW.who){const l=$('li'),px=(e,[x,y,w,h])=>Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});l.style.bottom=-WHO.under+'px';l.querySelectorAll('img').forEach(e=>{e.src=e.getAttribute('src').replace('a/','a/'+WHO.img);if(e.className=='e')px(e,WHO.e);if(e.className=='m')px(e,WHO.m)});l.querySelector('img').alt=WHO.alt;$('app').style.setProperty('--lean',WHO.lean);$('desk').hidden=false;$('desk').firstChild.src='a/'+WHO.desk;$('floor').style.height='650px'}
-document.title=`Lesson ${ID}: ${RAW.title}`;$('bg').src='a/'+RAW.bg;$('bg').alt=RAW.bgAlt;if(RAW.frames){$('frm').src='a/'+RAW.frames;$('frm').hidden=false}
+document.title=PR?'Practise':`Lesson ${ID}: ${RAW.title}`;$('bg').src='a/'+RAW.bg;$('bg').alt=RAW.bgAlt;if(RAW.frames){$('frm').src='a/'+RAW.frames;$('frm').hidden=false}
 if(RAW.glass){const m=`url(a/${RAW.glass}) 0 0/100% auto no-repeat`;$('sky').style.webkitMask=m;$('sky').style.mask=m}if(RAW.origin)$('pan').style.transformOrigin=RAW.origin;
 const rnd=a=>a[Math.floor(Math.random()*a.length)],mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 const norm=s=>s.replace(/[，。！？,.!?\s]/g,'');
@@ -266,7 +269,7 @@ const ASK=/什么|吗|呢|哪/;
 const EN2=l=>Nm(L.en[l.join('')]||'');
 const swap=(q)=>wait(done=>{const m=el('<div class="ws mine"></div>',me),l=[...q.line];let left=Object.keys(q.to).length;l.forEach((z,i)=>{const t=q.to[i],e=btn(word(z),()=>{if(!t||l[i]==t)return;l[i]=t;e.innerHTML=word(t);e.className='wd turn';if(!--left)setTimeout(()=>done([l,m]),420/(window.__fast||1))},'wd'+(t?' flip':''));if(!t)e.disabled=true;m.append(e)})});
 const fill=(q)=>wait(done=>{const pre=q.pre||[],m=el('<div class="ws mine"></div>',me),box=el('<div class="tiles"></div>',me);let i=pre.length;const paint=()=>{m.innerHTML=q.ok.map((z,n)=>n<i?wd(z):'<span class="gap"></span>').join('')};paint();
-  mix(q.tiles).forEach(z=>{const b=btn(wd(z),()=>{if(z==q.ok[i]){i++;b.classList.add('used');paint();note(zhed(q.n));if(i==q.ok.length)setTimeout(()=>done(m),260/(window.__fast||1))}else{q.miss=(q.miss||0)+1;b.classList.remove('bad');b.offsetWidth;b.classList.add('bad');mood('puzzled');setTimeout(()=>face.mood=='puzzled'&&mood('wait'),900);const g={'你':'you','我':'I','叫':'called','是':'am or are','不是':'not','什么':'what','名字':'name','吗':'the question word','{N}':'your name',...L.gl};note(`<span class="zh" lang="zh">${z=='{N}'?esc(S.name):z}</span> is ${g[z]}. ${q.miss>1?`You need <span class="zh" lang="zh">${esc(Nm(q.ok[i]))}</span> next.`:i>pre.length?'Not next.':'Not first.'}`,'no')}},'tile');box.append(b)})});
+  mix(q.tiles).forEach(z=>{const b=btn(wd(z),()=>{if(z==q.ok[i]){i++;b.classList.add('used');paint();note(zhed(q.n));if(i==q.ok.length)setTimeout(()=>done(m),260/(window.__fast||1))}else{q.miss=(q.miss||0)+1;(q.bad=q.bad||[]).push(q.ok[i]);b.classList.remove('bad');b.offsetWidth;b.classList.add('bad');mood('puzzled');setTimeout(()=>face.mood=='puzzled'&&mood('wait'),900);const g={'你':'you','我':'I','叫':'called','是':'am or are','不是':'not','什么':'what','名字':'name','吗':'the question word','{N}':'your name',...L.gl};note(`<span class="zh" lang="zh">${z=='{N}'?esc(S.name):z}</span> is ${g[z]}. ${q.miss>1?`You need <span class="zh" lang="zh">${esc(Nm(q.ok[i]))}</span> next.`:i>pre.length?'Not next.':'Not first.'}`,'no')}},'tile');box.append(b)})});
 // say it first, then show it; nothing on screen gives it away
 const free=(q)=>wait(done=>{const id=run;let t0=performance.now(),ms=null,help=0;
   const show=()=>{ms=Math.round(performance.now()-t0);clearTimeout(lean);quiet();mood('wait');me.querySelectorAll('.go,.sm').forEach(e=>e.remove());tiles()};
@@ -282,6 +285,9 @@ const fault=(k,goods)=>{const a=cutup(k).map(x=>x.z),left=(x,y)=>{y=[...y];retur
   const [g,extra,miss]=goods.map(s=>cutup(norm(s)).map(x=>x.z)).map(g=>[g,left(a,g),left(g,a)]).sort((p,q)=>p[1].length+p[2].length-q[1].length-q[2].length)[0];
   if(!extra.length&&!miss.length)return'Right words, wrong order.';if(!miss.length)return`${COUNT[extra.length]||'Too many words,'} too many.`.replace('Too many words, too many','Too many words');if(!extra.length)return'Something’s missing.';return a.length>g.length?'Too many words, and one you need is missing.':'Those words don’t go together.'};
 const nudge=(n,why,good,tiles)=>{const g=norm(good),f=tiles.filter(t=>g.startsWith(t)).sort((a,b)=>b.length-a.length)[0],z=t=>`<span class="zh" lang="zh">${esc(Nm(t))}</span>`;return why+(n==1?' Say it again.':n==2?` Start with ${z(f)}.`:` Say ${z(nice(g))}${/？$/.test(nice(g))?'':'.'}`)};
+// ---------- what the notebook remembers: words you got right from memory, and words you missed
+const words=t=>cutup(t).map(x=>x.z);
+const mark=(a,ok,goods)=>{const said=words(a.k);if(ok){if(a.help)PROGRESS.seen(S,WL,said);else PROGRESS.test(S,WL,said,[],a.ms)}else{const g=goods.map(x=>words(norm(x))).map(x=>[x,x.filter(z=>!said.includes(z))]).sort((p,q)=>p[1].length-q[1].length)[0];PROGRESS.test(S,WL,[],g[1])}save()};
 // ---------- the taught beats
 async function step(q){
   const id=run;clear();q={...q};
@@ -290,30 +296,31 @@ async function step(q){
         if(x==a){b[x].className='yes';pips.children[n].className='d';note('Right.','ok');mood('happy');await chime('ok');guard(id);bubble(c);await beat(1500);b[x].className='';note(zhed(q.n));mood('wait');break}
         b[x].className='nah';note(he('No. Here’s what he said.'),'no');await chime('no');guard(id);await speak(c);await beat(1500);b[x].className='';note(zhed(q.n))}}
     return true}
-  if(q.k=='free'){hideBub();for(let miss=0;;miss++){clear();if(miss)note(nudge(miss,q.why,q.ok[0],q.tiles),'no');else note(zhed(q.n));
-      const a=await free({...q});guard(id);if(q.ok.includes(a.k)){await right(q,a.m,miss?'':EN2(a.l));return !miss}
+  if(q.k=='free'){hideBub();if(q.c){note(zhed(q.n));await speak(q.c,{hide:1})}for(let miss=0;;miss++){clear();if(miss&&q.c)await speak(q.c,{hide:1});if(miss)note(nudge(miss,q.why,q.ok[0],q.tiles),'no');else note(zhed(q.n));
+      const a=await free({...q,peek:!!q.c});guard(id);if(!miss)mark(a,q.ok.includes(a.k),q.ok);if(q.ok.includes(a.k)){await right(q,a.m,miss?'':EN2(a.l));return !miss}
       mood('puzzled');a.m.classList.add('no');q.why=L.why[a.k]?L.why[a.k]:L.en[a.k]?`That’s “${esc(EN2(a.l))}”`:fault(a.k,q.ok);if(!L.why[a.k]&&L.en[a.k])q.why+=/[?…!]$/.test(EN2(a.l))?'':'.';await chime('no');guard(id)}}
   // his line first, then your part appears under it
   if(q.c)await speak(q.c,{g:q.g,hide:q.hide,m:q.m,tone:q.k=='tap'});else if(q.k!='fill'||!q.pre)hideBub();else hideBub();
   note(zhed(q.n));let m,l=q.line;
   if(q.k=='swap'){[l,m]=await swap(q);guard(id);note(zhed(q.say));await say1(l,{el:m,q:ASK.test(l.join(''))})}
   if(q.k=='tap')m=await say1(l,{q:q.q});
-  if(q.k=='fill'){if(!q.pre){const g=btn('I’ve said it',()=>{},'go');me.append(g);const lean=setTimeout(()=>{if(id===run&&!playing&&g.isConnected)mood('lean')},7000);await wait(r=>g.onclick=r);clearTimeout(lean);guard(id);quiet();mood('wait');g.remove()}m=await fill(q);guard(id);l=q.ok;if(q.after){me.querySelector('.tiles').remove();note(zhed(q.after));if(q.model)speak(q.model,{tone:1}).catch(()=>{});await say1(l,{el:m,q:ASK.test(l.join(''))})}}
-  guard(id);quiet();await right(q,m,EN2(l));return true}
+  if(q.k=='fill'){if(!q.pre){const g=btn('I’ve said it',()=>{},'go');me.append(g);const lean=setTimeout(()=>{if(id===run&&!playing&&g.isConnected)mood('lean')},7000);await wait(r=>g.onclick=r);clearTimeout(lean);guard(id);quiet();mood('wait');g.remove()}m=await fill(q);guard(id);l=q.ok;PROGRESS.seen(S,WL,l);if(q.after){me.querySelector('.tiles').remove();note(zhed(q.after));if(q.model)speak(q.model,{tone:1}).catch(()=>{});await say1(l,{el:m,q:ASK.test(l.join(''))})}}
+  guard(id);quiet();if(q.k!='fill'){PROGRESS.seen(S,WL,l);save()}await right(q,m,EN2(l));return true}
 // the first thing you see: where you are, and who that is
 const tale=async(t,ms)=>{const e=$('ttl');e.className='tale';e.textContent=t;e.offsetWidth;e.classList.add('on');await beat(ms);e.classList.remove('on');await sleep(420);e.className=''};
 const arrive=async()=>{scenery(L.scene.arrive);for(const [i,[t,ms]] of L.arrive.entries()){if(i==(L.scene.enter??L.arrive.length-1))move(0,true).catch(()=>{});await tale(t,ms)}};
 const title=async(t)=>{$('ttl').textContent=t;$('ttl').classList.add('on');await sleep(1500);$('ttl').classList.remove('on')};
 async function start(p0=0){
-  stop();L=window.__L=bind();const id=run;pg.hidden=true;$('top').hidden=false;clear();hideBub();$('li').classList.add('off');segs(p0,0);$('dusk').style.opacity=p0*L.dusk;walkOn(p0);$('hall').innerHTML=$('sky').innerHTML='';fit(1);
+  stop();if(PR)set();L=window.__L=bind();const id=run;pg.hidden=true;$('top').hidden=false;clear();hideBub();$('li').classList.add('off');segs(p0,0);$('dusk').style.opacity=p0*L.dusk;walkOn(p0);$('hall').innerHTML=$('sky').innerHTML='';fit(1);
   try{play('noise');await ready;if(L.country)await Promise.all([...'cgh'].flatMap(k=>L[k]||[]).map(load));let first=true;
     for(let p=p0;p<L.parts.length;p++){const P=L.parts[p];Q.at=p;save();segs(p,0);
       if(!first){clear();hideBub();mood('wait');scenery(L.scene.cut[p]);$('dusk').style.opacity=p*L.dusk;walkOn(p,1);if(P.meet){$('li').classList.add('walk','off');await sleep(1500);$('li').classList.remove('walk')}else await sleep(1100)}
       if(P.meet){await meet(P);return}
-      const met=first&&!p;if(met)await arrive();
+      const met=first&&!p&&!PR;if(met)await arrive();
       title(P.t).catch(()=>{});if(met){hush();await sleep(1300)}else if(first){scenery(L.scene.cut[p]);await sleep(400);await move(0,true);hush()}else await sleep(1500);first=false;mood('wait');
-      const list=[...P.beats];let n=0;while(list.length){const q=list.shift(),r=await step(q);if(P.again&&!r)list.push(q);else n++;segs(p,n/P.beats.length)}
+      const list=[...P.beats];let n=0;const tried=new Set();while(list.length){const q=list.shift(),r=await step(q);if(PR&&!tried.has(q)){tried.add(q);PR1.of++;if(r)PR1.first++}if(P.again&&!r)list.push(q);else n++;segs(p,n/P.beats.length)}
       if(!Q.done.includes(p))Q.done.push(p);save()}
+    if(PR)practised();
   }catch(e){if(!(e instanceof Gone)){console.error(e);home()}}}
 // ---------- the meeting, alone
 const look=(t,vk,k)=>{for(const p in t.r)if(p.split('|').includes(k)){const x=t.r[p];return x.v?(x.v[vk]?{...x.v[vk]}:{...x,v:0}):{...x}}return{say:['what'],mood:'puzzled'}};
@@ -329,7 +336,7 @@ async function turn(t,w,log){
   clear();hideBub();if(t.noise){mood('lean');note('A plane goes over.');jet(SKY.low);await play('noise');guard(id);clear()}
   await sleep(250);if(cur.length)await speak(cur[0],{hide:1,m:t.noise?'lean':'wait'});
   for(;;){const good=(v||t).good;clear();note(miss?why:esc(t.task),miss?'no':'');const a=await free({tiles:(v&&v.tiles)||t.tiles,peek:cur.length});guard(id);
-    const r=look(t,vk,a.k),en=EN2(a.l);rec.tries++;rec.help+=a.help;rec.ms??=a.ms;if(rec.ok==null){rec.ok=r.ok?1:0;rec.you=nice(a.k)}
+    const r=look(t,vk,a.k),en=EN2(a.l);if(!rec.tries||r.ok&&miss==0)mark(a,!!r.ok,(v||t).good);rec.tries++;rec.help+=a.help;rec.ms??=a.ms;if(rec.ok==null){rec.ok=r.ok?1:0;rec.you=nice(a.k)}
     if(r.knows)w.knows=1;if(r.wang)w.wang=1;else if(r.ok&&t.id=='check')w.wang=0;
     let heard=r.any?rnd(r.any):(r.say||[]).slice(0,r.asked&&r.say.length>1?-1:9);if(r.slow||r.end||r.ok&&r.noise&&w.noise)heard=[];if(r.tease&&w.tease)heard=['tease1','tease2'];if(r.ok&&t.id=='hello'&&w.tells){heard=['iam'];w.knows=1}
     me.querySelectorAll('.tiles,.go,.sm').forEach(e=>e.remove());
@@ -341,16 +348,28 @@ async function turn(t,w,log){
     miss++;mood('puzzled');note(what,'no');await chime('no');guard(id);for(const c of heard){await speak(c,{hide:1,m:r.mood||'wait'});await sleep(500)}
     if(r.then){vk=r.then;v=t.v[vk]}if(r.asked)cur=[r.say[r.say.length-1]];
     const g=(v||t).good[0];why=nudge(miss,what,g,(v&&v.tiles)||t.tiles);if(cur.length)await speak(cur[0],{slow:r.slow,hide:miss<3})}}
-const pace=()=>{const a=S.runs.filter(x=>x.v==3&&(x.l||'01')==ID).map(x=>x.turns.map(t=>t.ms).filter(x=>x)).filter(x=>x.length).map(x=>x.reduce((p,q)=>p+q,0)/x.length/1000);if(!a.length)return'';const n=a[a.length-1].toFixed(1);return`<p class="mu">You took ${n} seconds to answer, on average${a.length>1?`. Your first time it was ${a[0].toFixed(1)}`:''}.</p>`};
+const pace=()=>{const a=S.runs.filter(x=>x.v==3&&x.kind!='practice'&&(x.l||'01')==ID).map(x=>x.turns.map(t=>t.ms).filter(x=>x)).filter(x=>x.length).map(x=>x.reduce((p,q)=>p+q,0)/x.length/1000);if(!a.length)return'';const n=a[a.length-1].toFixed(1);return`<p class="mu">You took ${n} seconds to answer, on average${a.length>1?`. Your first time it was ${a[0].toFixed(1)}`:''}.</p>`};
 const results=(log,w)=>{const n=log.filter(x=>x.ok).length;
 page(`<h1>${w.wang?L.txt.wrong:L.txt.met}</h1><p>${n==log.length?'Every answer right first time.':`${n} of ${log.length} answers right first time.`} ${w.wang?L.txt.fix:''}</p>${pace()}<div id="go"></div><h2>What you said</h2><div id="rows"></div>`);
 const g=$('go'),m=L.parts.length-1,on=NEXT&&S.finished.includes(ID)&&!w.wang;if(on)g.append(btn(`On to Lesson ${NEXT}`,()=>location.href='lesson.html?l='+NEXT,'big go'));g.append(btn(he('Meet him again'),()=>start(m),on?'big':'big go'),...[...new Set(log.filter(x=>!x.ok).map(x=>x.part))].slice(0,2).map(p=>btn(`Practise: ${L.parts[p].t}`,()=>start(p))),btn('Done',()=>{stop();home()}));
 log.forEach(x=>{const r=el('<div class="row"></div>',$('rows'));if(x.ask.length)el(line(he('He said'),x.ask.map(c=>L.clips[c].t).join(''),x.ask.map(said).join(' ')),r);else el(`<p class="mu">${esc(L.txt.silent)}</p>`,r);
 el(line('You said',x.you,Nm(L.en[norm(x.you)]||x.why||'')),r);if(!x.ok)el(line('Better',x.good,Nm(L.en[norm(x.good)]||'')),r)})};
+// ---------- practice: short sentences from finished lessons, picked for the words you're least sure of
+const PR1={first:0,of:0,was:{}};
+const pool=()=>{const o=[];for(const i of MINE){const X=LESSONS[i],mine=!X.who;for(const P of X.parts)if(P.again)for(const b of P.beats)o.push({...b,n:mine?b.n:b.n.replace(/\bher\b/g,'him'),then:mine?b.then:undefined,tn:undefined});
+  if(mine)for(const t of X.turns){const V=t.v?Object.entries(t.v):[[null,t]];for(const[k,v]of V){const c=v.ask[0]&&v.ask[0][0];if(!c||t.noise||v.later||t.alt)continue;const ok=v.good.map(norm);for(const s in t.r){const r=t.r[s];if((r.v&&r.v[k]?r.v[k]:r).ok)ok.push(...s.split('|'))}o.push({k:'free',c,n:'Listen, then answer him.',ok:[...new Set(ok)],tiles:v.tiles||t.tiles})}}}return o};
+const weak=()=>PROGRESS.weak(S,WL).filter(k=>MINE.includes(k.id));
+const set=()=>{Object.assign(PR1,{first:0,of:0,was:Object.fromEntries(Object.entries(S.w).map(([z,o])=>[z,o.n]))});const w=Object.fromEntries(weak().map(k=>[k.z,k.s]));let p=pool().map(b=>({b,l:words(b.ok[0]),r:Math.random()})),pick=[];const left={...w};
+  while(pick.length<8&&p.length){p.forEach(x=>x.s=x.l.reduce((a,z)=>a+(left[z]||0),0)/Math.sqrt(x.l.length)+x.r*.8-(pick.some(y=>y.ok[0]==x.b.ok[0])?9:0));p.sort((a,b)=>b.s-a.s);const x=p.shift();if(x.s<-4)break;pick.push(x.b);x.l.forEach(z=>left[z]=(left[z]||0)*.35)}
+  RAW.parts=[{t:'Practice',again:1,beats:mix(pick)}];RAW.arrive=[];$('segs').innerHTML=''};
+const toNote=()=>location.href='./?notebook=1';
+const corner=()=>{hush();++run;const w=weak().slice(0,8);page(`<div><div class="hd">${plane}<a class="back" href="./?notebook=1">Your notebook</a></div><h1 style="margin-top:8px">Practise</h1></div><p>Eight short sentences, from memory. Say each one before you build it.</p>${w.length?`<p class="mu">Mostly for these words</p><div class="ws" style="justify-content:flex-start">${w.map(k=>wd(k.z)).join('')}</div>`:''}<div id="go"></div>`);$('go').append(btn('Start',()=>start(0),'big go'))};
+const practised=()=>{S.runs.push({v:3,l:'p',at:new Date().toISOString(),kind:'practice',first:PR1.first,of:PR1.of});save();const up=Object.keys(S.w).filter(z=>S.w[z].n>(PR1.was[z]||0)&&WL[z]&&WL[z].say),dn=Object.keys(S.w).filter(z=>S.w[z].n<(PR1.was[z]||0)||S.w[z].bad&&S.w[z].down==PROGRESS.today()).filter(z=>WL[z]&&WL[z].say),list=a=>`<div class="ws" style="justify-content:flex-start">${a.map(z=>wd(z)).join('')}</div>`;
+page(`<h1>${PR1.first==PR1.of?'All of them, first time.':`${PR1.first} of ${PR1.of} right first time.`}</h1><div id="go"></div>${up.length?`<h2>One stroke stronger</h2>${list(up)}`:'<p class="mu">A word gains one stroke a day at most, so these already have today’s.</p>'}${dn.length?`<h2>Still shaky</h2>${list(dn)}`:''}`);$('go').append(btn('Back to the notebook',toNote,'big go'),btn('Another round',()=>start(0),'big'))};
 // ---------- home
 const plane='<svg width="42" height="42" viewBox="0 0 48 48" fill="#ffd0a0" aria-hidden="true"><path d="M44 5c-2-2-6-1-9 2l-7 7L8 9 5 12l16 9-8 8-6-1-3 3 7 4 4 7 3-3-1-6 8-8 9 16 3-3-5-20 7-7c3-3 4-7 2-9z"/></svg>';
 let beep=0,touched=false,offline=false;
-const home=()=>{hush();const id=++run;clearInterval(beep);if(Q.at>=L.parts.length)Q.at=0;
+const home=()=>{if(PR)return corner();hush();const id=++run;clearInterval(beep);if(Q.at>=L.parts.length)Q.at=0;
 page(`<div><div class="hd">${L.icon||plane}<a class="back" href="./">Your room</a></div><h1 style="margin-top:8px">Lesson ${ID}</h1><p class="mu">${esc(L.title)}</p></div><p>${esc(L.can)}</p>
 <div class="card" id="card"><label for="name">Name</label><input id="name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Write your name">${L.country?`<label for="land">Country</label><select id="land"><option value="">Choose your country</option>${COUNTRIES.map(c=>`<option value="${c[0]}">${esc(c[1])}</option>`).join('')}</select>`:''}</div><div id="call"></div><div id="go"></div>
 <h2>In this lesson</h2><div class="list" id="list"></div>

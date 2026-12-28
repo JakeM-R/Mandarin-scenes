@@ -63,10 +63,10 @@ with sync_playwright() as p:
     s.shutdown(); s.server_close(); c.set_offline(True)     # the server is really gone
     g.reload(); settle(g); shot(g, '5-offline')
     check('offline: room opens', g.evaluate('!!window.THREE') and not g.is_visible('#wait'))
-    check('offline: fonts load', g.evaluate("['Outfit','Libre Baskerville','Noto Serif SC'].every(f=>[...document.fonts].some(x=>x.family.replace(/\"/g,'')==f&&x.status=='loaded'))"))
-    go(g, 'Notebook'); settle(g); shot(g, '6-notebook'); g.click('text=Pinyin')
+    check('offline: fonts load', g.evaluate("['Outfit','Libre Baskerville','WenKai'].every(f=>[...document.fonts].some(x=>x.family.replace(/\"/g,'')==f&&x.status=='loaded'))"))
+    go(g, 'Notebook'); settle(g); shot(g, '6-notebook'); g.click('#nb [role=tab] >> nth=3'); g.wait_for_timeout(900); g.click('#nb >> text=Pinyin')
     want = {**keep, 'words': 'Pinyin'}; check('leaves other saved data alone', data(g) == want, data(g))
-    g.click('#back'); go(g, 'Door'); settle(g); shot(g, '7-door-dusk')
+    g.click('#nb .shut'); g.wait_for_timeout(900); go(g, 'Door'); settle(g); shot(g, '7-door-dusk')
     check('Lesson 2 locked until Lesson 1 is finished', g.evaluate(lit)[:3] == [True, False, False])
     # the same finish the lesson writes today: done contains 5
     g.evaluate("{const d=JSON.parse(localStorage.scene);d.done.push(5);localStorage.scene=JSON.stringify(d)}"); g.reload(); settle(g); go(g, 'Door'); settle(g); shot(g, '8-lesson-2-open')

@@ -1,6 +1,8 @@
 // Lesson 01: Meeting someone. Everything the lesson teaches, says and accepts lives here.
 // {N} is the learner's own name. Clip names match the files in a/. 'name!' is their recorded name, if they have one.
 (window.LESSONS = window.LESSONS || {})['01'] = {
+  // for the notebook: word, pinyin, English, 1 if you say it (not just understand it)
+  words: [['你好', 'nǐ hǎo', 'hello', 1], ['你', 'nǐ', 'you', 1], ['我', 'wǒ', 'I, me', 1], ['叫', 'jiào', 'to be called', 1], ['什么', 'shénme', 'what', 1], ['名字', 'míngzi', 'name', 1], ['是', 'shì', 'am, is, are', 1], ['不是', 'bú shì', 'is not, no', 1], ['吗', 'ma', 'makes it a question', 1]],
   id: '01', title: 'Meeting someone',
   can: 'Say hello, give your name, ask someone theirs, and put them right when they get it wrong.',
   names: { jake: ['n-jake', '杰克', 'Jiékè'], jack: ['n-jake', '杰克', 'Jiékè'], mark: ['n-mark', '马克', 'Mǎkè'], anna: ['n-anna', '安娜', 'Ānnà'], tom: ['n-tom', '汤姆', 'Tāngmǔ'], emma: ['n-emma', '艾玛', 'Àimǎ'], lisa: ['n-lisa', '丽莎', 'Lìshā'] },

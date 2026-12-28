@@ -1,6 +1,8 @@
 // Lesson 02: Where are you from? Same shape as lesson01.js.
 // {C} is the learner's country. {G} and {H} are countries he guesses wrongly. {c} {g} {h} are their clips, {CE} "the UK", {CS} "UK".
 (window.LESSONS = window.LESSONS || {})['02'] = {
+  // for the notebook: word, pinyin, English, 1 if you say it (not just understand it)
+  words: [['人', 'rén', 'person', 1], ['呢', 'ne', 'and…?', 1], ['也', 'yě', 'also, too', 1], ['很', 'hěn', 'very', 1], ['高兴', 'gāoxìng', 'glad, happy', 1], ['中国', 'Zhōngguó', 'China'], ['哪', 'nǎ', 'which'], ['国', 'guó', 'country'], ['认识', 'rènshi', 'to meet, to know']],
   id: '02', title: 'Where are you from?', country: 1,
   can: 'Say where you’re from, ask it back, put him right when he guesses wrong, and say you’re glad too.',
   icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-7 5-10 11-10 18s3 13 10 18c7-5 10-11 10-18S31 11 24 6z"/></svg>',
