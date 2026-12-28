@@ -16,4 +16,4 @@ On an iPhone, open that in Safari, then Share, then Add to Home Screen.
 
 ## Credits
 
-Voice made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache 2.0). Fonts are Outfit, Libre Baskerville and Noto Serif SC (Open Font License, in `fonts/`).
+Voice made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache 2.0). The room is drawn with [three.js](https://threejs.org) (MIT). Fonts are Outfit, Libre Baskerville and Noto Serif SC (Open Font License, in `fonts/`).

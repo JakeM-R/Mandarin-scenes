@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || u.origin !== location.origin) return;
   e.respondWith((async () => {
     const c = await caches.open(NAME);
-    const hit = await c.match(u.href, { ignoreSearch: true });
+    const hit = await c.match(u.href, { ignoreSearch: true }) || (r.mode === 'navigate' && await c.match('./'));
     if (!hit) return fetch(r);
     // iPhones ask for sound in pieces and refuse a whole file in reply.
     const m = /^bytes=(\d+)-(\d*)$/.exec(r.headers.get('range') || '');
