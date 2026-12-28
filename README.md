@@ -8,7 +8,8 @@ On an iPhone, open that in Safari, then Share, then Add to Home Screen.
 
 ## Working on it
 
-- `index.html`: the app. `lesson01.js`: the lesson. `a/`: pictures and sound. `fonts/`: fonts.
+- `index.html`: the lesson list. `lesson.html?l=02`: plays any lesson. `lesson01.js`, `lesson02.js`: what each one teaches. `countries.js`: countries you can be from. `a/`: pictures and sound. `fonts/`: fonts.
+- After changing a lesson, run `node workshop/test/check_lessons.js`, then `python3 workshop/test/play.py`.
 - Run `python3 tools/build.py` before every push. It rebuilds `sw.js`, which saves the app for offline use. Without it, people keep the old version.
 - `fonts/noto-serif-sc.woff2` holds only the characters the course uses. A lesson with a new character needs it rebuilt.
 - To try it locally: `python3 -m http.server`, then open http://localhost:8000.

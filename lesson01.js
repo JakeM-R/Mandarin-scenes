@@ -1,12 +1,19 @@
 // Lesson 01: Meeting someone. Everything the lesson teaches, says and accepts lives here.
 // {N} is the learner's own name. Clip names match the files in a/. 'name!' is their recorded name, if they have one.
-window.LESSON = {
+(window.LESSONS = window.LESSONS || {})['01'] = {
   id: '01', title: 'Meeting someone',
   can: 'Say hello, give your name, ask someone theirs, and put them right when they get it wrong.',
   names: { jake: ['n-jake', '杰克', 'Jiékè'], jack: ['n-jake', '杰克', 'Jiékè'], mark: ['n-mark', '马克', 'Mǎkè'], anna: ['n-anna', '安娜', 'Ānnà'], tom: ['n-tom', '汤姆', 'Tāngmǔ'], emma: ['n-emma', '艾玛', 'Àimǎ'], lisa: ['n-lisa', '丽莎', 'Lìshā'] },
   // Beats. tap: say it, tapping each word. swap: change a sentence into a new one, then say it.
   // fill: put your answer together, corrected word by word. ear: quick listening. free: from memory.
   // c: what he says. g: meaning of each of his words. hide: he speaks, but you only hear it.
+  bg: 'bg.jpg', bgAlt: 'An airport arrivals hall at sunset', frames: 'frames.png', dusk: .09,
+  scene: {
+    arrive: [['jet', 'land'], ['case', 1040, 900], ['coat', 1000, 2600], ['pack', 1100, 5200]], meet: [['pack', 1000], ['jet', 'climb']],
+    cut: [[], [['coat', 1010], ['pack', 1080, 700]], [['jet', 'climb'], ['pack', 1030], ['case', 1095, 1100]], [['coat', 1090], ['case', 1000, 500]], [['jet', 'land'], ['case', 1060], ['coat', 1015, 900]], [['pack', 1000], ['coat', 1050, 500], ['jet', 'climb']]] },
+  sky: { land: { w: 120, from: [120, 470], to: [760, 770], a: 7, ms: 9500 }, climb: { w: 84, from: [100, 700], to: [800, 330], a: -13, ms: 12000 }, low: { w: 330, from: [-260, 520], to: [900, 300], a: -7, ms: 4400, c: '#1a1c34' } },
+  fin: ['end!', 'endwang'],
+  txt: { met: 'You met Li Ming.', wrong: 'He still thinks you’re Wang Lan.', fix: 'Tell him 不是 next time.', silent: 'You had to find out who he was.', believes: 'He believes you. He’ll call you Wang Lan until you correct him.', still: 'He believes you. You’re Wang Lan now.' },
   arrive: [['You’ve just landed in China.', 2600], ['It’s evening, and someone has come to meet you.', 3000], ['His name is Li Ming. He’ll give you your first words.', 3600]],
   parts: [
     { t: 'Giving your name', x: 0, beats: [
