@@ -8,7 +8,7 @@ On an iPhone, open that in Safari, then Share, then Add to Home Screen.
 
 ## Working on it
 
-- `index.html`: the 3D room, which is the menu. `lib/`: three.js r128, which draws it. `lessons.html`: a plain list, if 3D can't start. `lesson.html?l=02`: plays any lesson. `lesson01.js` and so on: what each one teaches. `countries.js`: countries you can be from. `a/`: pictures and sound. `fonts/`: fonts.
+- `index.html`: the 3D room, which is the menu. `room/`: its shapes, light and views, made by `workshop/room/build`. `lib/`: three.js r128, which draws it. `lessons.html`: a plain list, if 3D can't start. `lesson.html?l=02`: plays any lesson. `lesson01.js` and so on: what each one teaches. `countries.js`: countries you can be from. `a/`: pictures and sound. `fonts/`: fonts.
 - After changing a lesson, run `node workshop/test/check_lessons.js`, then `python3 workshop/test/play.py`. For the room, `python3 workshop/test/room.py`.
 - After changing a lesson, run `node workshop/test/check_lessons.js`, then `python3 workshop/test/play.py`.
 - Run `python3 tools/build.py` before every push. It rebuilds `sw.js`, which saves the app for offline use. Without it, people keep the old version.

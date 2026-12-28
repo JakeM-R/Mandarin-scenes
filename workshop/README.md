@@ -31,6 +31,12 @@ Same files and same rules for showing them as Li Ming. What differs, in the play
 
 The desk woman is `zf_099`. `voice/rec3.py` recorded her; `voice/alt.py` made the better take of 没关系. Clips ending `-f` are 1.55 times normal speed, on purpose.
 
-## The room's chosen style
+## The room
 
-`room/style/` holds the "Painted film" samples: one corner of the room with four window views, and the scripts that painted them (`st2.py` is the modern version Jake chose). They are still pictures. The live room doesn't look like this yet.
+- `room/style/`: the "Painted film" samples Jake chose, still pictures of one corner.
+- `room/build/scene.py`: the room, modelled in code. `make.py` works out the light and writes `/room/`. `views.py` paints what's outside the window.
+- To change the room: `gcc -O3 -march=native -ffast-math -o /tmp/bake bake.c -lm -lpthread`, then `python3 make.py 24` for a quick look (3 minutes) or `python3 make.py 150` for the real thing (about 15).
+- The page only colours the stored light, so time of day and the lamp cost nothing. Red is daylight and shade, green is sun, blue is the lamp.
+- The page draws the dark lines and paper grain. It only redraws when something moves, and drops to fewer pixels if a phone can't keep up.
+- Dashed outlines are `ghosts` in `index.html`. A finished lesson shows its own part (`k01`, `k02`, `k03`) instead.
+- `room/index.html` is the first rough room, kept for reference.

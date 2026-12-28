@@ -4,7 +4,7 @@ import functools, http.server, json, pathlib, shutil, subprocess, sys, tempfile,
 from playwright.sync_api import sync_playwright
 root = pathlib.Path(__file__).resolve().parents[2]
 out = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp()); out.mkdir(exist_ok=True, parents=True)
-ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 bad = []
 def check(what, ok, info=''):
     print('ok  ' if ok else 'FAIL', what, '' if ok else info)
@@ -28,7 +28,9 @@ def phone(b, size=(390, 844), notch=(59, 34), data=None):
     return c, g
 def go(g, name): g.click('#lb'); g.click(f'#list button:text-is("{name}")')
 data = lambda g: g.evaluate("JSON.parse(localStorage.scene||'{}')")
-def settle(g, ms=3500): g.wait_for_timeout(ms)
+def settle(g, ms=3500):
+    if g.query_selector('#dots'): g.wait_for_function('window.__room')
+    g.wait_for_timeout(ms)
 def shot(g, n): g.screenshot(path=out / f'{n}.png')
 lit = "[...document.querySelectorAll('#out button')].map(b=>b.className.includes('lit'))"
 
@@ -42,9 +44,9 @@ with sync_playwright() as p:
     g.click('text=Go to the card'); g.fill('#name', 'Bartholomew-Alexander-James'); check('name stops at 20 letters', len(data(g)['name']) == 20, data(g))
     g.fill('#name', '   '); check('a name of spaces is no name', data(g)['name'] == '')
     g.fill('#name', 'Jake'); settle(g); shot(g, '3-card')
-    g.click('#back'); go(g, 'Radio'); check('radio offers Slow and Natural only', g.locator('#opts button').all_inner_texts() == ['Slow', 'Natural'])
-    g.click('text=Slow'); g.click('#back'); go(g, 'Window'); g.click('text=Night'); g.click('#back'); go(g, 'Lamp')
-    d = data(g); check('saved in the shared data', d == dict(name='Jake', call=None, speed='Slow', room=dict(time='Night', lamp=False)), d)
+    g.click('#back'); go(g, 'Speaker'); check('speaker offers Slow and Natural only', g.locator('#opts button').all_inner_texts() == ['Slow', 'Natural'])
+    g.click('text=Slow'); g.click('#back'); go(g, 'Window'); g.click('text=Night'); g.click('text=Big city'); g.click('#back'); go(g, 'Lamp')
+    d = data(g); check('saved in the shared data', d == dict(name='Jake', call=None, speed='Slow', room=dict(time='Night', view='Big city', lamp=False)), d)
     check('nothing saved under the old key', g.evaluate("localStorage.getItem('room')") is None)
     go(g, 'Door'); settle(g); shot(g, '4-door-night')
     check('only Lesson 1 is lit', g.evaluate(lit) == [True] + [False] * 23)
