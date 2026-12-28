@@ -1,6 +1,5 @@
 """Checks the room on a simulated phone. Run: python3 workshop/test/room.py [folder for pictures]
-Works on a copy, laid out two ways: as the files are now (room.html + index.html), and as they will be
-once the room is the first page (room as index.html, the lesson as lesson.html, a made-up lesson02.js)."""
+Works on a copy of the app, with and without a connection."""
 import functools, http.server, json, pathlib, shutil, subprocess, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
 root = pathlib.Path(__file__).resolve().parents[2]
@@ -13,10 +12,6 @@ def check(what, ok, info=''):
 def serve(final):
     d = pathlib.Path(tempfile.mkdtemp())
     shutil.copytree(root, d, dirs_exist_ok=True, ignore=shutil.ignore_patterns('.git', 'workshop'))
-    if final:
-        if not (d / 'lesson.html').exists(): (d / 'index.html').rename(d / 'lesson.html')
-        (d / 'room.html').rename(d / 'index.html')
-        if not (d / 'lesson02.js').exists(): (d / 'lesson02.js').write_text('// stand-in\n')
     subprocess.run([sys.executable, d / 'tools/build.py'], check=True)
     class H(http.server.SimpleHTTPRequestHandler):
         def log_message(s, *a): pass
@@ -38,10 +33,10 @@ def shot(g, n): g.screenshot(path=out / f'{n}.png')
 lit = "[...document.querySelectorAll('#out button')].map(b=>b.className.includes('lit'))"
 
 with sync_playwright() as p:
-    b = p.chromium.launch(args=ARGS)
-    # ---- as the files are now
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome',args=ARGS)
+    # ---- first visit
     s, url = serve(False)
-    c, g = phone(b); g.goto(url + 'room.html'); settle(g); shot(g, '1-room')
+    c, g = phone(b); g.goto(url); settle(g); shot(g, '1-room')
     go(g, 'Door'); settle(g); shot(g, '2-door-shut')
     check('door stays shut with no name', not g.is_visible('#out'))
     g.click('text=Go to the card'); g.fill('#name', 'Bartholomew-Alexander-James'); check('name stops at 20 letters', len(data(g)['name']) == 20, data(g))
@@ -53,13 +48,13 @@ with sync_playwright() as p:
     check('nothing saved under the old key', g.evaluate("localStorage.getItem('room')") is None)
     go(g, 'Door'); settle(g); shot(g, '4-door-night')
     check('only Lesson 1 is lit', g.evaluate(lit) == [True] + [False] * 23)
-    g.click('#out button >> nth=5'); check('a locked lesson says why', 'Finish Lesson 5 first' in g.inner_text('#say')); check('and goes nowhere', 'room.html' in g.url)
+    g.click('#out button >> nth=5'); check('a locked lesson says why', 'Finish Lesson 5 first' in g.inner_text('#say')); check('and goes nowhere', 'lesson.html' not in g.url)
     check('no mention of Li Ming', 'Li Ming' not in g.content().split('<script')[0] and 'Li Ming' not in g.inner_text('body'))
-    g.click('#out button >> nth=0'); g.wait_for_selector('#card'); check('the plane opens Lesson 1', 'index.html?l=01' in g.url, g.url)
+    g.click('#out button >> nth=0'); g.wait_for_selector('#card'); check('the plane opens Lesson 1', 'lesson.html?l=01' in g.url, g.url)
     check('the lesson has the name and speed', g.input_value('#name') == 'Jake' and g.get_attribute('[data-k=speed] button >> nth=0', 'aria-pressed') == 'true')
     check('no errors, nothing from the web', not g.er, g.er); c.close(); s.shutdown()
 
-    # ---- as they will be, offline
+    # ---- offline
     s, url = serve(True)
     keep = dict(name='Jake', call='n-jake', words='Both', speed='Natural', runs=[{'v': 3}], at=0, done=[0, 1, 2, 3, 4], country='au', extra=1)
     c, g = phone(b, data=keep); g.goto(url); g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); settle(g)
@@ -83,11 +78,11 @@ with sync_playwright() as p:
     # ---- other sizes: every icon inside the doorway area, above the words, big enough to tap
     s, url = serve(False)
     for size, notch in [((375, 667), (20, 0)), ((360, 640), (0, 0)), ((430, 932), (59, 34)), ((844, 390), (0, 21)), ((1280, 800), (0, 0))]:
-        c, g = phone(b, size, notch, dict(name='Jake')); g.goto(url + 'room.html'); settle(g, 1500); go(g, 'Door'); settle(g); shot(g, f'size-{size[0]}x{size[1]}')
+        c, g = phone(b, size, notch, dict(name='Jake')); g.goto(url); settle(g, 1500); go(g, 'Door'); settle(g); shot(g, f'size-{size[0]}x{size[1]}')
         r = g.evaluate("(()=>{const p=document.getElementById('panel').getBoundingClientRect().top,l=document.getElementById('lb').getBoundingClientRect();return[...document.querySelectorAll('#out button')].map(b=>{const r=b.getBoundingClientRect();return[r.width,r.height,r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=p,!(r.right>l.left&&r.top<l.bottom)]})})()")
         check(f'{size}: icons fit', all(x[2] and x[3] for x in r), r[:3]); check(f'{size}: at least 44 px', min(min(x[:2]) for x in r) >= 44, min(min(x[:2]) for x in r)); c.close()
     b.close()
     # ---- no 3D at all
-    b = p.chromium.launch(args=['--disable-gpu', '--disable-3d-apis']); c, g = phone(b); g.goto(url + 'room.html'); g.wait_for_timeout(800)
-    check('no 3D: a way into Lesson 1', g.is_visible('text=Go to Lesson 1')); b.close()
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--disable-gpu', '--disable-3d-apis']); c, g = phone(b); g.goto(url); g.wait_for_timeout(800)
+    check('no 3D: a way to the lessons', g.is_visible('text=Go to the lessons')); b.close()
 print('pictures in', out); sys.exit(bool(bad))
