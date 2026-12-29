@@ -34,9 +34,17 @@ The desk woman is `zf_099`. `voice/rec3.py` recorded her; `voice/alt.py` made th
 ## The room
 
 - `room/style/`: the "Painted film" samples Jake chose, still pictures of one corner.
-- `room/build/scene.py`: the room, modelled in code. `make.py` works out the light and writes `/room/`. `views.py` paints what's outside the window.
-- To change the room: `gcc -O3 -march=native -ffast-math -o /tmp/bake bake.c -lm -lpthread`, then `python3 make.py 24` for a quick look (3 minutes) or `python3 make.py 150` for the real thing (about 15).
+- `room/build/scene.py`: the room, modelled in code. `make.py` works out the light and writes `/room/`. `views.py` paints the four views and four skies outside the window, in daylight colours; the page tints them for dusk, night and rain.
+- To change the room: `gcc -O3 -march=native -ffast-math -o /tmp/bake bake.c -lm -lpthread`, then `python3 make.py 24` for a quick look (3 minutes) or `python3 make.py 200` for the real thing (about 25).
 - The page only colours the stored light, so time of day and the lamp cost nothing. Red is daylight and shade, green is sun, blue is the lamp.
 - The page draws the dark lines and paper grain. It only redraws when something moves, and drops to fewer pixels if a phone can't keep up.
 - Dashed outlines are `ghosts` in `index.html`. A finished lesson shows its own part (`k01`, `k02`, `k03`) instead.
+- A wall with a hole in it gets one light map for the whole wall (`only=True`), and its pieces borrow from it (`of=`). Without that, joins show.
+- `make.py` smooths the speckle out of the light. Keep it: the speckle, not the paint, is what made the first room look blotchy.
+- 福 on the door is a drawn outline in `index.html`, because the fonts hold only the course's characters.
+- Keepsakes that open up close are in `O` in `index.html`, with `of` (the lesson) and `hear` (its words and recording). A new one also needs a box in `BIG`.
+- Sharpness: the page softens only while moving, and only if that's faster. Low Power Mode holds pages to 30 frames a second, which isn't a slow phone.
+- Rain is drawn over a kept picture of the room. The outline pass tells it where outside is.
+- `--gap` stretches the room over the strip an iPhone's Home Screen app leaves at the bottom.
+- `python3 workshop/test/roomfixes.py` checks all this.
 - `room/index.html` is the first rough room, kept for reference.
