@@ -1,4 +1,4 @@
-"""Makes wrong-hotel-fixed.png and a/bg4c.jpg: the roof sign from taxi-rank-fixed.png on this taxi, and 你好饭店 over the door."""
+"""Makes wrong-hotel-fixed.png: the roof sign from taxi-rank-fixed.png on this taxi, and 你好饭店 over the door."""
 import cv2,glob,pathlib,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 D=pathlib.Path(__file__).resolve().parent;f32=np.float32;k=1440/941    # drawn at 1440 wide; k turns wrong-hotel.png pixels into those
@@ -18,5 +18,3 @@ for i,c in enumerate('你好饭店'):d.text((w/2+(i-1.5)*150,h/2),c,font=ft,fill
 T=cv2.getPerspectiveTransform(f32([(0,0),(w,0),(w,h),(0,h)]),f32([(84,444),(295,501),(295,558),(84,512)])*k)
 t=cv2.GaussianBlur(cv2.warpPerspective(np.array(L),T,(1440,2560),flags=cv2.INTER_AREA).astype(f32)/255,(0,0),.8)[...,None];o=o*(1-t)+f32([26,34,92])*t
 o=o.clip(0,255).astype(np.uint8);cv2.imwrite(str(D/'wrong-hotel-fixed.png'),o)
-UP=301;p=cv2.resize(o,(780,1387),interpolation=cv2.INTER_AREA).astype(f32);dd=np.linspace(1,.45,UP)[:,None,None].astype(f32);m=cv2.GaussianBlur(p[-UP:][::-1],(0,0),2.5)*dd+f32([30,18,14])*(1-dd)
-cv2.imwrite(str(D.parent.parent/'a/bg4c.jpg'),np.vstack([p,m]).clip(0,255).astype(np.uint8),[1,88])

@@ -27,9 +27,13 @@ Same files and same rules for showing them as Li Ming. What differs, in the play
 - `#floor` starts lower than his (650px tall, not 704), so the desk front shows.
 - `bg3.jpg` has the desk in it but not the plant. No window frames picture is needed unless planes fly past.
 
+## The backgrounds' style
+
+Match Lessons 1 to 3: hardly any ink lines, smooth light, soft blurred reflections, indigo shadows and amber light. The people have the dark outlines, so they stand out. New pictures drift towards comic-book ink; `art/soften.py` brings them back.
+
 ## The driver (Lesson 4)
 
-`art/driver.py` makes `a/dr-*.png` from `driver.jpg` and `driver-faces.jpg`; `driver-patch.json` is the outline of the eye and mouth patches. `art/taxi_signs.py` puts real characters on the signs, then `art/lesson04_places.py` makes `a/bg4.jpg` (taxi rank) and `a/bg4b.jpg` (outside the hotel). `art/wrong_hotel.py` makes `a/bg4c.jpg`, outside the wrong one, with the same roof sign copied in. Try him at `test/driver.html`; `test/shoot_driver.py FOLDER` photographs every expression.
+`art/driver.py` makes `a/dr-*.png` from `driver.jpg` and `driver-faces.jpg`; `driver-patch.json` is the outline of the eye and mouth patches. `art/taxi_signs.py` puts real characters on the signs, `art/wrong_hotel.py` does the same for the wrong hotel, `art/soften.py` repaints all three in the airport's style, then `art/lesson04_places.py` makes `a/bg4.jpg` (taxi rank) and `a/bg4b.jpg` (outside the hotel). `a/bg4c.jpg` is outside the wrong hotel. Try him at `test/driver.html`; `test/shoot_driver.py FOLDER` photographs every expression.
 
 Same files and rules as Li Ming. In the player's CSS pixels:
 
