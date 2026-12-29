@@ -1,7 +1,7 @@
 // Lesson 04: The taxi. Same shape as lesson03.js, with the driver.
 // He stands outside his taxi: at the airport rank, then outside a hotel. Nobody talks in the car (Jake, 29 December).
 // 'at' on a part, a beat or a turn is the place it happens in, one of 'places'. The ride is a silent cutscene whenever the place
-// goes from 'rank' to a hotel. The player doesn't do places yet: see workshop/lessons-4-6-needs.md.
+// goes from 'rank' to a hotel.
 // The joke it runs on: you say 你好 and he hears 你好饭店, the Hello Hotel. Your hotel is 中国饭店, the China Hotel.
 // Clips have no mouth movements ("m") until they're recorded. Clips ending -f are far too fast, on purpose. Clips ending -s are slow.
 (window.LESSONS = window.LESSONS || {})['04'] = {
@@ -11,13 +11,13 @@
   icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M5 33v-8l5-2 5-9h18l5 9 5 2v8z"/><path d="M10 23h28M20 14V9h8v5"/><circle cx="14" cy="34" r="4"/><circle cx="34" cy="34" r="4"/></svg>',
   bg: 'bg4.jpg', bgAlt: 'A line of green taxis outside the airport on a wet night', dusk: 0,
   places: { rank: 'bg4.jpg', right: 'bg4b.jpg', wrong: 'bg4c.jpg' },
-  // e, m, under and lean are the desk woman's, to be replaced by the driver's from the pictures chat. Nothing is drawn over him
-  who: { img: 'dr-', alt: 'The taxi driver, standing beside his taxi', voice: 't-', under: 16, lean: 1.06, e: [138, 75, 116, 61], m: [156, 142, 78, 44] },
+  // e, m, under, lean, back and cross come from workshop/README.md, 'The driver'. Nothing is drawn over him
+  who: { img: 'dr-', alt: 'The taxi driver, standing beside his taxi', voice: 't-', under: 16, lean: 1.06, e: [135, 63, 125, 55], m: [150, 116, 95, 58], back: .4, cross: 92 },
   noise: 'street',
   scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
   fin: ['t-bye', 't-bye'],
   txt: { met: 'You got to the right hotel.', wrong: 'You’re at the Hello Hotel.', fix: 'Next time ask 这是中国饭店吗？ before he drives off.', silent: 'It was your turn to speak.', believes: 'He believes you.', still: 'He’s driven off. This is the Hello Hotel.' },
-  arrive: [['Li Ming has found you a taxi.', 2300], ['You’re staying at the China Hotel, 中国饭店.', 3200], ['It’s small and old, with a green door and a red lantern.', 3400]],
+  arrive: [['Li Ming has found you a taxi.', 2300], ['You’re staying at the China Hotel, 中国饭店.', 3200], ['It’s small and old, with a green door and a red lantern.', 3800, 'right']],
   parts: [
     { t: 'Where to?', at: 'rank', beats: [
       { k: 'tap', c: 't-where-s', g: ['you', 'good', 'go', 'where'], n: '您 is a politer 你. He wants to know where to go. 饭店 is hotel, so tell him: I’m going to the China Hotel.', line: ['我', '去', '中国', '饭店'], then: 't-okcn', tn: '饭店 can mean a restaurant too. In a hotel’s name, it’s the hotel.' },
@@ -33,7 +33,7 @@
     { t: 'Are we there?', at: 'right', beats: [
       { k: 'tap', c: 't-here-s', g: ['arrive', 'done'], n: '到了 is “we’re here”. But where? 这 is this. Ask him: is this the China Hotel?', line: ['这', '是', '中国', '饭店', '吗'], q: 1, then: 't-yeshere' },
       { k: 'fill', at: 'wrong', c: 't-here', hide: 1, n: 'Now a different ride. Check before he drives off.', ok: ['这', '是', '中国', '饭店', '吗'], tiles: ['吗', '饭店', '这', '去', '中国', '是'], then: 't-nohello', tn: 'Good thing you asked. That’s the Hello Hotel.' },
-      { k: 'ear', n: 'Is this where you’re staying?', o: ['Yes, it’s mine', 'No, wrong hotel'], r: [['t-iscn', 0], ['t-nohello', 1], ['t-yeshello', 1], ['t-iscn', 0]] } ] },
+      { k: 'ear', at: 'stay', n: 'Is this where you’re staying?', o: ['Yes, it’s mine', 'No, wrong hotel'], r: [['t-iscn', 0], ['t-nohello', 1], ['t-yeshello', 1], ['t-iscn', 0]] } ] },
     { t: 'Goodbye', at: 'right', beats: [
       { k: 'tap', c: 't-bye-s', g: ['goodbye'], n: 'That’s goodbye. Say it back.', line: ['再见'], tn: 'It’s the 再 from “say it again”. 再见 is “see you again”.' },
       { k: 'fill', n: 'Thank him, and say goodbye.', ok: ['谢谢', '再见'], tiles: ['再见', '你好', '谢谢', '对不起'], then: 't-welcome', tn: '不客气 is the answer to thank you: you’re welcome.' },
@@ -109,5 +109,5 @@
   py: { '你好': 'nǐ hǎo', '您': 'nín', '去': 'qù', '哪儿': 'nǎr', '饭店': 'fàndiàn', '这': 'zhè', '这个': 'zhège', '那个': 'nàge', '到': 'dào', '了': 'le', '再见': 'zàijiàn', '不客气': 'bú kèqi' },
   clips: Object.fromEntries(Object.entries({
     't-where': '您好！去哪儿？', 't-hiwhere': '您好！您去哪儿？', 't-where-s': '您好！去哪儿？', 't-where-f': '您好！去哪儿？', 't-okcn': '好，中国饭店！', 't-okhello': '好，你好饭店！', 't-helloq': '你好饭店，是吗？', 't-hellogo': '您去你好饭店吗？', 't-cnq': '中国饭店，是吗？', 't-cngo': '您去中国饭店吗？', 't-thisq': '是这个吗？', 't-thisq-s': '是这个吗？', 't-thatq': '是那个吗？', 't-okthis': '好，这个！', 't-okthat': '好，那个！', 't-pair-that': '这个是你好饭店，那个是中国饭店。', 't-pair-this': '这个是中国饭店，那个是你好饭店。', 't-here': '到了！', 't-here-s': '到了！', 't-okhere': '好，到了！', 't-yeshere': '是，到了！', 't-iscn': '这是中国饭店！', 't-nohello': '不是！这是你好饭店！', 't-yeshello': '是，这是你好饭店！', 't-sorrycn': '对不起！好，中国饭店！', 't-okok': '好，好！', 't-welcome': '不客气！', 't-nop': '没关系！', 't-bye': '再见！', 't-bye-s': '再见！', 't-what': '什么？'
-  }).map(([k, t]) => [k, { t, m: '' }]))
+  }).map(([k, t]) => [k, { t, m: ({"t-where": "0233322332000023332232000", "t-hiwhere": "023332332200022332333232000", "t-where-s": "0233332332200000233322222200", "t-where-f": "0233232000023332000", "t-okcn": "00233220003322222322222000", "t-okhello": "00233200023322222322322000", "t-helloq": "023322320322222000000222222000", "t-hellogo": "02332232222200232032222222000", "t-cnq": "0033322323222220000002222320000", "t-cngo": "0233323223322230033223233200", "t-thisq": "002332332323320000", "t-thisq-s": "022233233323233222000", "t-thatq": "00233333222332000", "t-okthis": "00233320023222222000", "t-okthat": "002332000033322220000", "t-pair-that": "003232233202322322322200000000023222220023322232232000", "t-pair-this": "00323223320332323322200000000033222320023222033232000", "t-here": "2332232000", "t-here-s": "3332233200", "t-okhere": "2333330000332233200", "t-yeshere": "00223320033322222000", "t-iscn": "0033222203332232322222200", "t-nohello": "023323220000232222000232232032232000", "t-yeshello": "00233200023222222220220322222000", "t-sorrycn": "0233232233200003320000000333222232232200", "t-okok": "002333220232332000", "t-welcome": "0233233223322000", "t-nop": "02333232222222000", "t-bye": "0322232000", "t-bye-s": "033223222000", "t-what": "02323322000"})[k] }]))
 };
