@@ -41,22 +41,22 @@
     { t: 'From memory', at: 'right', again: 1, beats: [
       { k: 'free', n: 'Tell him you’re going to the China Hotel.', ok: ['我去中国饭店', '去中国饭店', '请去中国饭店'], tiles: ['中国', '去', '请', '是', '饭店', '我'], then: 't-okcn' },
       { k: 'free', n: 'Tell him it’s not this one, it’s that one.', ok: ['不是这个是那个', '是那个不是这个'], tiles: ['是', '那个', '去', '这个', '不是', '我'], then: 't-okthat' },
-      { k: 'free', n: 'Ask him if this is the hotel.', ok: ['这是饭店吗', '这个是饭店吗', '是这个饭店吗'], tiles: ['饭店', '这个', '吗', '是', '去', '这'], then: 't-yeshere' },
-      { k: 'free', n: 'You missed that. Ask him to say it again.', ok: ['请再说一遍'], tiles: ['说', '慢', '一遍', '请', '再', '去'], then: 't-where-s' },
-      { k: 'free', n: 'Tell him you speak a little Chinese.', ok: ['我会说一点儿中文', '我会说一点儿', '会说一点儿', '会说一点儿中文'], tiles: ['中文', '会', '一点儿', '我', '说', '是'] },
+      { k: 'free', n: 'Ask him if this is the hotel.', ok: ['这是饭店吗', '这个是饭店吗', '是这个饭店吗', '是饭店吗'], tiles: ['饭店', '这个', '吗', '是', '去', '这'], then: 't-yeshere' },
+      { k: 'free', n: 'You missed that. Ask him to say it again.', ok: ['请再说一遍', '再说一遍'], tiles: ['说', '慢', '一遍', '请', '再', '去'], then: 't-where-s' },
+      { k: 'free', n: 'Tell him you speak a little Chinese.', ok: ['我会说一点儿中文', '我会说一点儿', '会说一点儿', '会说一点儿中文', '我会一点儿中文', '会一点儿中文', '我会一点儿', '会一点儿'], tiles: ['中文', '会', '一点儿', '我', '说', '是'] },
       { k: 'free', n: 'Before you get in, ask him to go slowly.', ok: ['请慢一点儿', '慢一点儿'], tiles: ['一点儿', '说', '请', '再', '慢'], then: 't-okok' } ] },
     { t: 'To the hotel', at: 'rank', meet: 1, go: 'Go up to him', intro: 'Back to the airport, and now for real. You’re going to the China Hotel, 中国饭店. Don’t end up at the other one.' }
   ],
   tone: { '你好': [2, 3], '您': [2], '去': [4], '哪儿': [3], '饭店': [4, 4], '这': [4], '这个': [4, 0], '那个': [4, 0], '到': [4], '了': [0], '再见': [4, 4], '不客气': [2, 4, 0] },
   gl: { '你好': 'hello', '您': 'you, politely', '好': 'good', '去': 'go', '哪儿': 'where', '饭店': 'hotel', '这': 'this', '这个': 'this one', '那个': 'that one', '再见': 'goodbye' },
-  why: { '我是去中国饭店': 'There’s no 是 before 去.', '我中国饭店去': '去 comes before the place.', '中国饭店我去': '去 comes before the place.', '中国饭店去': '去 comes before the place.', '请一点儿慢': '一点儿 comes after 慢.', '这饭店是吗': '吗 goes on the end, after the whole sentence.' },
+  why: { '我是去中国饭店': 'There’s no 是 before 去.', '我中国饭店去': '去 comes before the place.', '中国饭店我去': '去 comes before the place.', '中国饭店去': '去 comes before the place.', '请一点儿慢': '一点儿 comes after 慢.', '请说慢一点儿': 'That’s for how he speaks. Leave out 说 for his driving.', '说慢一点儿': 'That’s for how he speaks. Leave out 说 for his driving.', '请慢一点儿说': 'That’s for how he speaks. Leave out 说 for his driving.', '这饭店是吗': '吗 goes on the end, after the whole sentence.' },
   turns: [
     { id: 'where', part: 0, at: 'rank', v: {
         calm: { ask: [['t-where'], ['t-hiwhere']], good: ['你好！我去中国饭店。', '我去这个饭店。'], tiles: ['你好', '我', '去', '中国', '饭店', '这个', '请', '你', '是'] },
         fast: { ask: [['t-where-f']], good: ['我去中国饭店。', '请再说一遍。', '请说慢一点儿。'], tiles: ['你好', '我', '去', '中国', '饭店', '请', '再', '说', '一遍', '慢', '一点儿'] },
         slow: { later: 1, ask: [['t-where-s']], good: ['你好！我去中国饭店。'], tiles: ['你好', '我', '去', '中国', '饭店', '这个', '请', '你', '是'] } },
       task: 'Answer him.', tiles: ['你好', '我', '去', '中国', '饭店', '这个', '请', '你', '是'],
-      r: { '我去中国饭店|你好我去中国饭店|去中国饭店|你好去中国饭店|中国饭店|你好中国饭店|请去中国饭店|你好请去中国饭店|我去这个饭店|你好我去这个饭店|去这个饭店|你好去这个饭店|这个饭店|你好这个饭店|请去这个饭店|你好请去这个饭店': { ok: 1 },
+      r: { '我去中国饭店|你好我去中国饭店|去中国饭店|你好去中国饭店|中国饭店|你好中国饭店|请去中国饭店|你好请去中国饭店|我去这个饭店|你好我去这个饭店|去这个饭店|你好去这个饭店|这个饭店|你好这个饭店|请去这个饭店|你好请去这个饭店|我去这个|你好我去这个|去这个|你好去这个': { ok: 1 },
         '请再说一遍|再说一遍|请说慢一点儿|说慢一点儿|慢一点儿|请慢一点儿|请慢一点儿说|请再说慢一点儿': { ok: 1, then: 'slow' },
         '你好': { mood: 'happy' }, '你好饭店|去你好饭店|我去你好饭店|请去你好饭店': { say: ['t-helloq', 't-where'], asked: 1, mood: 'puzzled' }, '我是中国饭店|你去中国饭店': { say: ['t-what'], mood: 'puzzled' } } },
 
@@ -66,7 +66,7 @@
         again: { later: 1, ask: [['t-where']], good: ['我去中国饭店。'] } },
       tiles: ['不是', '是', '我', '去', '中国', '你好', '饭店', '饭店'],
       r: { '是': { v: { china: { ok: 1, say: ['t-okcn'] }, hello: { say: ['t-okhello'], wang: 1, knows: 1, next: 1, mood: 'happy' } }, say: ['t-what'], mood: 'puzzled' },
-        '我去中国饭店|去中国饭店|中国饭店|是中国饭店|是我去中国饭店|是去中国饭店': { ok: 1, say: ['t-okcn'] },
+        '我去中国饭店|去中国饭店|中国饭店|是中国饭店|是我去中国饭店|是去中国饭店|你好我去中国饭店|你好去中国饭店|你好中国饭店': { ok: 1, say: ['t-okcn'] },
         '不是|不是你好饭店|我不是去你好饭店': { v: { hello: { ok: 1, then: 'again' } }, say: ['t-what'], mood: 'puzzled' },
         '不是我去中国饭店|不是去中国饭店|不是是中国饭店|不是你好饭店是中国饭店|不是你好饭店我去中国饭店': { v: { hello: { ok: 1, say: ['t-okcn'] }, again: { ok: 1, say: ['t-okcn'] } }, say: ['t-what'], mood: 'puzzled' },
         '你好饭店|是你好饭店|我去你好饭店|去你好饭店|是我去你好饭店|是去你好饭店': { say: ['t-okhello'], wang: 1, knows: 1, next: 1, mood: 'happy' } } },
@@ -78,7 +78,8 @@
       tiles: ['我', '去', '这个', '那个', '不是', '是', '中国', '饭店'],
       r: { '那个|是那个|去那个|我去那个|那个饭店|是那个饭店|去那个饭店|我去那个饭店|不是这个|不是这个是那个|不是这个去那个|不是这个我去那个|不是这个饭店|不是这个是那个饭店|是那个不是这个': { v: { that: { ok: 1, say: ['t-okthat'] }, this: { say: ['t-okthat'], wang: 1, next: 1, mood: 'happy' } } },
         '这个|是这个|去这个|我去这个|这个饭店|是这个饭店|去这个饭店|我去这个饭店|不是那个|不是那个是这个|不是那个去这个|不是那个我去这个|不是那个饭店|不是那个是这个饭店|是这个不是那个': { v: { this: { ok: 1, say: ['t-okthis'] }, that: { say: ['t-okthis'], wang: 1, next: 1, mood: 'happy' } } },
-        '中国饭店|我去中国饭店|去中国饭店|是中国饭店': { ok: 1, say: ['t-okcn'] } } },
+        '中国饭店|我去中国饭店|去中国饭店|是中国饭店|是我去中国饭店|是去中国饭店|不是我去中国饭店|不是去中国饭店': { ok: 1, say: ['t-okcn'] },
+        '那个是中国饭店': { v: { that: { ok: 1, say: ['t-okthat'] }, this: { say: ['t-what', 't-pair-this'], asked: 1, mood: 'puzzled' } } }, '这个是中国饭店': { v: { this: { ok: 1, say: ['t-okthis'] }, that: { say: ['t-what', 't-pair-that'], asked: 1, mood: 'puzzled' } } } } },
 
     // The ride comes before this turn. 'bad' is the Hello Hotel, a glass tower: he drove you there because you agreed to it.
     // 'ride' on an answer is another ride, to the right hotel; 'after' is what he says when you get there
@@ -99,7 +100,7 @@
       r: { '谢谢再见|谢谢|谢谢您|谢谢您再见|再见谢谢|再见谢谢您': { ok: 1, say: ['t-welcome'] }, '再见': { ok: 1 }, '对不起': { say: ['t-nop'], mood: 'puzzled' }, '你好': { say: ['t-what'], mood: 'puzzled' } } }
   ],
   says: { 't-where': 'Hello! Where to?', 't-hiwhere': 'Hello! Where are you going?', 't-where-f': 'Hello! Where to?', 't-okcn': 'OK, the China Hotel!', 't-okhello': 'OK, the Hello Hotel!', 't-helloq': 'The Hello Hotel, right?', 't-hellogo': 'Are you going to the Hello Hotel?', 't-cnq': 'The China Hotel, right?', 't-cngo': 'Are you going to the China Hotel?', 't-thisq': 'Is it this one?', 't-thatq': 'Is it that one?', 't-okthis': 'OK, this one!', 't-okthat': 'OK, that one!', 't-pair-that': 'This one’s the Hello Hotel. That one’s the China Hotel.', 't-pair-this': 'This one’s the China Hotel. That one’s the Hello Hotel.', 't-here': 'We’re here!', 't-okhere': 'OK, we’re here!', 't-yeshere': 'Yes, we’re here!', 't-iscn': 'This is the China Hotel!', 't-nohello': 'No! This is the Hello Hotel!', 't-yeshello': 'Yes, this is the Hello Hotel!', 't-sorrycn': 'Sorry! OK, the China Hotel!', 't-okok': 'OK, OK!', 't-welcome': 'You’re welcome!', 't-nop': 'No problem!', 't-bye': 'Goodbye!', 't-what': 'What?' },
-  en: { '我去中国饭店': 'I’m going to the China Hotel', '你好我去中国饭店': 'Hello, I’m going to the China Hotel', '去中国饭店': 'To the China Hotel', '你好去中国饭店': 'Hello, to the China Hotel', '中国饭店': 'The China Hotel', '你好中国饭店': 'Hello, the China Hotel', '请去中国饭店': 'To the China Hotel, please', '你好请去中国饭店': 'Hello, to the China Hotel, please', '我去这个饭店': 'I’m going to this hotel', '你好我去这个饭店': 'Hello, I’m going to this hotel', '去这个饭店': 'To this hotel', '你好去这个饭店': 'Hello, to this hotel', '这个饭店': 'This hotel', '你好这个饭店': 'Hello, this hotel', '请去这个饭店': 'To this hotel, please', '你好请去这个饭店': 'Hello, to this hotel, please',
+  en: { '再说一遍': 'Say it again', '你好我去这个': 'Hello, I’m going to this one', '你好去这个': 'Hello, to this one', '那个是中国饭店': 'That one’s the China Hotel', '我会一点儿中文': 'I know a little Chinese', '会一点儿中文': 'I know a little Chinese', '我去中国饭店': 'I’m going to the China Hotel', '你好我去中国饭店': 'Hello, I’m going to the China Hotel', '去中国饭店': 'To the China Hotel', '你好去中国饭店': 'Hello, to the China Hotel', '中国饭店': 'The China Hotel', '你好中国饭店': 'Hello, the China Hotel', '请去中国饭店': 'To the China Hotel, please', '你好请去中国饭店': 'Hello, to the China Hotel, please', '我去这个饭店': 'I’m going to this hotel', '你好我去这个饭店': 'Hello, I’m going to this hotel', '去这个饭店': 'To this hotel', '你好去这个饭店': 'Hello, to this hotel', '这个饭店': 'This hotel', '你好这个饭店': 'Hello, this hotel', '请去这个饭店': 'To this hotel, please', '你好请去这个饭店': 'Hello, to this hotel, please',
     '你好饭店': 'The Hello Hotel', '去你好饭店': 'To the Hello Hotel', '我去你好饭店': 'I’m going to the Hello Hotel', '请去你好饭店': 'To the Hello Hotel, please', '我是中国饭店': 'I am the China Hotel', '你去中国饭店': 'You’re going to the China Hotel', '是中国饭店': 'It’s the China Hotel', '是我去中国饭店': 'Yes, I’m going to the China Hotel', '是去中国饭店': 'Yes, to the China Hotel', '不是你好饭店': 'Not the Hello Hotel', '我不是去你好饭店': 'I’m not going to the Hello Hotel', '不是我去中国饭店': 'No, I’m going to the China Hotel', '不是去中国饭店': 'No, to the China Hotel', '不是是中国饭店': 'No, it’s the China Hotel', '不是中国饭店': 'It’s not the China Hotel', '不是你好饭店是中国饭店': 'Not the Hello Hotel, the China Hotel', '不是你好饭店我去中国饭店': 'Not the Hello Hotel. I’m going to the China Hotel', '不是去你好饭店是去中国饭店': 'Not to the Hello Hotel, to the China Hotel', '是你好饭店': 'It’s the Hello Hotel', '是我去你好饭店': 'Yes, I’m going to the Hello Hotel', '是去你好饭店': 'Yes, to the Hello Hotel',
     '那个': 'That one', '是那个': 'It’s that one', '去那个': 'To that one', '我去那个': 'I’m going to that one', '那个饭店': 'That hotel', '是那个饭店': 'It’s that hotel', '去那个饭店': 'To that hotel', '我去那个饭店': 'I’m going to that hotel', '不是这个': 'Not this one', '不是这个是那个': 'Not this one, that one', '是那个不是这个': 'It’s that one, not this one', '是这个不是那个': 'It’s this one, not that one', '不是这个去那个': 'Not this one. To that one', '不是这个我去那个': 'Not this one. I’m going to that one', '不是这个饭店': 'Not this hotel', '不是这个是那个饭店': 'Not this one, that hotel',
     '这个': 'This one', '是这个': 'It’s this one', '去这个': 'To this one', '我去这个': 'I’m going to this one', '是这个饭店': 'It’s this hotel', '不是那个': 'Not that one', '不是那个是这个': 'Not that one, this one', '不是那个去这个': 'Not that one. To this one', '不是那个我去这个': 'Not that one. I’m going to this one', '不是那个饭店': 'Not that hotel', '不是那个是这个饭店': 'Not that one, this hotel',

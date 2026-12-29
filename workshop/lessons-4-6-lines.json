@@ -83,7 +83,6 @@
   { "lesson": "06", "name": "w-num-s", "who": "Wang Lan", "text": "你的房间是几号？", "speed": "slow" },
   { "lesson": "06", "name": "w-hers", "who": "Wang Lan", "text": "二三五号是我的房间！", "speed": "natural" },
   { "lesson": "06", "name": "w-no", "who": "Wang Lan", "text": "不是，不是！", "speed": "natural" },
-  { "lesson": "06", "name": "w-zh", "who": "Wang Lan", "text": "你会说中文吗？", "speed": "natural" },
   { "lesson": "06", "name": "w-cando", "who": "Wang Lan", "text": "你会说中文！", "speed": "natural" },
   { "lesson": "06", "name": "w-name", "who": "Wang Lan", "text": "你叫什么名字？", "speed": "natural" },
   { "lesson": "06", "name": "w-notme", "who": "Wang Lan", "text": "不是！我叫王兰。", "speed": "natural" },

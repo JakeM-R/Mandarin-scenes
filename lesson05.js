@@ -43,7 +43,7 @@
         { k: 'ear', n: 'What does she need?', o: ['My name', 'My room number'], r: [['d-which', 1], ['d-name2', 0], ['d-which', 1], ['d-name2', 0]] } ] },
       { t: 'From memory', again: 1, beats: [
         { k: 'free', n: 'Count to five.', ok: ['一二三四五'], tiles: ['四', '二', '五', '一', '三'] },
-        { k: 'free', n: 'Tell her it’s not one day, it’s three.', ok: ['不是一天是三天', '是三天不是一天'], tiles: ['三', '是', '天', '一天', '不是', '有'], then: 'd-ok3' },
+        { k: 'free', n: 'Tell her it’s not one day, it’s three.', ok: ['不是一天是三天', '是三天不是一天', '三天不是一天', '不是一天三天'], tiles: ['三', '是', '天', '一天', '不是', '有'], then: 'd-ok3' },
         { k: 'free', n: 'Your room is 325. Tell her the number.', ok: ['三二五号', '三二五'], tiles: ['五', '四', '号', '三', '二', '一'] },
         { k: 'free', n: 'Ask if this is the China Hotel.', ok: ['这是中国饭店吗', '这个是中国饭店吗', '是中国饭店吗'], tiles: ['饭店', '是', '这个', '吗', '中国', '这'], then: 'd-iscn' },
         { k: 'free', n: 'Tell her it’s not this room, it’s that room.', ok: ['不是这个房间是那个房间', '是那个房间不是这个房间', '不是这个是那个房间', '不是这个房间是那个', '不是这个是那个'], tiles: ['那个', '房间', '是', '这个', '不是', '房间'], then: 'd-okthat' },
@@ -61,7 +61,7 @@
           one: { ask: [['d-days']], good: ['不是一天，是三天。', '三天。', '不是，三天。'] },
           open: { ask: [['d-howmany']], good: ['三天。'] } },
         tiles: ['不是', '是', '一天', '二', '三', '四', '五', '天'],
-        r: { '三天|是三天': { ok: 1, say: ['d-ok3'] }, '不是一天是三天|不是三天|不是是三天|不是一天三天|是三天不是一天': { v: { one: { ok: 1, say: ['d-ok3'] } }, say: ['d-what'], mood: 'puzzled' }, '不是|不是一天': { v: { one: { ok: 1, then: 'open' } }, say: ['d-what'], mood: 'puzzled' },
+        r: { '三天|是三天': { ok: 1, say: ['d-ok3'] }, '不是一天是三天|不是三天|不是是三天|不是一天三天|是三天不是一天|三天不是一天': { v: { one: { ok: 1, say: ['d-ok3'] } }, say: ['d-what'], mood: 'puzzled' }, '不是|不是一天': { v: { one: { ok: 1, then: 'open' } }, say: ['d-what'], mood: 'puzzled' },
           '一天|是一天': { say: ['d-ok1'], wang: 1, next: 1, mood: 'happy' }, '是': { v: { one: { say: ['d-ok1'], wang: 1, next: 1, mood: 'happy' } }, say: ['d-what'], mood: 'puzzled' },
           '二天|四天|五天|是四天|是五天': { say: ['d-what', 'd-howmany'], asked: 1, mood: 'puzzled' } } },
 
@@ -77,7 +77,7 @@
         r: { '三天|是三天': { ok: 1, say: ['d-ok3'] }, '是': { v: { yes: { ok: 1 }, no: { wang: 1, next: 1, say: ['d-thx'], mood: 'happy' }, still: { wang: 1, next: 1, end: 1, mood: 'happy' } }, say: ['d-what'], mood: 'puzzled' },
           '不是': { v: { no: { ok: 1, then: 'open' }, still: { ok: 1, then: 'open' } }, say: ['d-what', 'd-3q'], asked: 1, mood: 'puzzled' },
           '不是三天|不是是三天': { v: { no: { ok: 1, say: ['d-ok3'] }, still: { ok: 1, say: ['d-ok3'] } }, say: ['d-what', 'd-3q'], asked: 1, mood: 'puzzled' },
-          '不是四天是三天|是三天不是四天|不是四天三天|不是四天': { v: { no: { ok: 1, say: ['d-ok3'] } }, say: ['d-what'], mood: 'puzzled' }, '不是一天是三天|是三天不是一天|不是一天三天|不是一天': { v: { still: { ok: 1, say: ['d-ok3'] } }, say: ['d-what'], mood: 'puzzled' },
+          '不是四天是三天|是三天不是四天|三天不是四天|不是四天三天|不是四天': { v: { no: { ok: 1, say: ['d-ok3'] } }, say: ['d-what'], mood: 'puzzled' }, '不是一天是三天|是三天不是一天|三天不是一天|不是一天三天|不是一天': { v: { still: { ok: 1, say: ['d-ok3'] } }, say: ['d-what'], mood: 'puzzled' },
           '四天|是四天|一天|是一天': { wang: 1, next: 1, say: ['d-thx'], mood: 'happy' } } },
 
       { id: 'room', part: 2, keep: 'hotel', once: 1, task: 'Say your room number back to her.', tiles: T,
@@ -87,7 +87,7 @@
     says: { 'd-you': 'Hello! It’s you!', 'd-hello': 'Hello!', 'd-have': 'Yes, there’s a room.', 'd-haveq': 'Do you have a room?', 'd-count': 'One, two, three, four, five.', 'd-days': 'How many days? One?', 'd-howmany': 'How many days?', 'd-ok1': 'OK, one day!', 'd-ok3': 'OK, three days!', 'd-ok4': 'OK, four days!', 'd-1q': 'One day, right?', 'd-3q': 'Three days, right?', 'd-4q': 'Four days, right?', 'd-which': 'What number is your room?', 'd-okthat': 'OK, that room!', 'd-name2': 'What’s your name?', 'd-notme': 'No! What’s your name?', 'd-iscn': 'Yes, this is the China Hotel.', 'd-no': 'No, no!', 'd-bye': 'OK, goodbye!', ...Object.fromEntries(ROOMS.map(n => [`d-r${n}`, `Your room is number ${n}.`])) },
     en: { ...Object.fromEntries(all.flatMap(n => [[zh(n) + '号', `Number ${n}`], [zh(n), n], ['谢谢' + zh(n) + '号', `Thank you. Number ${n}`], [zh(n) + '号谢谢', `Number ${n}, thank you`]])),
       '有房间吗': 'Is there a room?', '你好有房间吗': 'Hello, is there a room?', '这个饭店有房间吗': 'Does this hotel have a room?', '你好这个饭店有房间吗': 'Hello, does this hotel have a room?', '是我': 'It’s me', '你好是我': 'Hello, it’s me', '有房间': 'There’s a room', '我有房间': 'I have a room', '是房间吗': 'Is it a room?', '有这个房间吗': 'Does this room exist?',
-      '三天': 'Three days', '是三天不是一天': 'It’s three days, not one', '是三天不是四天': 'It’s three days, not four', '是那个房间不是这个房间': 'It’s that room, not this room', '是三天': 'It’s three days', '不是一天是三天': 'Not one day, three', '不是三天': 'No, three days', '不是是三天': 'No, it’s three days', '不是一天三天': 'Not one day. Three', '不是一天': 'Not one day', '一天': 'One day', '是一天': 'Yes, one day', '四天': 'Four days', '五天': 'Five days', '二天': 'Two days', '是四天': 'It’s four days', '是五天': 'It’s five days', '不是四天是三天': 'Not four days, three', '不是四天三天': 'Not four days. Three', '不是四天': 'Not four days',
+      '三天': 'Three days', '是三天不是一天': 'It’s three days, not one', '是三天不是四天': 'It’s three days, not four', '是那个房间不是这个房间': 'It’s that room, not this room', '是三天': 'It’s three days', '三天不是一天': 'Three days, not one', '三天不是四天': 'Three days, not four', '不是一天是三天': 'Not one day, three', '不是三天': 'No, three days', '不是是三天': 'No, it’s three days', '不是一天三天': 'Not one day. Three', '不是一天': 'Not one day', '一天': 'One day', '是一天': 'Yes, one day', '四天': 'Four days', '五天': 'Five days', '二天': 'Two days', '是四天': 'It’s four days', '是五天': 'It’s five days', '不是四天是三天': 'Not four days, three', '不是四天三天': 'Not four days. Three', '不是四天': 'Not four days',
       '您叫{N}': 'You’re called {N}', '您是{N}': 'You’re {N}', '我的房间是二四五号': 'My room is number 245', '一二三四五': 'One, two, three, four, five', '不是这个房间是那个房间': 'Not this room, that room', '不是这个是那个房间': 'Not this one, that room', '不是这个房间是那个': 'Not this room, that one', '不是这个房间': 'Not this room', '是那个房间': 'It’s that room', '是这个房间': 'It’s this room',
       '好': 'OK', '好谢谢': 'OK, thank you' },
     py: { '有': 'yǒu', '房间': 'fángjiān', '天': 'tiān', '一': 'yī', '一天': 'yì tiān', '二': 'èr', '三': 'sān', '四': 'sì', '五': 'wǔ', '号': 'hào', '几': 'jǐ', '的': 'de' },
