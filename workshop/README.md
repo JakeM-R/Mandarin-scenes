@@ -29,7 +29,7 @@ Same files and same rules for showing them as Li Ming. What differs, in the play
 
 ## The driver (Lesson 4)
 
-`art/driver.py` makes `a/dr-*.png` from `driver.jpg` and `driver-faces.jpg`; `driver-patch.json` is the outline of the eye and mouth patches. `art/taxi_signs.py` puts real characters on the signs, then `art/lesson04_places.py` makes `a/bg4.jpg` (taxi rank) and `a/bg4b.jpg` (outside the hotel). `art/wrong_hotel.py` makes `a/bg4c.jpg`, outside the wrong one, with the same taxi copied in. Try him at `test/driver.html`; `test/shoot_driver.py FOLDER` photographs every expression.
+`art/driver.py` makes `a/dr-*.png` from `driver.jpg` and `driver-faces.jpg`; `driver-patch.json` is the outline of the eye and mouth patches. `art/taxi_signs.py` puts real characters on the signs, then `art/lesson04_places.py` makes `a/bg4.jpg` (taxi rank) and `a/bg4b.jpg` (outside the hotel). `art/wrong_hotel.py` makes `a/bg4c.jpg`, outside the wrong one, with the same roof sign copied in. Try him at `test/driver.html`; `test/shoot_driver.py FOLDER` photographs every expression.
 
 Same files and rules as Li Ming. In the player's CSS pixels:
 
@@ -43,6 +43,7 @@ Same files and rules as Li Ming. In the player's CSS pixels:
 - **Layer order:** `#pan`, `#li`, `#floor`. Nothing is drawn over him, so there is no `front4.png`. `#floor` is 650px tall, as for the desk woman.
 - **Height of the background:** `--by = min(0, H - tilt - ((455-92)*k - 16) - bh*.4)`. The player only uses this form when a lesson has a desk, so it needs to allow a person with `back` (.4) and `cross` (92) but no desk. The same numbers suit all three places.
 - **Arriving at the hotel:** start with the background 75px to the right, so the green door and its 中国饭店 sign show, then drift to the middle over 3.4 seconds while he walks in. "Arrive" on the test page does this.
+- **Arriving at the wrong hotel:** the same, but keep drifting until the background is 60px to the left. The taxi is further right in `bg4c.jpg`, and only half of it shows in the middle position.
 - The inside of the taxi isn't used.
 
 ## Lesson 3's voice
