@@ -1,4 +1,4 @@
-"""Makes taxi-rank-fixed.png and hotel-fixed.png: the same 出租 sign on both taxis, a real 饭店 sign, no badges or generator mark. Needs Noto Sans CJK."""
+"""Makes taxi-rank-fixed.png and hotel-fixed.png: the same 出租 sign on both taxis, a real 中国饭店 sign, no badges or generator mark. Needs Noto Sans CJK."""
 import cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 import pathlib;D=pathlib.Path(__file__).resolve().parent;U=str(D)+'/';S=3
@@ -41,7 +41,7 @@ H=H*(1-shA)+np.float32([120,205,250])*shA
 H=H*(1-sA)+W(R)*sA
 H=inp(H,ell(H,487.5,742,8.5,21));H=slats(H,651,798,675,822,-26)
 # --- the hotel's own sign, and stray marks
-m=box(H,38,422,109,443);H=inp(H,m,7);H=text(H,'饭店',74.5,432.5,17,30,(66,98,176),1.6)
+m=box(H,38,422,109,443);H=inp(H,m,7);H=text(H,'中国饭店',74.5,432.5,15,18.5,(66,98,176),1.6)
 H=inp(H,box(H,137,490,150,499))
 for im in('R','H'):
     q=globals()[im];q=inp(q,box(q,648,1242,714,1273),12);cv2.imwrite(U+{'R':'taxi-rank-fixed.png','H':'hotel-fixed.png'}[im],cv2.resize(q.clip(0,255).astype(np.uint8),(1440,2560),interpolation=cv2.INTER_AREA))
