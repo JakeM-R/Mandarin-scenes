@@ -317,9 +317,9 @@ async function step(q){
 // the first thing you see: where you are, and who that is
 const travel=async(to,o={})=>{if(!L.places||!to||to=='stay'||to==place)return;const drive=to!='rank'&&(place=='rank'||o.drive),shown=!$('li').classList.contains('off');clear();hideBub();mood('wait');if(shown){$('li').classList.add('walk','off');await sleep(1100);$('li').classList.remove('walk')}
   const V=$('veil'),far=place=='rank';V.innerHTML=drive?Array.from({length:22},(_,i)=>{const z=10+Math.random()*46;return`<i style="width:${z}px;height:${z}px;top:${12+Math.random()*62}%;background:${['#ffc98a','#ff8a5e','#ffe6bd','#8fb4d8','#e9605a'][i%5]};opacity:${.25+Math.random()*.5};animation-duration:${1.5+Math.random()*2.6}s;animation-delay:-${Math.random()*4}s"></i>`}).join(''):'';
-  V.classList.add('on');await sleep(550);show(to);if(drive){play('ride');await beat(far?7000:3500);hush()}else await sleep(250);
-  const pan=$('pan');if(to=='right'&&drive){pan.style.transition='none';root('--px','75px');pan.offsetWidth;pan.style.transition=''}V.classList.remove('on');await sleep(drive?1300:500);V.innerHTML='';
-  if(to=='right'&&drive){pan.classList.add('on');root('--px','0px');setTimeout(()=>pan.classList.remove('on'),3000/rate())}if(shown||drive)await move(0,true)};
+  V.classList.add('on');await sleep(550);show(to);if(drive){play('ride');await beat(far?3400:2400);hush()}else{root('--px','0px');await sleep(250)}
+  const pan=$('pan');if(to!='rank'&&drive){pan.style.transition='none';root('--px','75px');pan.offsetWidth;pan.style.transition=''}V.classList.remove('on');await sleep(drive?1300:500);V.innerHTML='';
+  if(to!='rank'&&drive){pan.classList.add('on');root('--px',to=='wrong'?'-60px':'0px');setTimeout(()=>pan.classList.remove('on'),3000/rate())}if(shown||drive)await move(0,true)};
 let place='';const show=p=>{place=p;$('bg').src='a/'+L.places[p]};
 const tale=async(t,ms)=>{const e=$('ttl');e.className='tale';e.textContent=t;e.offsetWidth;e.classList.add('on');await beat(ms);e.classList.remove('on');await sleep(420);e.className=''};
 const arrive=async()=>{scenery(L.scene.arrive);for(const [i,[t,ms,see]] of L.arrive.entries()){const was=place;if(see){$('veil').classList.add('on');await sleep(500);show(see);root('--px','75px');$('veil').classList.remove('on')}else if(!L.alone&&!L.places&&i==(L.scene.enter??L.arrive.length-1))move(0,true).catch(()=>{});await tale(t,ms);if(see){$('veil').classList.add('on');await sleep(500);show(was);root('--px','0px');$('veil').classList.remove('on')}}if(L.places)await move(0,true)};
