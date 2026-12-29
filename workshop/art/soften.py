@@ -6,7 +6,7 @@ CAR=[(503,611),(520,607),(562,604),(562,592),(619,592),(620,608),(660,623),(690,
 k=720/941
 P={'hotel':dict(solid=[CAR],sharp=[(561,590,618,617),(37,420,111,445)],ground=.52),
    'taxi-rank':dict(solid=[[((x-107.8)/.869,(y-209.2)/.869) for x,y in CAR]],sharp=[(521,438,588,470)],ground=.52),
-   'wrong-hotel':dict(solid=[[(x*k,y*k) for x,y in((735,795),(780,780),(941,778),(941,1115),(835,1130),(800,1130),(778,1080),(720,1010),(703,920),(715,850))]],sharp=[(822*k,748*k,905*k,784*k),(80*k,440*k,298*k,560*k)],ground=.55)}
+   'wrong-hotel':dict(solid=[[(x*k,y*k) for x,y in((735,795),(780,780),(941,778),(941,1115),(835,1130),(800,1130),(778,1080),(720,1010),(703,920),(715,850))]],sharp=[(822*k,748*k,905*k,784*k),[(83*k,443*k),(296*k,500*k),(296*k,558*k),(83*k,512*k)]],ground=.55)}
 def soften(im,solid=(),sharp=(),ground=.52):
     im=cv2.resize(im,(1440,2560),interpolation=cv2.INTER_AREA);o=im.astype(f32)
     cl=cv2.morphologyEx(im,cv2.MORPH_CLOSE,cv2.getStructuringElement(2,(9,9))).astype(f32)   # thin dark lines take the colour beside them
@@ -20,7 +20,9 @@ def soften(im,solid=(),sharp=(),ground=.52):
     o=o*(1-g*.8)+s*g*.8                                                                       # the ground: long, blurred reflections
     o=o+cv2.GaussianBlur(np.clip(o-120,0,255),(0,0),26)*.5;sh=np.clip(1-o.mean(2,keepdims=True)/128,0,1);o=o+sh*f32([32,13,19])
     a=np.zeros(m.shape,f32)
-    for x0,y0,x1,y1 in sharp:a[int(y0*2):int(y1*2),int(x0*2):int(x1*2)]=1
+    for q in sharp:
+        if isinstance(q,tuple):x0,y0,x1,y1=q;q=[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
+        cv2.fillPoly(a,[np.int32(f32(q)*2)],1)
     a=cv2.GaussianBlur(a,(0,0),2.5)[...,None];o=o*(1-a)+(im*.75+crisp*.25+f32([8,3,5]))*a
     return o.clip(0,255).astype(np.uint8)
 if __name__=='__main__':
