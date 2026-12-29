@@ -179,7 +179,7 @@ const bind=()=>{if(!RAW.country)return RAW;const c=nation(S.country),[g,h]=['us'
 let L=RAW;
 // who's in front of you: Li Ming, unless the lesson says someone else
 const WHO={under:46,...RAW.who},he=WHO.she?t=>t.replace(/\bhis\b/g,'her').replace(/\bhim\b/g,'her').replace(/\bHe\b/g,'She').replace(/\bhe\b/g,'she'):t=>t;
-if(RAW.who){const l=$('li'),px=(e,[x,y,w,h])=>Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});l.style.bottom=-WHO.under+'px';l.querySelectorAll('img').forEach(e=>{e.src=e.getAttribute('src').replace('a/','a/'+WHO.img);if(e.className=='e')px(e,WHO.e);if(e.className=='m')px(e,WHO.m)});l.querySelector('img').alt=WHO.alt;$('app').style.setProperty('--lean',WHO.lean);if(WHO.desk){$('desk').hidden=false;$('desk').firstChild.src='a/'+WHO.desk}$('floor').style.height='650px'}
+if(RAW.who){const l=$('li'),px=(e,[x,y,w,h])=>Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});l.style.bottom=-WHO.under+'px';l.querySelectorAll('img').forEach(e=>{e.src=e.getAttribute('src').replace('a/','a/'+WHO.img);if(e.className=='e')px(e,WHO.e);if(e.className=='m')px(e,WHO.m)});l.querySelector('img').alt=WHO.alt;$('app').style.setProperty('--lean',WHO.lean);if(WHO.desk){$('desk').hidden=false;$('desk').firstChild.src='a/'+WHO.desk}else{const i=l.querySelector('img');i.style.webkitMaskImage=i.style.maskImage='linear-gradient(#000 76%,transparent 97%)'}$('floor').style.height='650px'}
 document.title=PR?'Practise':RAW.title;$('bg').src='a/'+RAW.bg;$('bg').alt=RAW.bgAlt;if(RAW.frames){$('frm').src='a/'+RAW.frames;$('frm').hidden=false}
 if(RAW.glass){const m=`url(a/${RAW.glass}) 0 0/100% auto no-repeat`;$('sky').style.webkitMask=m;$('sky').style.mask=m}if(RAW.origin)$('pan').style.transformOrigin=RAW.origin;
 const rnd=a=>a[Math.floor(Math.random()*a.length)],mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
@@ -340,7 +340,7 @@ async function start(p0=0){
 const look=(t,vk,k)=>{for(const p in t.r)if(p.split('|').includes(k)){const x=t.r[p];return x.v?(x.v[vk]?{...x.v[vk]}:{...x,v:0}):{...x}}return{say:[(WHO.voice||'')+'what'],mood:'puzzled'}};
 async function meet(P){
   const id=run,log=[],w={noise:S.quiet!==0,tease:Math.random()<.5,tells:Math.random()<.3,sure:S.call&&Math.random()<.45};S.quiet=w.noise?0:1;save();
-  $('li').classList.add('off');app.classList.toggle('shut',!!L.turns[0].behind);title(P.t).catch(()=>{});note(esc(P.intro));me.append(btn(P.go||'Walk out',()=>{},'go'));await wait(r=>me.querySelector('.go').onclick=r);guard(id);clear();if(L.turns[0].behind){await play('knock');guard(id)}else{play(L.noise||'noise');scenery(L.scene.meet);await sleep(900)}await move(0,true);hush();
+  $('li').classList.add('off');app.classList.toggle('shut',!!L.turns[0].behind);title(P.t).catch(()=>{});note(zhed(P.intro));me.append(btn(P.go||'Walk out',()=>{},'go'));await wait(r=>me.querySelector('.go').onclick=r);guard(id);clear();if(L.turns[0].behind){await play('knock');guard(id)}else{play(L.noise||'noise');scenery(L.scene.meet);await sleep(900)}await move(0,true);hush();
   const T=L.turns.filter(t=>t.id!='again'||w.noise),mp=L.parts.length-1;
   for(const t of L.turns){if(t.id=='again'&&(w.wang||!w.noise))continue;if(t.id=='find'&&w.knows)continue;segs(mp,T.indexOf(t)/T.length);await turn(t,w,log)}
   segs(mp,1);clear();await speak(L.fin[w.wang?1:0],{m:'happy'});mood('happy');await beat(1600);

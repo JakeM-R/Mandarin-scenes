@@ -49,6 +49,13 @@ Same files and rules as Li Ming. In the player's CSS pixels:
 
 The desk woman is `zf_099`. `voice/rec3.py` recorded her; `voice/alt.py` made the better take of 没关系. Clips ending `-f` are 1.55 times normal speed, on purpose.
 
+## Lessons 4 to 6: voices, places and catches
+
+- Driver `zm_053`, desk woman `zf_099`, Wang Lan `zf_083`. The lines are in `lessons-4-6-lines.json`. A few unclear ones were re-made, some from two halves.
+- `places` and `at`: `travel()` in `lesson.html` changes place, with a ride when it leaves `rank`. The ride is only passing lights for now; a drawn cutscene can replace what's inside `#veil`.
+- `behind: 1` hides the person and darkens the picture until the next turn.
+- `test/catches.py` tests the wrong hotel, the room number and the shut door. Until the pictures are in, run the tests in a copy with stand-ins for `bg4c.jpg`, `bg5.jpg`, `front5.png`, `bg6.jpg`, `front6.png` and `wl-*.png`.
+
 ## The room
 
 - `room/style/`: the "Painted film" samples Jake chose, still pictures of one corner.
