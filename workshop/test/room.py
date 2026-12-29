@@ -52,8 +52,8 @@ with sync_playwright() as p:
     check('only Lesson 1 is lit', g.evaluate(lit) == [True] + [False] * 23)
     g.click('#out button >> nth=5'); check('a locked lesson says why', 'Finish Lesson 5 first' in g.inner_text('#say')); check('and goes nowhere', 'lesson.html' not in g.url)
     check('no mention of Li Ming', 'Li Ming' not in g.content().split('<script')[0] and 'Li Ming' not in g.inner_text('body'))
-    g.click('#out button >> nth=0'); g.wait_for_selector('#card'); check('the plane opens Lesson 1', 'lesson.html?l=01' in g.url, g.url)
-    check('the lesson has the name and speed', g.input_value('#name') == 'Jake' and g.get_attribute('[data-k=speed] button >> nth=0', 'aria-pressed') == 'true')
+    g.click('#out button >> nth=0'); g.wait_for_selector('#go .go'); check('the plane opens Lesson 1', 'lesson.html?l=01' in g.url, g.url)
+    check('the lesson doesn’t ask for a name it has', not g.query_selector('#card') and 'You’re Jake' in g.inner_text('#pg')); g.click('summary'); check('and has the speed', g.get_attribute('[data-k=speed] button >> nth=0', 'aria-pressed') == 'true')
     check('no errors, nothing from the web', not g.er, g.er); c.close(); s.shutdown()
 
     # ---- offline
@@ -73,7 +73,7 @@ with sync_playwright() as p:
     check('finishing Lesson 1 opens Lesson 2 only', g.evaluate(lit)[:4] == [True, True, False, False])
     g.evaluate("{const d=JSON.parse(localStorage.scene);d.finished=['01','02','03'];localStorage.scene=JSON.stringify(d)}"); g.reload(); settle(g); go(g, 'Door'); settle(g, 1500)
     g.click('#out button >> nth=3'); check('an unlocked lesson that isn’t made says so', 'isn’t made yet' in g.inner_text('#say'))
-    g.click('#out button >> nth=0'); g.wait_for_selector('#card'); check('offline: plane opens the lesson page', 'lesson.html?l=01' in g.url and 'Lesson 01' in g.inner_text('h1'), g.url)
+    g.click('#out button >> nth=0'); g.wait_for_selector('#go .go'); check('offline: plane opens the lesson page', 'lesson.html?l=01' in g.url and 'lesson 1 of 24' in g.inner_text('#pg'), g.url)
     g.go_back(); settle(g); check('offline: back to the room', g.is_visible('#c') and g.evaluate("getComputedStyle(document.getElementById('fade')).opacity") == '0')
     check('no errors', not g.er, g.er); c.close()
 

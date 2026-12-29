@@ -56,6 +56,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 #out{position:fixed;display:grid;opacity:0;visibility:hidden}
 #out.on{opacity:1;visibility:visible;transition:opacity .45s .4s}
 #out button{display:grid;place-items:center;padding:0;min-height:0;color:rgba(222,216,238,.36)}
+#out h2,#out h3{grid-column:1/-1;margin:0;font-weight:400;text-align:center;white-space:nowrap;color:#f3e8dc;align-self:center}#out h2{font:italic 20px/28px 'Libre Baskerville',Georgia,serif}#out h3{font:15px/22px Outfit,sans-serif;border-top:1px solid rgba(243,232,220,.22);width:100%}#out.flat h2{display:none}#out.flat h3{grid-column:1;border:0;text-align:left;padding-left:16px}#out .shut{color:#b9b2c4}
+#who{display:grid;gap:10px;width:100%}#who select{min-height:50px;width:100%;border:1px solid rgba(243,232,220,.4);border-radius:6px;background:rgba(20,18,28,.5);color:inherit;font:18px Outfit,sans-serif;padding:0 12px}#aloud{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#aloud p{margin:0;flex:1 1 200px}#aloud:empty{display:none}
+#aloud button[aria-pressed=true]{background:#ffd0a0;color:#231a1c;border-color:#ffd0a0}
+#out.wide{background:rgba(18,20,38,.86);border-radius:10px;box-shadow:0 0 0 1px rgba(243,232,220,.18)}
 #out svg{width:min(38px,70%);height:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #out .f{fill:currentColor;fill-opacity:.24}
 #out .lit{color:var(--warm)}
@@ -75,6 +79,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 <div id="out" role="group" aria-label="Lessons"></div>
 <section id="panel" aria-live="polite"><h1 id="h"></h1><div id="body"></div><div id="opts"></div><button id="back">Step back</button></section>
 <div id="fade"></div>
+<script src="course.js"></script>
+<script src="countries.js"></script>
 <script src="progress.js"></script>
 <script src="notebook.js"></script>
 <script src="lib/three.min.js"></script>
@@ -86,7 +92,7 @@ const read=()=>{try{return JSON.parse(localStorage.getItem('scene'))||{}}catch(e
 const save=o=>{try{localStorage.setItem('scene',JSON.stringify({...read(),...o}))}catch(e){}};
 const saveRoom=()=>save({room:{...read().room,time:S.time,view:S.view,lamp:S.lamp}});
 const one=(v,list,d)=>list.includes(v)?v:d;
-const load=()=>{const d=read(),r=d.room||{};return{name:typeof d.name=='string'?d.name:'',words:one(d.words,['Characters','Pinyin','Both'],'Both'),speed:one(d.speed,['Slow','Natural'],'Natural'),time:one(r.time,['Dusk','Night','Rain','Dawn'],'Dusk'),view:one(r.view,['Old lanes','Suburbs','Big city','Farmland'],'Old lanes'),lamp:r.lamp!==false,
+const load=()=>{const d=read(),r=d.room||{};return{name:typeof d.name=='string'?d.name:'',country:typeof d.country=='string'?d.country:null,call:d.call===undefined?null:d.call,words:one(d.words,['Characters','Pinyin','Both'],'Both'),speed:one(d.speed,['Slow','Natural'],'Natural'),time:one(r.time,['Dusk','Night','Rain','Dawn'],'Dusk'),view:one(r.view,['Old lanes','Suburbs','Big city','Farmland'],'Old lanes'),lamp:r.lamp!==false,
 finished:[...new Set([...(Array.isArray(d.finished)?d.finished:[]),...(Array.isArray(d.done)&&d.done.includes(5)?['01']:[])])]}};
 let S=load();
 const R=new T.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'high-performance'});R.autoClear=true;R.setClearColor(0x1a1c2b,1);
@@ -169,14 +175,17 @@ const paintDoor=()=>{const x=dk.getContext('2d'),g=x.createLinearGradient(0,0,0,
 const setTime=()=>{const t=TM[S.time],v=VIEW[S.view];skyM.uniforms.t.value=skyT[t.k]=skyT[t.k]||mir(pic('s-'+t.k+'.jpg'));viewM.uniforms.t.value=viewT[v]=viewT[v]||mir(pic('v-'+v+'.png'));viewM.uniforms.tint.value.set(...t.v);viewM.uniforms.on.value=t.on;U.amb.value.set(...t.a);U.sun.value.set(...t.s);rain.visible=S.time=='Rain';paintDoor();redraw()};
 let lampK=S.lamp?1:0,lampG=lampK;const setLamp=()=>{lampG=S.lamp?1:0;redraw()};
 const lampOn=()=>{const t=TM[S.time],k=lampK*t.l;U.lamp.value.set(.98*k,.655*k,.375*k);const q=lampK;bulb.material.color.setRGB(.80+.2*q,.78+.16*q,.76+.02*q);halo.material.opacity=k;halo.visible=k>.01};
-const drawCard=()=>paint(cf,(x)=>{x.fillStyle='#f6eedf';x.fillRect(0,0,600,390);x.strokeStyle='#c4b59c';x.lineWidth=4;x.strokeRect(24,24,552,342);x.fillStyle='#8a7b6c';x.font='30px Outfit,sans-serif';x.fillText('Name',58,96);x.beginPath();x.moveTo(58,240);x.lineTo(542,240);x.stroke();let z=92;x.fillStyle='#2a3350';do{x.font=`italic ${z}px 'Libre Baskerville',serif`;z-=4}while(x.measureText(S.name).width>470&&z>24);x.fillText(S.name,62,222)});
+const drawCard=()=>paint(cf,(x)=>{x.fillStyle='#f6eedf';x.fillRect(0,0,600,390);x.strokeStyle='#c4b59c';x.lineWidth=4;x.strokeRect(24,24,552,342);x.fillStyle='#8a7b6c';x.font='30px Outfit,sans-serif';x.fillText('Name',58,96);x.beginPath();x.moveTo(58,240);x.lineTo(542,240);x.stroke();let z=92;x.fillStyle='#2a3350';do{x.font=`italic ${z}px 'Libre Baskerville',serif`;z-=4}while(x.measureText(S.name).width>470&&z>24);x.fillText(S.name,62,222);const cn=(COUNTRIES.find(c=>c[0]==S.country)||[])[1];if(cn){x.fillStyle='#8a7b6c';x.font='30px Outfit,sans-serif';x.fillText('From',58,300);x.fillStyle='#2a3350';x.font="italic 40px 'Libre Baskerville',serif";x.fillText(cn,150,303)}});
 const drawNote=()=>paint(nf,(x)=>{x.fillStyle='#f1e8d8';x.fillRect(0,0,900,620);x.strokeStyle='#d8cab4';x.lineWidth=2;for(let y=110;y<600;y+=62){x.beginPath();x.moveTo(40,y);x.lineTo(860,y);x.stroke()}x.fillStyle='rgba(80,60,60,.16)';x.fillRect(446,0,8,620);x.fillStyle='#2f3347';const c=S.words!='Pinyin',p=S.words!='Characters';const w=[['你好','nǐ hǎo'],['我叫','wǒ jiào'],['什么','shénme'],['名字','míngzi']];w.forEach(([a,b],i)=>{const X=i%2?530:80,Y=i<2?190:420;if(c){x.font="132px WenKai,'Noto Serif SC',serif";x.fillText(a,X,Y+(p?0:20))}if(p){x.font=`${c?52:80}px WenKai,Outfit,sans-serif`;x.fillText(b,X+4,Y+(c?74:20))}})});
 // a finished lesson leaves something behind
 const keep=()=>{for(const k in ghosts){const d=S.finished.includes(k.slice(1));if(parts[k])parts[k].visible=d;ghosts[k].visible=!d||!parts[k]}redraw()};
 // what you can tap
 const O={
 window:{n:'Window',at:[.7,1.5,.75],to:[.7,1.42,-1],dot:[.7,1.75,-1],h:'What’s outside?',o:Object.keys(VIEW),k:'view',o2:Object.keys(TM),k2:'time',f:setTime,room:1},
-card:{n:'Arrival card',at:[1.02,1.12,.02],to:[1.09,.83,-.47],dot:[1.09,.88,-.46],h:'What should people call you?',b(){const i=document.createElement('input');i.id='name';i.maxLength=20;i.autocomplete='off';i.setAttribute('aria-label','Your name');i.placeholder='Write your name';i.value=S.name;i.oninput=()=>{const n=i.value.trim();if(n!=S.name){S.name=n;save({name:n,call:null})}$('dots').classList.toggle('need',!S.name);drawCard()};i.onblur=()=>scrollTo(0,0);i.onkeydown=e=>{if(e.key=='Enter')i.blur()};return i}},
+card:{n:'Arrival card',at:[1.02,1.12,.02],to:[1.09,.83,-.47],dot:[1.09,.88,-.46],h:'Who are you?',b(){const i=document.createElement('input');i.id='name';i.maxLength=20;i.autocomplete='off';i.setAttribute('aria-label','Your name');i.placeholder='Write your name';i.value=S.name;i.oninput=()=>{const n=i.value.trim();if(n!=S.name){S.name=n;save({name:n,call:null})}$('dots').classList.toggle('need',!S.name);drawCard()};i.onblur=()=>scrollTo(0,0);i.onkeydown=e=>{if(e.key=='Enter')i.blur()};
+const w=document.createElement('div');w.id='who';const c=document.createElement('select');c.id='land';c.setAttribute('aria-label','Your country');c.innerHTML='<option value="">Where are you from?</option>'+COUNTRIES.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');c.value=S.country||'';c.onchange=()=>{S.country=c.value||null;save({country:S.country});drawCard()};
+const a=document.createElement('div');a.id='aloud';const say2=()=>{const q=NAMES[S.name.toLowerCase()];a.replaceChildren();if(!q)return;const p=document.createElement('p');p.innerHTML=`Said aloud, it’s <span lang="zh">${q[1]}</span> ${q[2]}. Call you that?`;a.append(p,...['Yes','No'].map((t,n)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',n?S.call===false:S.call===q[0]);b.onclick=()=>{S.call=n?false:q[0];save({call:S.call});say2()};return b}))};
+const on0=i.oninput;i.oninput=()=>{const o=S.name;on0();if(S.name!=o){S.call=null;say2()}};say2();w.append(i,c,a);return w}},
 notebook:{n:'Notebook',at:[.63,1.24,-.12],to:[.65,.79,-.49],dot:[.65,.83,-.47]},
 lamp:{n:'Lamp',dot:[.25,.9,-.66]},
 speaker:{n:'Speaker',at:[1.16,1.2,-.02],to:[1.36,.87,-.74],dot:[1.37,.9,-.66],h:'How fast should people speak?',o:['Slow','Natural'],k:'speed',f(){}},
@@ -213,21 +222,28 @@ const has=async f=>{try{return(await fetch(f)).ok}catch(e){return false}};
 const open1=i=>i==0||S.finished.includes(id2(i-1))||S.finished.includes(id2(i));
 const look=async()=>{if(await has('lesson.html'))player='lesson.html';for(let i=1;i<OUT.length&&open1(i);i++)if(await has(`lesson${id2(i)}.js`))made.add(id2(i));icons()};
 const say=t=>{const p=$('say');if(p)p.textContent=t};
-const icons=()=>{const nx=OUT.findIndex((o,i)=>open1(i)&&made.has(id2(i))&&!S.finished.includes(id2(i)));$('out').replaceChildren(...OUT.map(([n,d],i)=>{const id=id2(i),ok=open1(i),go=ok&&made.has(id),b=document.createElement('button');
-b.className=(go?'lit':'')+(i==nx?' next':'');b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${d}</svg>`;b.setAttribute('aria-label',`Lesson ${i+1}, ${n}. ${go?S.finished.includes(id)?'Finished':'Open':ok?'Not made yet':'Locked'}`);
+const nextL=()=>OUT.findIndex((o,i)=>open1(i)&&made.has(id2(i))&&!S.finished.includes(id2(i)));
+const icons=()=>{const nx=nextL(),all=OUT.map(([n,d],i)=>{const id=id2(i),ok=open1(i),go=ok&&made.has(id),b=document.createElement('button');
+b.className=(go?'lit':'')+(i==nx?' next':'');b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${d}</svg>`;b.setAttribute('aria-label',`Lesson ${i+1}${ok?', '+COURSE.titles[i]:''}. ${go?S.finished.includes(id)?'Finished':'Open':ok?'Not made yet':'Locked'}`);
 b.onclick=()=>{if(go){$('fade').classList.add('on');setTimeout(()=>location.href=`${player}?l=${id}`,still.matches?0:300);return}
-b.classList.remove('no');b.offsetWidth;b.classList.add('no');say(ok?`Lesson ${i+1} is unlocked, but it isn’t made yet.`:`Locked. Finish Lesson ${i} first.`)};return b}))};
-const door1=()=>{const f=document.createDocumentFragment(),p=document.createElement('p');p.id='say';p.textContent=S.name?'The dark ones are locked. Finish a lesson to open the next.':'Fill in your name card and it opens.';f.append(p);
+b.classList.remove('no');b.offsetWidth;b.classList.add('no');say(ok?`Lesson ${i+1}, ${COURSE.titles[i]}: unlocked, but it isn’t made yet.`:`Lesson ${i+1} is locked. Finish Lesson ${i} first.`)};return b});
+// the course, chapter by chapter
+const h=document.createElement('h2');h.textContent=COURSE.name;$('out').replaceChildren(h,...COURSE.chapters.flatMap((c,n)=>{const e=document.createElement('h3');e.textContent=`${n+1}. ${c.name}`;if(!open1(n*6))e.className='shut';return[e,...all.slice(n*6,n*6+6)]}))};
+const door1=()=>{const f=document.createDocumentFragment(),p=document.createElement('p'),n=nextL();p.id='say';p.textContent=!S.name?'Fill in your name card and it opens.':n<0?'You’ve finished every lesson that’s been made.':`Next is lesson ${n+1}: ${COURSE.titles[n]}${/[?]$/.test(COURSE.titles[n])?'':'.'}`;f.append(p);
 if(!S.name){const b=document.createElement('button');b.textContent='Go to the card';b.onclick=()=>go('card');f.append(b)}return f};
 // line the icons up with the doorway as it will look once you've stepped up to it
 const lay=()=>{const c=cam.clone();c.position.set(...O.door.at);c.rotation.set(0,Math.PI/2,0,'YXZ');c.updateMatrixWorld();c.matrixWorldInverse.copy(c.matrixWorld).invert();const at=(z,y)=>{const v=new T.Vector3(-1.8,y,z).project(c);return[(v.x+1)*W/2,(1-v.y)*H/2]};
-const[l,t0]=at(.09,2.04),[r]=at(-.68,2.04),t=Math.max(t0+10,12),b=H-$('panel').offsetHeight-12,tall=b-t>=8*44,w=tall?r-l:Math.min(W-24,6*64),e=$('out').style;
-e.left=(l+r)/2-w/2+'px';e.width=w+'px';e.top=t+'px';e.height=Math.max(b-t,4*44)+'px';e.gridTemplateColumns=`repeat(${tall?3:6},1fr)`;e.gridTemplateRows=`repeat(${tall?8:4},1fr)`};
+const[l,t0]=at(.09,2.04),[r]=at(-.68,2.04),t=Math.max(t0+10,12),b=H-$('panel').offsetHeight-12,tall=b-t>=8*44+4*22+30&&r-l>=132,flat=!tall&&b-t<4*66+28,w=tall?r-l:Math.min(W-24,flat?620:6*64),e=$('out').style;
+$('out').classList.toggle('wide',!tall);$('out').classList.toggle('flat',flat);e.left=(l+r)/2-w/2+'px';e.width=w+'px';e.top=t+'px';e.height=(flat?Math.max(b-t,176):Math.max(b-t,4*66+28))+'px';e.gridTemplateColumns=flat?'190px repeat(6,1fr)':`repeat(${tall?3:6},1fr)`;e.gridTemplateRows=flat?'repeat(4,minmax(44px,1fr))':`28px repeat(4,22px repeat(${tall?2:1},minmax(44px,1fr)))`};
 for(const k in O){O[k].v=new T.Vector3(...O[k].dot);const d=O[k].e=document.createElement('i');d.className=k;$('dots').append(d)}
 // looking
 const home=[.58,1.5,1.72];let W=1,H=1,yaw=-.13,pit=-.13,vy=0,vp=0,at=null,busy=0,opened=0;const P=new T.Vector3(...home),Pg=P.clone();let yg=yaw,pg=pit;
 const near=(a,b)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a));
-let note1=0;addEventListener('words',()=>{S.words=load().words;drawNote()});
+let note1=0;
+// back from a finished lesson: look at what it left behind, once
+const GIFT={'01':{at:[.98,1.34,.12],to:[1.74,1.17,-.2]},'02':{at:[1.3,1.42,-.18],to:[1.575,1.32,-1]},'03':{at:[1.32,1.16,.02],to:[1.475,.79,-.44]}};
+const arrive=id=>{const r=read(),g=GIFT[id],seen=(r.room||{}).got||[];if(!g||!S.finished.includes(id)||seen.includes(id))return;save({room:{...r.room,got:[...seen,id]}});O.got={n:'',at:g.at,to:g.to,h:`You brought back ${COURSE.gifts[id]}.`,hide:1,b(){const p=document.createElement('p');p.textContent=`That’s Lesson ${+id} finished. It stays in your room.`;return p}};go('got')};
+addEventListener('words',()=>{S.words=load().words;drawNote()});
 const go=k=>{const o=O[k];$('hint').style.opacity=0;$('list').hidden=true;$('lb').setAttribute('aria-expanded',false);if(k=='lamp'){S.lamp=!S.lamp;saveRoom();setLamp();return}
 at=k;Pg.set(...o.at);const d=new T.Vector3(...o.to).sub(Pg);yg=near(yaw,Math.atan2(-d.x,-d.z));pg=Math.atan2(d.y,Math.hypot(d.x,d.z));if(H>W&&k!='door')pg-=k=='window'?.12:.1;vy=vp=0;
 if(k=='notebook'){setTimeout(()=>at==k&&NOTEBOOK.open(note1,()=>at==k&&back()),still.matches?0:520);note1=0;return}
@@ -242,7 +258,7 @@ const ray=new T.Raycaster(),cv=$('c');let dn=null;
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);dn={x:e.clientX,y:e.clientY,m:0};vy=vp=0};
 cv.onpointermove=e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;dn.m+=Math.abs(dx)+Math.abs(dy);dn.x=e.clientX;dn.y=e.clientY;if(at)return;const k=cam.fov*Math.PI/180/H;vy=dx*k*1.15;vp=dy*k*.9;yaw+=vy;pit=Math.max(-.75,Math.min(.55,pit+vp));if(dn.m>30)$('hint').style.opacity=0};
 cv.onpointerup=e=>{if(!dn)return;const m=dn.m;dn=null;if(m>9)return;vy=vp=0;if(at){back();return}
-const v=new T.Vector2(e.clientX/W*2-1,1-e.clientY/H*2);let best=null,bd=.0;for(const k in O){const q=O[k].v.clone().project(cam);if(q.z>1)continue;const d=Math.hypot((q.x-v.x)*W/2,(q.y-v.y)*H/2);if(d<34&&(!best||d<bd)){best=k;bd=d}}if(best)return go(best);
+const v=new T.Vector2(e.clientX/W*2-1,1-e.clientY/H*2);let best=null,bd=.0;for(const k in O){if(!O[k].v)continue;const q=O[k].v.clone().project(cam);if(q.z>1)continue;const d=Math.hypot((q.x-v.x)*W/2,(q.y-v.y)*H/2);if(d<34&&(!best||d<bd)){best=k;bd=d}}if(best)return go(best);
 // otherwise, whatever you touched: big targets round each thing
 ray.setFromCamera(v,cam);let hit=null,hd=9;const pt=new T.Vector3();for(const k in BIG){if(ray.ray.intersectBox(BIG[k],pt)){const d=pt.distanceTo(cam.position);if(d<hd){hd=d;hit=k}}}if(hit)go(hit)};
 cv.onpointercancel=()=>dn=null;
@@ -260,12 +276,12 @@ if(!mv&&dirty<1){run=0;return}if(!mv)dirty--;
 // moving for a while and still under 40 a second: ease off
 if(mv&&run++>12){slow=slow*.92+gap*.08;if(slow>25&&dpr>1.25){dpr=Math.max(1.25,dpr*.8);slow=0;run=0;size()}}else slow=16;
 cam.position.copy(P);cam.rotation.set(pit,yaw,0,'YXZ');lampOn();shoot();
-cam.updateMatrixWorld();const t=new T.Vector3();for(const k in O){const e=O[k].e;t.copy(O[k].v).project(cam);const on=!at&&t.z<1&&Math.abs(t.x)<1.1&&Math.abs(t.y)<1.1;e.style.opacity=on?1:0;if(on)e.style.transform=`translate(${(t.x+1)*W/2}px,${(1-t.y)*H/2}px)`}};
+cam.updateMatrixWorld();const t=new T.Vector3();for(const k in O){const e=O[k].e;if(!e)continue;t.copy(O[k].v).project(cam);const on=!at&&t.z<1&&Math.abs(t.x)<1.1&&Math.abs(t.y)<1.1;e.style.opacity=on?1:0;if(on)e.style.transform=`translate(${(t.x+1)*W/2}px,${(1-t.y)*H/2}px)`}};
 const fresh=()=>{setTime();setLamp();drawCard();drawNote();keep();$('dots').classList.toggle('need',!S.name)};
 // a soft beep from the blank name card, once you've touched the screen
 let beeps=0;const beep=new Audio('a/beep.mp3');beep.volume=.5;const nag=()=>{if(!S.name&&!at&&!document.hidden&&beeps<6){beeps++;beep.play().catch(()=>{})}};addEventListener('pointerup',function f(){removeEventListener('pointerup',f);if(!S.name){setTimeout(nag,500);setInterval(nag,5200)}});
 size();fresh();
-Promise.all([fetch('room/room.json').then(r=>r.json()),fetch('room/mesh.bin').then(r=>r.arrayBuffer())]).then(([m,b])=>{build(m,b);keep();return Promise.race([Promise.all(late),new Promise(r=>setTimeout(r,6000))])}).then(()=>{redraw();if(new URLSearchParams(location.search).get('notebook')){history.replaceState(null,'','./');note1=1;go('notebook')}$('wait').classList.add('off');setTimeout(()=>$('wait').remove(),500);window.__room=1}).catch(()=>window.noRoom&&noRoom());
+Promise.all([fetch('room/room.json').then(r=>r.json()),fetch('room/mesh.bin').then(r=>r.arrayBuffer())]).then(([m,b])=>{build(m,b);keep();return Promise.race([Promise.all(late),new Promise(r=>setTimeout(r,6000))])}).then(()=>{redraw();{const d=new URLSearchParams(location.search).get('done');if(d){history.replaceState(null,'','./');arrive(d)}}if(new URLSearchParams(location.search).get('notebook')){history.replaceState(null,'','./');note1=1;go('notebook')}$('wait').classList.add('off');setTimeout(()=>$('wait').remove(),500);window.__room=1}).catch(()=>window.noRoom&&noRoom());
 // the card and notebook are drawn, not laid out, so ask for their fonts by name
 Promise.all([["italic 92px 'Libre Baskerville'",'Jake'],['86px WenKai','你好我叫什么名字nǐ'],['44px Outfit','nǐ hǎo']].map(a=>document.fonts.load(...a))).then(()=>{drawCard();drawNote()}).catch(()=>{});
 look();
@@ -279,7 +295,7 @@ frame.y=0;requestAnimationFrame(frame);
 // if the room can't open on this phone, the lessons are still one tap away
 function noRoom(){const w=document.getElementById('wait');if(w){w.style.pointerEvents='auto';w.innerHTML='<p style="text-align:center;padding:0 24px">The room can’t open on this phone.<br><br><a style="color:var(--warm)" href="lessons.html">Go to the lessons</a></p>'}}
 if(!window.__r)noRoom();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{});
+FRESH();
 </script>
 </body>
 </html>
