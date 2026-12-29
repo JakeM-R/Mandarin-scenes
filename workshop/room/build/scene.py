@@ -19,8 +19,9 @@ class At:
     def __exit__(s,*a): At.st.pop()
 def W(p): R,t=At.st[-1];return np.asarray(p,float)@R.T+t
 def D(p): return np.asarray(p,float)@At.st[-1][0].T
-def quad(p,eu,ev,c,k='o',id=None,den=90,uvo=(0,0)):
-    p,eu,ev=W(p),D(eu),D(ev);n=np.cross(eu,ev);n/=np.linalg.norm(n);Q.append(dict(p=p,eu=eu,ev=ev,n=n,c=hx(c),k=KIND[k],id=id or nid(),den=den,g=GRP,uvo=uvo))
+def quad(p,eu,ev,c,k='o',id=None,den=90,uvo=(0,0),of=None,only=False):
+    """only: takes light but isn't drawn. of: (that quad's number, u0,v0,u1,v1), use a part of its light"""
+    p,eu,ev=W(p),D(eu),D(ev);n=np.cross(eu,ev);n/=np.linalg.norm(n);Q.append(dict(p=p,eu=eu,ev=ev,n=n,c=hx(c),k=KIND[k],id=id or nid(),den=den,g=GRP,uvo=uvo,of=of,only=only))
 def mesh(P,Nn,T,c,k='o',id=None,uv=None,two=False):
     global N
     P,Nn=W(P),D(Nn);Nn=Nn/np.maximum(np.linalg.norm(Nn,axis=1,keepdims=True),1e-9);id=id or nid();c=hx(c) if not hasattr(c,'shape') else c
@@ -99,7 +100,7 @@ def leaves(x,y,z,n,s,cs=(0x5b7f58,0x47694c),w=.026,bend=(.5,1.4),seed=3,tilt=.5)
             with At((0,0,0),(tl,0,0)):
                 sheet(lambda u,v:((2*v-1)*w*s*.5*4*u*(1-u)*(1.15-.5*u)*1.25,L*u,(L*u)**2*b+abs(2*v-1)*.006*s*math.sin(u*3.1)),9,3,cs[0] if i%3 else cs[1],'o',id)
 # ------------------------------------------------ colours, from the chosen sample
-WALL,WD,DK,FR,FLOOR=0xd2b7a2,0xa87b55,0x3a3a40,0x3a4147,0x86563c
+WALL,WD,DK,FR,FLOOR=0xdac8b8,0xa87b55,0x3a3a40,0x3a4147,0x86563c
 X=.75;Z0=-1.;Z1=3.4;L_=-1.8;R_=1.8
 w0,w1,y0,y1=-.72+X,.62+X,.98,2.2
 HT=2.72
@@ -107,12 +108,14 @@ def build():
     global GRP
     wid=nid()
     wall=lambda p,eu,ev,den=70:quad(p,eu,ev,WALL,'wall',wid,den,(p[0]*.7+p[2],p[1]))
-    # window wall in four pieces round the hole
-    for a,b,c,d in((L_,w0,0,HT),(w1,R_,0,HT),(w0,w1,0,y0),(w0,w1,y1,HT)): quad((a,c,Z0),(b-a,0,0),(0,d-c,0),WALL,'wall',wid,150,(a,c))
+    # window wall in four pieces round the hole, door wall in three
+    quad((L_,0,Z0),(R_-L_,0,0),(0,HT,0),WALL,'wall',wid,130,only=True);nw=len(Q)-1
+    for a,b,c,d in((L_,w0,0,HT),(w1,R_,0,HT),(w0,w1,0,y0),(w0,w1,y1,HT)): quad((a,c,Z0),(b-a,0,0),(0,d-c,0),WALL,'wall',wid,150,(a,c),of=(nw,(a-L_)/(R_-L_),c/HT,(b-L_)/(R_-L_),d/HT))
     D0,D1,DH=-.72,.13,2.08                      # doorway in the left wall
-    wall((L_,0,D0),(0,0,Z0-D0),(0,HT,0));wall((L_,0,Z1),(0,0,D1-Z1),(0,HT,0));wall((L_,DH,D1),(0,0,D0-D1),(0,HT-DH,0))
+    quad((L_,0,Z1),(0,0,Z0-Z1),(0,HT,0),WALL,'wall',wid,80,only=True);nd=len(Q)-1;zu=lambda z:(Z1-z)/(Z1-Z0)
+    for a,b,c in((D0,Z0,0),(Z1,D1,0),(D1,D0,DH)): quad((L_,c,a),(0,0,b-a),(0,HT-c,0),WALL,'wall',wid,70,(a,c),of=(nd,zu(a),c/HT,zu(b),1))
     wall((R_,0,Z0),(0,0,Z1-Z0),(0,HT,0),100);wall((R_,0,Z1),(L_-R_,0,0),(0,HT,0))
-    quad((L_,HT,Z0),(R_-L_,0,0),(0,0,Z1-Z0),0xdcc8b6,'wall',nid(),45)
+    quad((L_,HT,Z0),(R_-L_,0,0),(0,0,Z1-Z0),0xe2d6ca,'wall',nid(),45)
     quad((L_,0,Z1),(R_-L_,0,0),(0,0,Z0-Z1),FLOOR,'floor',nid(),90)
     # thickness of the wall at the window and door
     for x,s in((w0,1),(w1,-1)):box(.03,y1-y0,.148,x,(y0+y1)/2,Z0-.077,FR,r=.002,den=120)
@@ -167,20 +170,35 @@ def build():
     for z in(D0-.035,D1+.035):box(.03,DH+.07,.07,L_+.012,(DH+.07)/2,z,0xb79b83,r=.003)
     box(.03,.07,D1-D0+.14,L_+.012,DH+.035,(D0+D1)/2,0xb79b83)
     for z,s in((D0,1),(D1,-1)):quad((L_,0,z) if s>0 else (L_-.14,0,z),(-.14 if s>0 else .14,0,0),(0,DH,0),0xb79b83,'o',nid())
+    quad((L_,DH,D0),(-.14,0,0),(0,0,D1-D0),0xb79b83,'o',nid());box(.16,.016,D1-D0,L_-.065,.008,(D0+D1)/2,WD,'wood',r=.003)
     # hooks and coat by the door
     box(.02,.06,.5,L_+.012,1.7,.52,WD,'wood')
     for z in(.36,.52,.68):
         with At((L_+.04,1.69,z),(0,0,math.pi/2)):cyl(.007,.007,.05,0,0,0,0xb08d4c,n=12)
-    sheet(lambda u,v:(L_+.05+.075*math.sin(v*math.pi)*(.55+.5*u)+.012*math.sin(v*19)*u,1.69-u*.98,.52+(v-.5)*(.2+.32*min(1,u*3.2)+.08*u)),22,30,0x3d4a66,'cloth')
+    CO=0x46546f;cz=.55
+    def body(u,v):
+        a=(v-.5)*2;y=1.665-.05*abs(a)**1.4-u*.9*(1-.03*a*a);w=.085+.10*min(1,u*7)**.6+.035*u
+        fold=.012*math.sin(a*8.5)*min(1,u*2.2)*(1-abs(a)**4)
+        return(L_+.03+(.075+.02*u)*math.sqrt(max(0,1-a*a))+fold,y,cz+a*w)
+    sheet(body,30,41,CO,'cloth',uv=1.2)
+    for sg in(-1,1):
+        def arm(u,v,sg=sg):
+            t=v*2*math.pi;rr=.05-.014*u;return(L_+.066+.034*math.cos(t)*(1-.15*u)+.012*u,1.612-u*.60+.010*math.sin(t),cz+sg*(.150+.055*min(1,u*2.4)**.7)+rr*math.sin(t))
+        sheet(arm,18,15,CO,'cloth',uv=.9)
+    for sg in(-1,1):   # collar, then the opening down the front
+        sheet(lambda u,v,sg=sg:(L_+.116+.008*math.sin(v*3.1)-.035*(1-u),1.672-u*.17-v*.028*(1-u),cz+sg*(.012+v*.066*(1-u*.85))),9,6,0x3b4862,'cloth')
+    box(.004,.66,.004,L_+.128,1.17,cz+.006,0x2b3449,r=.0005)
+    for k in range(4):
+        with At((L_+.132,1.43-k*.15,cz+.03),(0,0,math.pi/2)):cyl(.009,.009,.005,0,0,0,0x2b3449,n=12)
     # low cabinet with records, a plant and a dish
     box(.4,.52,1.2,L_+.2,.32,1.62,0xcbb39b,'wood',den=80);
     for z in(1.32,1.92):box(.012,.48,.585,L_+.406,.32,z,0xd8c6b2,r=.003);box(.01,.012,.1,L_+.417,.5,z,DK)
     for z in(1.1,2.14):
         for x in(.05,.35):box(.03,.06,.03,L_+x,.03,z,DK)
     u=0
-    for i in range(9):t=.012+r_.random()*.008;box(.3,.3,t,L_+.2,.735,1.14+u,bk[(i*5)%8],r=.0015,e=(.04,0,0));u+=t+.004
+    for i in range(9):t=.012+r_.random()*.008;box(.3,.3,t,L_+.2,.735,1.075+u,bk[(i*5)%8],r=.0015,e=(.04,0,0));u+=t+.004
     lathe([(0,0),(.075,0),(.09,.13),(.08,.13),(.075,.11),(0,.11)],0x7f8f8a,L_+.2,.58,2.05);leaves(L_+.2,.69,2.05,20,1.15,(0x6b8a5e,0x4d6f50),.05,(1.2,2.4),21,.9)
-    lathe([(0,0),(.05,0),(.1,.03),(.095,.033),(.045,.008),(0,.008)],0xd9d0c4,L_+.2,.58,1.62)
+    lathe([(0,0),(.05,0),(.1,.03),(.095,.033),(.045,.008),(0,.008)],0xd9d0c4,L_+.2,.58,1.76)
     # bed along the right wall
     box(.96,.2,2.0,1.3,.2,2.36,WD,'wood',r=.012,den=70);box(.96,.62,.05,1.3,.4,3.36,WD,'wood',r=.012,den=80);box(.9,.18,1.92,1.3,.38,2.35,0xe3dacd,'cloth',r=.05,seg=5)
     f=lambda u,v:(.79+u*1.005,(.512+.014*math.sin(u*7+v*4)+.01*math.sin(v*11+u*3) if .06<u else .512-.33*(1-u/.06)),1.36+v*1.3+.03*math.sin(u*5))
@@ -196,22 +214,38 @@ def build():
     for i,c in enumerate((0xd9d0c4,0x6d8790,0xb97a5c,0xd9d0c4)):lathe([(0,0),(.034,0),(.04,.085),(.036,.085),(.032,.008),(0,.008)],c,-1.66+i*.12,1.633,3.3,24)
     books(8,5,-.75,1.633,3.3,(1,0,0),.15)
     # paper lantern-style ceiling light, off
-    cyl(.004,.004,.42,-.35,HT-.21,1.25,DK,n=8);ball(.21,0xefe4d4,-.35,HT-.6,1.25,36,.86)
+    cyl(.004,.004,.42,-.35,HT-.21,1.25,DK,n=8);
+    LP_=[(.045,HT-.6-.185)]+[((.21-.0035*(k%2))*math.sin(math.pi*(.075+.85*k/36)),HT-.6-.187*math.cos(math.pi*(.075+.85*k/36))) for k in range(37)]+[(.045,HT-.6+.185)]
+    lathe(LP_,0xf2e9db,-.35,0,1.25,48);lathe([(.044,0),(.052,0),(.052,.012),(.044,.012)],DK,-.35,HT-.6-.192,1.25,30)
     # rug
     P=[];T=[];C=[]
     rid=nid();RG=[(0,0x9c6a58),(.34,0x9c6a58),(.34,0x7a4a48),(.56,0x7a4a48),(.56,0xc49a7c),(.63,0xc49a7c),(.63,0x6a3e42),(1.02,0x6a3e42)]
+    RG=[(a+(b-a)*k/9,c) for (a,c),(b,_) in zip(RG[::2],RG[1::2]) for k in range(10)]
     for rr,c in RG:
         for j in range(65):a=2*math.pi*j/64;P.append((-.42+rr*math.cos(a),.008,1.5+rr*math.sin(a)));C.append(hx(c))
-    for i in range(0,len(RG),2):
+    for i in range(len(RG)-1):
+        if i%10==9:continue
         for j in range(64):o=i*65+j;T+=[(o,o+1,o+65),(o+1,o+66,o+65)]
     mesh(np.array(P),np.tile((0,1.,0),(len(P),1)),T,np.array(C),'cloth',rid,np.array(P)[:,[0,2]])
+    # split air conditioner over the bed, its pipe boxed in to the outside wall
+    box(.2,.29,.86,1.7,2.33,1.05,0xece8e1,r=.045,seg=6);box(.012,.03,.74,1.602,2.212,1.05,0x4a4d52,r=.004);box(.055,.006,.72,1.585,2.203,1.05,0xe3ded6,r=.002,e=(0,0,.5));box(.004,.012,.05,1.5985,2.27,1.38,0x7fa58c,r=.001)
+    box(.055,.07,1.63,1.772,2.38,-.19,0xe4ddd3,r=.008)
+    # thermos flask, rice cooker, lidded cup
+    lathe([(0,0),(.066,0),(.068,.01),(.068,.235),(.06,.262),(.036,.285),(.034,.30),(.034,.30),(.04,.302),(.04,.335),(.03,.345),(0,.345)],0xa8453b,-1.2,.923,3.2,30);lathe([(.069,.0),(.0705,.0),(.0705,.02),(.069,.02)],0xcfc8bd,-1.2,.93,3.2,30);lathe([(.069,.0),(.0705,.0),(.0705,.02),(.069,.02)],0xcfc8bd,-1.2,1.135,3.2,30)
+    with At((-1.2,.923,3.2),(0,-.5,0)):sheet(lambda u,v:(.066+.055*math.sin(math.pi*u)+.006*math.cos(v*6.3),.06+.17*u,.009*math.sin(v*6.3)),14,7,0xcfc8bd)
+    lathe([(0,0),(.12,0),(.135,.02),(.14,.13),(.14,.15),(.125,.185),(.06,.205),(0,.207)],0xe9e4dc,-.42,.923,3.12,36);lathe([(.1405,.142),(.143,.142),(.143,.15),(.1405,.15)],0x8d8a86,-.42,.923,3.12,36);box(.075,.07,.012,-.42,1.0,2.977,0x4a4f58,r=.003);box(.05,.014,.035,-.42,1.132,3.12,0x8d8a86,r=.006)
+    # house slippers at the door
+    for x,z,c,e in((-1.50,.33,0x5b6f8c,.12),(-1.49,.45,0x5b6f8c,-.05),(-1.52,.66,0xa8584a,.2),(-1.50,.78,0xa8584a,.02)):
+        with At((x,.0,z),(0,e,0)):
+            lathe([(0,0),(.05,0),(.052,.012),(.047,.02),(0,.021)],0xd8cbb8,0,0,0,26,sx=2.45)
+            sheet(lambda u,v:(.012+u*.1,.018+(.052-.018*u)*math.sin(v*math.pi)**.75,(v-.5)*(.1-.028*u*u)),8,13,c,'cloth')
     # suitcase, half unpacked
     with At((.3,0,3.06),(0,.12,0)):
         box(.62,.16,.4,0,.08,0,0x8a5a44,r=.02);box(.62,.4,.05,0,.34,.24,0x8a5a44,r=.02,e=(.22,0,0));box(.26,.06,.3,-.14,.19,0,0x44506c,'cloth',r=.02);box(.24,.05,.28,.15,.185,0,0xcabfb2,'cloth',r=.02)
     # the door itself: built shut, hinged at its near-window edge
     GRP='door'
     with At((L_-.02,0,D0)):
-        dz=D1-D0;box(.045,DH-.012,dz-.012,-.022,DH/2,dz/2,0x5f7a72,r=.003,den=110)
+        dz=D1-D0;box(.045,DH-.022,dz-.008,-.022,DH/2+.008,dz/2,0x5f7a72,r=.003,den=110)
         for y,h in((.56,.78),(1.5,.86)):box(.006,h,dz-.24,.003,y,dz/2,0x6b877e,r=.002,den=110)
         with At((.045,1.0,dz-.08),(math.pi/2,0,0)):cyl(.01,.01,.12,0,0,0,0xb08d4c,n=12)
         with At((.02,1.0,dz-.03),(0,0,math.pi/2)):cyl(.01,.01,.05,0,0,0,0xb08d4c,n=12)
@@ -227,11 +261,15 @@ def build():
             V[-1]['uv'][:,0]=V[-1]['uv'][:,0]*.5+(0 if s<0 else .5)
     GRP='card'
     with At((.33+X,.847,-.47),(-.24,-.12,0)):box(.19,.12,.004,0,0,-.0021,0xf4ecdc,r=.0005);face((-.095,-.06,.0004),(.19,0,0),(0,.12,0))
+    GRP='fu'                                     # red paper on the door; it swings with the door
+    q_=.15*2**.5;zc=(D0+D1)/2;face((L_-.012,1.5-q_,zc),(0,q_,-q_),(0,q_,q_),4)
+    GRP='cal';face((.10,1.3,Z1-.008),(-.34,0,0),(0,.5,0),5)
     GRP='pic1';face((-1.41,1.34,Z0+.008),(.42,0,0),(0,.56,0),6)
     GRP='pic2';face((L_+.008,1.35,1.98),(0,0,-.72),(0,.5,0),6)
     GRP='pic3';face((R_-.008,1.29,2.1),(0,0,.5),(0,.66,0),6)
-    GRP='k01'                                    # luggage tag
-    box(.004,.13,.074,1.733,1.165,-.2,0xb5493f,r=.0015);box(.005,.05,.05,1.7325,1.145,-.2,0xf1e6d2,r=.001);cyl(.0022,.0022,.07,1.733,1.262,-.2,0xe8dcc8,n=6)
+    GRP='tagface';face((1.7305,1.1,-.237),(0,0,.074),(0,.13,0),4)
+    GRP='k01'
+    box(.004,.13,.074,1.733,1.165,-.2,0xb5493f,r=.0015);cyl(.0022,.0022,.07,1.733,1.262,-.2,0xe8dcc8,n=6)
     GRP='k02';face((1.5,1.27,Z0+.006),(.155,.012,0),(-.0085,.11,0),6);ball(.006,0xb5493f,1.572,1.375,Z0+.01,10)
     GRP='k03'                                    # folded map
     id=nid();sheet(lambda u,v:(1.37+u*.2+v*.012,.786+.011*abs(((u*4)%2)-1),-.37-v*.13),41,5,0xffffff,'o',id)
