@@ -6,13 +6,16 @@
 // Clips have no mouth movements ("m") until they're recorded. Clips ending -f are far too fast, on purpose. Clips ending -s are slow.
 (window.LESSONS = window.LESSONS || {})['04'] = {
   // Small photos for the phone he shows you: file, then left, top and width of the crop, on a 780 x 1688 picture
-  pics: { china: ['bg4b.jpg', 0, 420, 255], hello: ['bg4c.jpg', 0, 330, 290] },
+  pics: { china: ['bg4b.jpg', 75, 420, 230], hello: ['bg4c.jpg', 410, 200, 300] },
   words: [['去', 'qù', 'to go', 1], ['饭店', 'fàndiàn', 'hotel, restaurant', 1], ['这', 'zhè', 'this', 1], ['这个', 'zhège', 'this one', 1], ['那个', 'nàge', 'that one', 1], ['再见', 'zàijiàn', 'goodbye', 1], ['您', 'nín', 'you, politely'], ['哪儿', 'nǎr', 'where'], ['到', 'dào', 'to arrive'], ['了', 'le', 'shows something has happened'], ['不客气', 'bú kèqi', 'you’re welcome']],
   id: '04', title: 'The taxi',
   can: 'Tell a taxi driver where you’re going, put him right when he picks the wrong place, check you’ve arrived, and say goodbye.',
   icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M5 33v-8l5-2 5-9h18l5 9 5 2v8z"/><path d="M10 23h28M20 14V9h8v5"/><circle cx="14" cy="34" r="4"/><circle cx="34" cy="34" r="4"/></svg>',
   bg: 'bg4.jpg', bgAlt: 'A line of green taxis outside the airport on a wet night', dusk: 0,
   places: { rank: 'bg4.jpg', right: 'bg4b.jpg', wrong: 'bg4c.jpg' },
+  // Outside each hotel: where the picture starts and settles (px sideways), his light, and the taxi: picture, the point it drives to, and its picture from behind
+  spots: { right: { px: [75, -60], light: .88, taxi: ['taxi4b.png', '51.4% 38.4%'] }, wrong: { px: [-75, 75], light: .88, taxi: ['taxi4c.png', '38.2% 37.9%', 'taxi4c-away.png'] } },
+  rides: 'ride4.js',
   // e, m, under, lean, back and cross come from workshop/README.md, 'The driver'. Nothing is drawn over him
   who: { img: 'dr-', alt: 'The taxi driver, standing beside his taxi', voice: 't-', under: 16, lean: 1.06, e: [135, 63, 125, 55], m: [150, 116, 95, 58], back: .4, cross: 92 },
   noise: 'street',

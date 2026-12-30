@@ -60,8 +60,9 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 #leave{width:44px;height:44px;display:grid;place-items:center}
 /* two hotels on a phone. The finger is on 这个 */
 #ph{position:absolute;left:50%;bottom:calc(var(--t) + 24px);z-index:1;overflow:hidden;display:flex;gap:7px;padding:8px 8px 13px;transform-origin:50% 100%;border-radius:14px;background:#12141f;border:1.5px solid #4a4d63;box-shadow:0 6px 22px rgba(5,7,16,.55);transform:translate(-50%,0);transition:opacity .35s,transform .35s,bottom .7s cubic-bezier(.3,0,.2,1);pointer-events:none}#ph.gone{opacity:0;transform:translate(-50%,24px)}#ph i{position:relative;display:block;width:78px;height:96px;border-radius:7px;background-repeat:no-repeat;filter:brightness(1.05)}#ph i.at{filter:brightness(1.35);box-shadow:0 0 0 2.5px var(--warm)}#ph i.at::after{content:'';position:absolute;left:50%;top:74%;width:21px;height:62px;margin-left:-10px;border-radius:11px 11px 4px 4px;background:linear-gradient(90deg,#b77a55,#dca67c 45%,#b06f4c);border:1.5px solid #3a2420}#ph.mine i.at::after{display:none}@media(max-height:700px){#ph{scale:.7;bottom:calc(var(--t) + 14px)}}
-/* a taxi ride at night: lights going by. Also the dark between two places */
-#veil{position:absolute;inset:0;background:#0d1020;opacity:0;transition:opacity .5s;pointer-events:none;overflow:hidden}#veil.on{opacity:1}#veil i{position:absolute;border-radius:50%;filter:blur(5px);animation:by linear infinite}@keyframes by{from{transform:translateX(110vw) scale(.7)}to{transform:translateX(-90vw) scale(1.5)}}
+/* the dark between two places, and the taxi ride */
+#veil{position:absolute;inset:0;background:#05070e;opacity:0;transition:opacity .5s;pointer-events:none;overflow:hidden}#veil.on{opacity:1}#veil canvas{position:absolute;left:50%;top:0;height:max(100%,216.42vw);height:max(100%,calc(min(100vw,480px)*2.1642));aspect-ratio:780/1688;transform:translateX(-50%);opacity:0;transition:opacity .45s}#veil canvas.on{opacity:1}#veil p{position:absolute;left:0;right:0;bottom:calc(30px + max(var(--sb),var(--gap)));margin:0;text-align:center;color:var(--dim);font-size:15px}
+#taxi{position:absolute;inset:0;width:100%;height:100%}.away{position:absolute;inset:0;width:100%;height:100%}
 #app.shut #li,#app.shut #desk{visibility:hidden}#app.shut #bg{filter:brightness(.42)}#bg{transition:filter .8s}
 /* a word: how it sounds, how it's written, what it means */
 .ws{display:flex;flex-wrap:wrap;gap:4px 14px}
@@ -139,7 +140,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 </head>
 <body>
 <div id="app">
-<div id="cam"><div id="pan"><img id="bg" alt=""><div id="sky"></div><img id="frm" alt="" hidden><div id="hall"></div></div><div id="dusk"></div>
+<div id="cam"><div id="pan"><img id="bg" alt=""><img id="taxi" alt="" hidden><div id="sky"></div><img id="frm" alt="" hidden><div id="hall"></div></div><div id="dusk"></div>
 <div id="li" class="off" data-p><div id="br"><img src="a/body.png" alt="Li Ming, in a navy jacket and red scarf" style="left:0;top:0;width:390px;height:455px"><img class="e" id="e1" src="a/eyes1.png" alt=""><img class="e" id="e4" src="a/eyes4.png" alt=""><img class="e" id="e5" src="a/eyes5.png" alt=""><img class="m" id="m2" src="a/mouth2.png" alt=""><img class="m" id="m3" src="a/mouth3.png" alt=""><img class="m" id="m4" src="a/mouth4.png" alt=""><img class="m" id="m5" src="a/mouth5.png" alt=""></div></div><div id="desk" hidden><img alt=""></div><div id="floor"></div><div id="veil"></div></div>
 <div id="ph" class="gone" aria-hidden="true"></div>
 <div id="ttl"></div>
@@ -168,7 +169,7 @@ if(!S.L['01'])S.L['01']={at:S.at||0,done:S.done||[]};
 if(S.L['01'].done.includes(5)&&!S.finished.includes('01'))S.finished.push('01');
 const Q=new URLSearchParams(location.search).get('practise')?{at:0,done:[]}:S.L[ID]=S.L[ID]||{at:0,done:[]};
 S.w=S.w||{};S.days=S.days||[];const PR=!!new URLSearchParams(location.search).get('practise')&&S.finished.length>0,WL=PROGRESS.known(LESSONS);
-const save=()=>{const o={...read()};for(const k of['w','days','name','call','country','words','speed','runs','finished','L','quiet','hotel'])o[k]=S[k];try{localStorage.setItem('scene',JSON.stringify(o))}catch(e){}};
+const save=()=>{const o={...read()};for(const k of['w','days','name','call','country','words','speed','runs','finished','L','quiet','hotel','rides'])o[k]=S[k];try{localStorage.setItem('scene',JSON.stringify(o))}catch(e){}};
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 // ---------- a lesson knows every word from the lessons before it
 const MINE=PR?ALL.filter(i=>S.finished.includes(i)&&(!LESSONS[i].country||S.country)):ALL.filter(i=>i<=ID);
@@ -195,7 +196,7 @@ const W=(t,c)=>{const h=esc(t.replace(/\{N\}/g,' '+S.name+' ').replace(/ ([，�
 const EN=k=>esc((L.en[k]||'').replace('{N}',S.name));
 // ---------- sound
 const A=new Audio(),url={};let playing=0;
-const files=[...Object.keys(LESSONS[ID].clips),...(RAW.uses||[]),RAW.noise||'noise',...(RAW.places?['ride']:[]),...(RAW.alone?['knock']:[]),'beep','ok','no'];
+const files=[...Object.keys(LESSONS[ID].clips),...(RAW.uses||[]),RAW.noise||'noise',...(RAW.rides?['cs-hello','cs-back','cs-china','cs-pull-big','cs-pull-little']:[]),...(RAW.alone?['knock']:[]),'beep','ok','no'];
 const load=async f=>{try{const r=await fetch('a/'+f+'.mp3');if(r.ok)url[f]=URL.createObjectURL(await r.blob())}catch(e){}};
 const ready=Promise.all(files.map(load));
 const face={mood:'wait',mouth:0,blink:false};
@@ -322,17 +323,29 @@ async function step(q){phone(q.show);
   if(q.k=='fill'){if(!q.pre){const g=btn('I’ve said it',()=>{},'go');me.append(g);const lean=setTimeout(()=>{if(id===run&&!playing&&g.isConnected)mood('lean')},7000);await wait(r=>g.onclick=r);clearTimeout(lean);guard(id);quiet();mood('wait');g.remove()}m=await fill(q);guard(id);l=q.ok;PROGRESS.seen(S,WL,l);if(q.after){me.querySelector('.tiles').remove();note(zhed(q.after));if(q.model)speak(q.model,{tone:1}).catch(()=>{});await say1(l,{el:m,q:ASK.test(l.join(''))})}}
   guard(id);quiet();if(q.k!='fill'){PROGRESS.seen(S,WL,l);save()}await right(q,m,EN2(l));return true}
 // the first thing you see: where you are, and who that is
-const travel=async(to,o={})=>{if(!L.places||!to||to=='stay'||to==place)return;phone();const drive=to!='rank'&&(place=='rank'||o.drive),shown=!$('li').classList.contains('off');clear();hideBub();mood('wait');if(shown){$('li').classList.add('walk','off');await sleep(1100);$('li').classList.remove('walk')}
-  const V=$('veil'),far=place=='rank';V.innerHTML=drive?Array.from({length:22},(_,i)=>{const z=10+Math.random()*46;return`<i style="width:${z}px;height:${z}px;top:${12+Math.random()*62}%;background:${['#ffc98a','#ff8a5e','#ffe6bd','#8fb4d8','#e9605a'][i%5]};opacity:${.25+Math.random()*.5};animation-duration:${1.5+Math.random()*2.6}s;animation-delay:-${Math.random()*4}s"></i>`}).join(''):'';
-  V.classList.add('on');await sleep(550);show(to);if(drive){play('ride');await beat(far?3400:2400);hush()}else{root('--px','0px');await sleep(250)}
-  const pan=$('pan');if(to!='rank'&&drive){pan.style.transition='none';root('--px','75px');pan.offsetWidth;pan.style.transition=''}V.classList.remove('on');await sleep(drive?1300:500);V.innerHTML='';
-  if(to!='rank'&&drive){pan.classList.add('on');root('--px',to=='wrong'?'-60px':'0px');setTimeout(()=>pan.classList.remove('on'),3000/rate())}if(shown||drive)await move(0,true)};
-let place='';const show=p=>{place=p;$('bg').src='a/'+L.places[p]};
+let place='';const spot=()=>(L.spots||{})[place]||{},ridden=new Set();
+const show=(p,taxi=1)=>{place=p;$('bg').src='a/'+L.places[p];const q=spot(),t=$('taxi');t.getAnimations().forEach(a=>a.cancel());document.querySelectorAll('.away').forEach(e=>e.remove());t.hidden=!q.taxi||!taxi;if(q.taxi){t.src='a/'+q.taxi[0];t.style.transformOrigin=q.taxi[1]}$('li').style.filter=q.light?`brightness(${q.light})`:'';root('--px',(q.px?q.px[1]:0)+'px')};
+// the picture jumps to one side, then drifts across to him and the taxi
+const drift=()=>{const q=spot(),pan=$('pan');if(!q.px)return;pan.classList.add('on');root('--px',q.px[1]+'px');fit(1);setTimeout(()=>pan.classList.remove('on'),3000/rate())};
+const jump=()=>{const q=spot(),pan=$('pan');if(!q.px)return;pan.style.transition='none';root('--px',q.px[0]+'px');root('--by',-app.clientWidth*.1333+'px');pan.offsetWidth;pan.style.transition=''};
+// the ride. All of it the first time, only the pulling up when you've already seen it in this lesson. Can be skipped once you've seen it on another day
+let taxi4;const rider=()=>taxi4=taxi4||new Promise((ok,no)=>{const e=document.createElement('script');e.src=L.rides;e.onload=()=>{const c=document.createElement('canvas');c.width=780;c.height=1688;const q=RIDE4(c);q.c=c;q.ready.then(()=>ok(q),no)};e.onerror=no;document.head.append(e)});
+const ride4=async(from,to)=>{const id=run,V=$('veil'),R=await rider();guard(id);const r=to=='wrong'?'hello':from=='wrong'?'back':'china',S0=R.long(r),short=ridden.has(r)||still.matches,a=short?R.pull(r):0,seen=(S.rides||[]).includes(r)||short;V.append(R.c);const tip=seen?el('<p>Tap to skip</p>',V):null;
+  let t=a,skip=0;const go=()=>{skip=1};if(seen)app.addEventListener('click',go);R.frame(a,r);R.c.classList.add('on');play(short?(r=='hello'?'cs-pull-big':'cs-pull-little'):'cs-'+r);
+  try{const t0=performance.now();let last=0;await new Promise((ok,no)=>{const f=n=>{if(id!==run)return no(new Gone);t=a+(n-t0)/1000*rate();if(skip||t>=S0||still.matches){R.frame(S0-.01,r);return ok()}if(n-last>30){last=n;R.frame(t,r)}requestAnimationFrame(f)};requestAnimationFrame(f)})}finally{app.removeEventListener('click',go);tip&&tip.remove();hush()}
+  ridden.add(r);if(!short){S.rides=[...new Set([...(S.rides||[]),r])];save()}};
+const travel=async(to,o={})=>{if(!L.places||!to||to=='stay'||to==place)return;phone();const from=place,drive=to!='rank'&&(from=='rank'||o.drive),li=$('li').classList,shown=!li.contains('off');clear();hideBub();mood('wait');if(shown){li.add('walk','off');await sleep(1100);li.remove('walk')}
+  const V=$('veil');V.innerHTML='';V.classList.add('on');await sleep(drive?700:550);show(to);let rode=0;if(drive&&L.rides)try{await ride4(from,to);rode=1}catch(e){if(e instanceof Gone)throw e;console.error(e)}
+  if(drive)jump();else await sleep(250);V.classList.remove('on');if(rode)await sleep(450);else await sleep(drive?900:500);if(drive)drift();await sleep(drive?700:100);V.querySelectorAll('canvas').forEach(e=>e.classList.remove('on'));V.innerHTML='';if(shown||drive)await move(0,true)};
+// he gets in and drives off
+const away=async()=>{const q=spot(),t=$('taxi');if(!q.taxi||t.hidden)return;hideBub();clear();const li=$('li').classList;li.add('walk','off');await sleep(1300);li.remove('walk');const ms=m=>m/rate();if(still.matches){t.hidden=true;return}
+  if(!q.taxi[2]){t.animate([{transform:'none'},{transform:'scale(4)'}],{duration:ms(2600),easing:'cubic-bezier(.6,0,.9,.6)',fill:'forwards'});await sleep(2300);t.hidden=true;return}
+  const w=t.cloneNode();w.id='';w.src='a/'+q.taxi[2];w.className='away';t.after(w);t.animate([{opacity:1},{opacity:0}],{duration:ms(350),delay:ms(150),fill:'both'});w.animate([{opacity:0},{opacity:1}],{duration:ms(300),fill:'both'});w.animate([{transform:'scale(2.3)'},{transform:'scale(.05)'}],{duration:ms(4200),easing:'cubic-bezier(.35,0,.25,1)',fill:'both'});await sleep(3600);w.remove();t.hidden=true};
 const tale=async(t,ms)=>{const e=$('ttl');e.className='tale';e.textContent=t;e.offsetWidth;e.classList.add('on');await beat(ms);e.classList.remove('on');await sleep(420);e.className=''};
-const arrive=async()=>{scenery(L.scene.arrive);for(const [i,[t,ms,see]] of L.arrive.entries()){const was=place;if(see){$('veil').classList.add('on');await sleep(500);show(see);root('--px','75px');$('veil').classList.remove('on')}else if(!L.alone&&!L.places&&i==(L.scene.enter??L.arrive.length-1))move(0,true).catch(()=>{});await tale(t,ms);if(see){$('veil').classList.add('on');await sleep(500);show(was);root('--px','0px');$('veil').classList.remove('on')}}if(L.places)await move(0,true)};
+const arrive=async()=>{scenery(L.scene.arrive);for(const [i,[t,ms,see]] of L.arrive.entries()){const was=place;if(see){$('veil').classList.add('on');await sleep(500);show(see,0);jump();fit(1);$('veil').classList.remove('on')}else if(!L.alone&&!L.places&&i==(L.scene.enter??L.arrive.length-1))move(0,true).catch(()=>{});await tale(t,ms);if(see){$('veil').classList.add('on');await sleep(500);show(was);$('veil').classList.remove('on')}}if(L.places)await move(0,true)};
 const title=async(t)=>{$('ttl').textContent=t;$('ttl').classList.add('on');await sleep(1500);$('ttl').classList.remove('on')};
 async function start(p0=0){
-  stop();if(PR)set();L=window.__L=bind();const id=run;pg.hidden=true;$('top').hidden=false;clear();hideBub();$('li').classList.add('off');segs(p0,0);$('dusk').style.opacity=p0*L.dusk;walkOn(p0);$('hall').innerHTML=$('sky').innerHTML='';$('veil').className='';root('--px','0px');app.classList.remove('shut');if(L.places){for(const k in L.places)new Image().src='a/'+L.places[k];show(L.parts[p0].at)}fit(1);
+  stop();if(PR)set();L=window.__L=bind();const id=run;pg.hidden=true;$('top').hidden=false;clear();hideBub();$('li').classList.add('off');segs(p0,0);$('dusk').style.opacity=p0*L.dusk;walkOn(p0);$('hall').innerHTML=$('sky').innerHTML='';$('veil').className='';$('veil').innerHTML='';root('--px','0px');$('taxi').hidden=true;$('li').style.filter='';app.classList.remove('shut');if(L.places){for(const k in L.places)new Image().src='a/'+L.places[k];if(L.rides)rider().catch(()=>{taxi4=0});show(L.parts[p0].at)}fit(1);
   try{play(L.noise||'noise');await ready;if(L.country)await Promise.all([...'cgh'].flatMap(k=>L[k]||[]).map(load));let first=true;
     for(let p=p0;p<L.parts.length;p++){const P=L.parts[p];Q.at=p;save();segs(p,0);
       if(!first){clear();hideBub();mood('wait');scenery(L.scene.cut[p]);$('dusk').style.opacity=p*L.dusk;walkOn(p,1);if(P.meet){$('li').classList.add('walk','off');await sleep(1500);$('li').classList.remove('walk')}else await sleep(1100);if(!P.meet)await travel(P.at)}
@@ -349,8 +362,8 @@ async function meet(P){
   const id=run,log=[],w={noise:S.quiet!==0,tease:Math.random()<.5,tells:Math.random()<.3,sure:S.call&&Math.random()<.45};S.quiet=w.noise?0:1;save();
   $('li').classList.add('off');app.classList.toggle('shut',!!L.turns[0].behind);title(P.t).catch(()=>{});note(zhed(P.intro));me.append(btn(P.go||'Walk out',()=>{},'go'));await wait(r=>me.querySelector('.go').onclick=r);guard(id);clear();if(L.turns[0].behind){await play('knock');guard(id)}else{play(L.noise||'noise');scenery(L.scene.meet);await sleep(900)}await move(0,true);hush();
   const T=L.turns.filter(t=>t.id!='again'||w.noise),mp=L.parts.length-1;
-  for(const t of L.turns){if(t.id=='again'&&(w.wang||!w.noise))continue;if(t.id=='find'&&w.knows)continue;segs(mp,T.indexOf(t)/T.length);await turn(t,w,log)}
-  segs(mp,1);clear();await speak(L.fin[w.wang?1:0],{m:'happy'});mood('happy');await beat(1600);
+  for(const t of L.turns){if(t.id=='again'&&(w.wang||!w.noise))continue;if(t.id=='find'&&w.knows||w.left)continue;segs(mp,T.indexOf(t)/T.length);await turn(t,w,log)}
+  segs(mp,1);clear();if(!w.left){await speak(L.fin[w.wang?1:0],{m:'happy'});mood('happy');await beat(1600);await away();guard(id)}
   S.runs.push({v:3,l:ID,at:new Date().toISOString(),kind:'meet',first:log.filter(x=>x.ok).length,of:log.length,turns:log.map(({id,ok,ms,help,tries})=>({id,ok,ms,help,tries}))});if(S.runs.length>200)S.runs.shift();if(!Q.done.includes(mp))Q.done.push(mp);Q.at=0;if(!S.finished.includes(ID))S.finished.push(ID);save();results(log,w)}
 async function turn(t,w,log){
   const id=run;if(t.alt&&w.sure&&!w.wang)t={...t,...t.alt,ask:[['q'+S.call.slice(1)]]};let vk=t.v?(t.pick&&t.v[S[t.pick]]?S[t.pick]:t.wrong&&w.wang?t.wrong:rnd(Object.keys(t.v).filter(k=>k!=t.wrong&&!t.v[k].later))):null,v=vk&&t.v[vk],cur=rnd((v||t).ask),miss=0,why='';const rec={part:t.part,id:t.id,help:0,ms:null,ok:null,tries:0,ask:cur,good:(v||t).good[0]};log.push(rec);
@@ -367,7 +380,7 @@ async function turn(t,w,log){
     a.m.classList.add('no');const what=L.why[a.k]||(L.en[a.k]?`You said “${esc(en)}”`+(/[?…!]$/.test(en)?'':'.'):fault(a.k,good));if(rec.tries==1&&!L.en[a.k])rec.why=what;
     // he believes you and says nothing about it: you find out when you get there
     if(r.next&&r.wang&&L.places&&!r.end){me.querySelectorAll('.note').forEach(e=>e.remove());mood('happy');for(const c of heard)await speak(c,{hide:1,m:'happy'});await beat(900);return}
-    if(r.next){mood(r.mood||'happy');note(r.wang?(r.end?L.txt.still:L.txt.believes):`${what} ${he('He')}’s told you anyway.`,'no');await chime('no');guard(id);for(const c of heard)await speak(c,{m:'happy'});me.append(btn('Carry on',()=>{},'go'));await wait(z=>me.querySelector('.go').onclick=z);guard(id);return}
+    if(r.next){mood(r.mood||'happy');if(r.end&&spot().taxi){w.left=1;await away();guard(id)}note(r.wang?(r.end?L.txt.still:L.txt.believes):`${what} ${he('He')}’s told you anyway.`,'no');await chime('no');guard(id);for(const c of heard)await speak(c,{m:'happy'});me.append(btn('Carry on',()=>{},'go'));await wait(z=>me.querySelector('.go').onclick=z);guard(id);return}
     miss++;mood('puzzled');note(what,'no');await chime('no');guard(id);for(const c of heard){await speak(c,{hide:1,m:r.mood||'wait'});await sleep(500)}
     if(r.then){vk=r.then;v=t.v[vk]}if(r.asked)cur=[r.say[r.say.length-1]];
     const g=(v||t).good[0];why=miss<2+(L.alone||0)&&(v||t).good.some(x=>norm(x).startsWith(a.k)&&norm(x)!=a.k)?what+' That’s a start. Now say the rest too.':nudge(miss,what,g,(v&&v.tiles)||t.tiles);if(cur.length)await speak(cur[0],{slow:r.slow,once:t.once,hide:miss<3||L.alone})}}

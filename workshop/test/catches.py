@@ -9,7 +9,7 @@ def check(n,ok,x=''):
 norm=lambda x:re.sub('[，。！？]','',x)
 def run(b,les,S,answers,part=None,rnd=None):
     """answers: turn task -> list of sentences, used in order; else a good one. Returns what happened"""
-    c=b.new_context(viewport=dict(width=390,height=844));c.add_init_script("window.__fast=8;if(!localStorage.scene)localStorage.scene="+json.dumps(json.dumps(S))+(f";Math.random=()=>{rnd}" if rnd is not None else ''));g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
+    c=b.new_context(viewport=dict(width=390,height=844));c.add_init_script("window.__fast=8;if(!localStorage.scene)localStorage.scene="+json.dumps(json.dumps(S))+(f";Math.random=()=>{rnd}" if rnd is not None else ''));g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:m.type=='error' and er.append(m.text))
     g.goto(f'http://127.0.0.1:{play.PORT}/lesson.html?l={les}');home=g.inner_text('#pg');n=g.locator('#list button').count();g.locator('#list button').nth(n-1).click();seen=[];notes=[];last='';answers={k:list(v) for k,v in answers.items()};t0=time.time();shut=[];tale=[]
     while time.time()-t0<90:
         g.wait_for_timeout(25);q=g.evaluate(play.J);bg=g.evaluate("document.querySelector('#bg').getAttribute('src').slice(2)+(document.querySelector('#veil').classList.contains('on')?' dark':'')")
@@ -21,7 +21,8 @@ def run(b,les,S,answers,part=None,rnd=None):
         try:
             if q['tiles']:
                 T=q['tiles'];task=next((k for k in answers if k in q['note'] and answers[k]),None);w=answers[task].pop(0) if task else norm(g.evaluate("__G[0]")).replace('{N}','Jake')
-                for x in play.solve(w,T):g.locator('#me .tile:not(.used)').filter(has=g.locator(f'b:text-is("{x}")')).first.click(timeout=400)
+                d=''.join(q['mine']);U=g.evaluate("[...document.querySelectorAll('#me .tile:not(.used)')].map(e=>(e.querySelector('b')||e).textContent)")
+                for x in play.solve(w[len(d):] if w.startswith(d) else w,U) or []:g.locator('#me .tile:not(.used)').filter(has=g.locator(f'b:text-is("{x}")')).first.click(timeout=400)
                 g.locator('#me button.go').click(timeout=400);g.wait_for_timeout(120)
             elif q['go']:g.locator('#me .go').first.click(timeout=300)
         except Exception:pass
