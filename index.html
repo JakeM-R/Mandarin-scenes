@@ -29,7 +29,7 @@ body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.45 Outfit,syst
 button,input{font:inherit;color:inherit}
 button{min-height:44px;background:none;border:0;cursor:pointer;padding:0 14px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 :focus-visible{outline:2px solid var(--warm);outline-offset:2px}
-canvas{position:fixed;left:0;top:0;width:100%;height:calc(100% + var(--gap));display:block;touch-action:none;cursor:grab}
+#c{position:fixed;left:0;top:0;width:100%;height:calc(100% + var(--gap));display:block;touch-action:none;cursor:grab}
 #top{position:fixed;top:calc(10px + var(--st));right:8px}
 #top button{background:rgba(16,19,30,.55);border-radius:6px}
 #hint{position:fixed;left:0;right:0;bottom:calc(34px + var(--sb) - var(--gap));text-align:center;font:italic 19px/1.4 'Libre Baskerville',serif;pointer-events:none;transition:opacity .5s;text-shadow:0 1px 10px #0b0e18}
@@ -61,7 +61,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:calc(100% + var(--gap));dis
 #out.on{opacity:1;visibility:visible;transition:opacity .45s .4s}
 #out button{display:grid;place-items:center;padding:0;min-height:0;color:rgba(222,216,238,.36)}
 #out h2,#out h3{grid-column:1/-1;margin:0;font-weight:400;text-align:center;white-space:nowrap;color:#f3e8dc;align-self:center}#out h2{font:italic 20px/28px 'Libre Baskerville',Georgia,serif}#out h3{font:15px/22px Outfit,sans-serif;border-top:1px solid rgba(243,232,220,.22);width:100%}#out.flat h2{display:none}#out.flat h3{grid-column:1;border:0;text-align:left;padding-left:16px}#out .shut{color:#b9b2c4}
-#who{display:grid;gap:10px;width:100%}#who select{min-height:50px;width:100%;border:1px solid rgba(243,232,220,.4);border-radius:6px;background:rgba(20,18,28,.5);color:inherit;font:18px Outfit,sans-serif;padding:0 12px}#aloud{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#aloud p{margin:0;flex:1 1 200px}#aloud:empty{display:none}
+#catname{width:100%;min-height:50px;margin-top:10px;border:1px solid rgba(243,232,220,.4);border-radius:6px;background:rgba(20,18,28,.5);color:inherit;font:18px Outfit,sans-serif;padding:0 12px}.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;width:100%;margin-top:10px;align-items:start}#body .arts button{display:block;padding:0 0 4px;border:0;border-radius:4px;background:none;font:15px/1.3 Outfit,sans-serif;text-align:left;min-height:44px}#body .arts img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px;margin-bottom:6px;box-shadow:0 0 0 1px rgba(243,232,220,.3)}#body .arts button[aria-pressed=true]{color:var(--warm)}#body .arts button[aria-pressed=true] img{box-shadow:0 0 0 3px var(--warm)}#who{display:grid;gap:10px;width:100%}#who select{min-height:50px;width:100%;border:1px solid rgba(243,232,220,.4);border-radius:6px;background:rgba(20,18,28,.5);color:inherit;font:18px Outfit,sans-serif;padding:0 12px}#aloud{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#aloud p{margin:0;flex:1 1 200px}#aloud:empty{display:none}
 #aloud button[aria-pressed=true]{background:#ffd0a0;color:#231a1c;border-color:#ffd0a0}
 #out.wide{background:rgba(18,20,38,.86);border-radius:10px;box-shadow:0 0 0 1px rgba(243,232,220,.18)}
 #out svg{width:min(38px,70%);height:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -87,6 +87,7 @@ canvas{position:fixed;left:0;top:0;width:100%;height:calc(100% + var(--gap));dis
 <script src="course.js"></script>
 <script src="countries.js"></script>
 <script src="progress.js"></script>
+<script src="rewards.js"></script>
 <script src="notebook.js"></script>
 <script src="lib/three.min.js"></script>
 <script>
@@ -186,7 +187,7 @@ void main(){vec4 a=texture2D(i,v);float e=df(a,vec2(1.,0.))+df(a,vec2(0.,1.))+df
 vec3 k=texture2D(c,v).rgb,l=k*.30+vec3(.045,.03,.05);k=mix(k,l,e*.8);vec2 g=floor(gl_FragCoord.xy/(w*1.3));k*=1.+(h(g)-.5)*.022+(h(floor(g/3.))-.5)*.010;gl_FragColor=vec4(k,1.);}`}),FS_=new T.Scene();FS_.add(new T.Mesh(new T.PlaneGeometry(2,2),FM));
 const hide=[bulb,halo,skyQ,viewQ,beyond,np,...Object.values(ghosts)];let was=[];
 const bulbId=new T.Mesh(bulb.geometry,new T.ShaderMaterial({vertexShader:'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(.9,.5,.5,.5);}'}));bulbId.position.copy(bulb.position);bulbId.visible=false;sc.add(bulbId);
-const shoot=()=>{R.setRenderTarget(A1);R.render(sc,cam);was=hide.map(o=>o.visible);hide.forEach(o=>o.visible=false);bulbId.visible=true;const ms=IDS.map(m=>m.material);IDS.forEach(m=>m.material=idm);R.setRenderTarget(A2);R.render(sc,cam);IDS.forEach((m,i)=>m.material=ms[i]);hide.forEach((o,i)=>o.visible=was[i]);bulbId.visible=false;if(rain.visible){A3=A3||new T.WebGLRenderTarget(4,4,{minFilter:T.NearestFilter,magFilter:T.NearestFilter,generateMipmaps:false,depthBuffer:false});if(A3.width!=A2.width||A3.height!=A2.height)A3.setSize(A2.width,A2.height);R.setRenderTarget(A3);R.render(FS_,FQ);drip()}else{R.setRenderTarget(null);R.render(FS_,FQ)}};
+const shoot=()=>{R.setRenderTarget(A1);R.render(sc,cam);was=hide.map(o=>o.visible);hide.forEach(o=>o.visible=false);bulbId.visible=true;const ms=IDS.map(m=>m.material);IDS.forEach(m=>m.material=m.idm||idm);R.setRenderTarget(A2);R.render(sc,cam);IDS.forEach((m,i)=>m.material=ms[i]);hide.forEach((o,i)=>o.visible=was[i]);bulbId.visible=false;if(rain.visible){A3=A3||new T.WebGLRenderTarget(4,4,{minFilter:T.NearestFilter,magFilter:T.NearestFilter,generateMipmaps:false,depthBuffer:false});if(A3.width!=A2.width||A3.height!=A2.height)A3.setSize(A2.width,A2.height);R.setRenderTarget(A3);R.render(FS_,FQ);drip()}else{R.setRenderTarget(null);R.render(FS_,FQ)}};
 // outside is wherever the outline pass drew nothing, so the rain stays behind the frame and the plant
 let A3=null;const KM=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{t:{value:null}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'precision highp float;uniform sampler2D t;varying vec2 v;void main(){gl_FragColor=texture2D(t,v);}'}),KS=new T.Scene();KS.add(new T.Mesh(new T.PlaneGeometry(2,2),KM));
 const drip=()=>{KM.uniforms.t.value=A3.texture;rainM.uniforms.i.value=A2.texture;rainM.uniforms.px.value.set(1/A2.width,1/A2.height);R.setRenderTarget(null);R.render(KS,FQ);R.autoClear=false;R.render(wet,cam);R.autoClear=true};
@@ -194,13 +195,14 @@ const drip=()=>{KM.uniforms.t.value=A3.texture;rainM.uniforms.i.value=A2.texture
 const TM={Dusk:{k:'dusk',a:[.505,.52,.665],s:[.86,.58,.37],l:1,v:[.80,.64,.72],on:1},Night:{k:'night',a:[.235,.275,.44],s:[.13,.17,.29],l:1,v:[.25,.28,.46],on:1},Rain:{k:'rain',a:[.45,.50,.56],s:[.05,.055,.06],l:.9,v:[.66,.72,.78],on:.8},Day:{k:'day',a:[1.16,1.15,1.15],s:[.44,.40,.33],l:.12,v:[1,1,1],on:0}};
 const VIEW={'Old lanes':'lanes',Suburbs:'suburbia','Big city':'city',Farmland:'farmland'};
 const paintDoor=()=>{const x=dk.getContext('2d'),g=x.createLinearGradient(0,0,0,256),c={Dusk:['#161c36','#2b2f52','#5b4a63'],Night:['#0b1022','#131b36','#232c4e'],Rain:['#1c2331','#2b3443','#48525f'],Day:['#22344f','#2f4a68','#47667f']}[S.time];c.forEach((q,i)=>g.addColorStop(i/2,q));x.fillStyle=g;x.fillRect(0,0,4,256);dt.needsUpdate=true};
-const setTime=()=>{const t=TM[S.time],v=VIEW[S.view];skyM.uniforms.t.value=skyT[t.k]=skyT[t.k]||mir(pic('s-'+t.k+'.jpg'));viewM.uniforms.t.value=viewT[v]=viewT[v]||mir(pic('v-'+v+'.png'));viewM.uniforms.tint.value.set(...t.v);viewM.uniforms.on.value=t.on;U.amb.value.set(...t.a);U.sun.value.set(...t.s);rain.visible=S.time=='Rain';dash.color.set(S.time=='Day'?0x5d4d42:0xf0e2cf);dash.opacity=S.time=='Day'?.6:.75;paintDoor();redraw()};
+const setTime=()=>{const t=TM[S.time],v=VIEW[S.view];skyM.uniforms.t.value=skyT[t.k]=skyT[t.k]||mir(pic('s-'+t.k+'.jpg'));viewM.uniforms.t.value=viewT[v]=viewT[v]||mir(pic('v-'+v+'.png'));viewM.uniforms.tint.value.set(...t.v);viewM.uniforms.on.value=t.on;U.amb.value.set(...t.a);U.sun.value.set(...t.s);rain.visible=S.time=='Rain';dash.color.set(S.time=='Day'?0x5d4d42:0xf0e2cf);dash.opacity=S.time=='Day'?.6:.75;paintDoor();redraw();if(window.__room)RW.setCat()};
 let lampK=S.lamp?1:0,lampG=lampK;const setLamp=()=>{lampG=S.lamp?1:0;redraw()};
 const lampOn=()=>{const t=TM[S.time],k=lampK*t.l;U.lamp.value.set(.98*k,.655*k,.375*k);const q=lampK;bulb.material.color.setRGB(.80+.2*q,.78+.16*q,.76+.02*q);halo.material.opacity=k;halo.visible=k>.01};
 const drawCard=()=>paint(cf,(x)=>{x.fillStyle='#f6eedf';x.fillRect(0,0,600,390);x.strokeStyle='#c4b59c';x.lineWidth=4;x.strokeRect(24,24,552,342);x.fillStyle='#8a7b6c';x.font='30px Outfit,sans-serif';x.fillText('Name',58,96);x.beginPath();x.moveTo(58,240);x.lineTo(542,240);x.stroke();let z=92;x.fillStyle='#2a3350';do{x.font=`italic ${z}px 'Libre Baskerville',serif`;z-=4}while(x.measureText(S.name).width>470&&z>24);x.fillText(S.name,62,222);const cn=(COUNTRIES.find(c=>c[0]==S.country)||[])[1];if(cn){x.fillStyle='#8a7b6c';x.font='30px Outfit,sans-serif';x.fillText('From',58,300);x.fillStyle='#2a3350';x.font="italic 40px 'Libre Baskerville',serif";x.fillText(cn,150,303)}});
 const drawNote=()=>paint(nf,(x)=>{x.fillStyle='#f1e8d8';x.fillRect(0,0,900,620);x.strokeStyle='#d8cab4';x.lineWidth=2;for(let y=110;y<600;y+=62){x.beginPath();x.moveTo(40,y);x.lineTo(860,y);x.stroke()}x.fillStyle='rgba(80,60,60,.16)';x.fillRect(446,0,8,620);x.fillStyle='#2f3347';const c=S.words!='Pinyin',p=S.words!='Characters';const w=[['你好','nǐ hǎo'],['我叫','wǒ jiào'],['什么','shénme'],['名字','míngzi']];w.forEach(([a,b],i)=>{const X=i%2?530:80,Y=i<2?190:420;if(c){x.font="132px WenKai,'Noto Serif SC',serif";x.fillText(a,X,Y+(p?0:20))}if(p){x.font=`${c?52:80}px WenKai,Outfit,sans-serif`;x.fillText(b,X+4,Y+(c?74:20))}})});
 // a finished lesson leaves something behind
-const keep=()=>{for(const k in ghosts){const d=S.finished.includes(k.slice(1));if(parts[k])parts[k].visible=d;if(k=='k01'&&parts.tagface)parts.tagface.visible=d;ghosts[k].visible=!d||!parts[k]}redraw()};
+// Chapter 1's three stay on the desk until the chapter's done, then live in the notebook. After that each chapter leaves one thing, and only the next one is outlined
+const keep=()=>{const nx=[1,2,3,4].find(n=>!ch(n)),of={k05:1,k08:2,k18:3,k22:4};for(const k in ghosts){const d=S.finished.includes(k.slice(1))&&!ch(1);if(parts[k]){parts[k].visible=d;if(k=='k01'&&parts.tagface)parts.tagface.visible=d;ghosts[k].visible=!d&&!ch(1)}else ghosts[k].visible=of[k]==nx}redraw()};
 // what you can tap
 const O={
 window:{n:'Window',at:[.7,1.5,.75],to:[.7,1.42,-1],dot:[.7,1.75,-1],h:'What’s outside?',o:Object.keys(VIEW),k:'view',o2:Object.keys(TM),k2:'time',f:setTime,room:1},
@@ -216,7 +218,7 @@ map:{n:'Folded map',of:'03',at:[1.475,1.07,-.26],to:[1.476,.79,-.437],dot:[1.476
 lamp:{n:'Lamp',dot:[.25,.9,-.66]},
 speaker:{n:'Speaker',at:[1.16,1.2,-.02],to:[1.36,.87,-.74],dot:[1.37,.9,-.66],h:'How fast should people speak?',o:['Slow','Natural'],k:'speed',f(){}},
 door:{n:'Door',at:[-.3,1.2,-.295],to:[-1.8,1.2,-.295],dot:[-1.74,1.15,-.12],f(){},get h(){return S.name?'Where to?':'The door’s shut.'},b:()=>door1()}};
-const got=o=>!o.of||S.finished.includes(o.of);let voice=null;const hear=f=>{voice&&voice.pause();voice=new Audio(`a/${f}.mp3`);voice.play().catch(()=>{})};
+const ch=n=>S.finished.includes(COURSE.id(n*6-1)),got=o=>o.on?!!o.on():!o.of||S.finished.includes(o.of)&&!ch(1);window.KEEPART={'01':()=>tg.c,'02':()=>pc.c,'03':()=>mp.c};let voice=null;const hear=f=>{voice&&voice.pause();voice=new Audio(`a/${f}.mp3`);voice.play().catch(()=>{})};
 for(const k in O){const o=O[k];if(!o.of)continue;const n=+o.of;Object.defineProperty(o,'h',{get(){return o.first?`You brought back ${COURSE.gifts[o.of]}.`:`Lesson ${n}: ${COURSE.titles[n-1]}`}});
 o.b=()=>{const f=document.createDocumentFragment(),p=document.createElement('p'),[t,c]=o.hear(),a=document.createElement('button'),b=document.createElement('button');p.textContent=o.p;a.textContent='Hear '+t;a.className='go';a.onclick=()=>hear(c);b.textContent=`Do Lesson ${n} again`;b.onclick=()=>leave(o.of);const d=document.createElement('div');d.className='two';d.append(a,b);f.append(p,d);return f}}
 const leave=id=>{$('fade').classList.add('on');setTimeout(()=>location.href=`${player}?l=${id}`,still.matches?0:300)};
@@ -271,19 +273,20 @@ const home=[.58,1.5,1.72];let W=1,H=1,yaw=-.13,pit=-.13,vy=0,vp=0,at=null,busy=0
 const near=(a,b)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a));
 let note1=0;
 // back from a finished lesson: look at what it left behind, once
-const arrive=id=>{const r=read(),k=Object.keys(O).find(k=>O[k].of==id),seen=(r.room||{}).got||[];if(!k||!S.finished.includes(id)||seen.includes(id))return;save({room:{...r.room,got:[...seen,id]}});O[k].first=1;go(k)};
+let pend=0;const arrive=id=>{const r=read(),k=Object.keys(O).find(k=>O[k].of==id),seen=(r.room||{}).got||[];if(!S.finished.includes(id)||seen.includes(id))return 0;save({room:{...r.room,got:[...seen,id]}});pend=1;if(id=='06')go('key');else if(k&&got(O[k])){O[k].first=1;go(k)}else{NOTEBOOK.fresh=id;note1=3;go('notebook')}return 1};
 addEventListener('words',()=>{S.words=load().words;drawNote()});
 const go=k=>{const o=O[k];$('hint').style.opacity=0;$('list').hidden=true;$('lb').setAttribute('aria-expanded',false);if(k=='lamp'){S.lamp=!S.lamp;saveRoom();setLamp();return}
 at=k;Pg.set(...o.at);const d=new T.Vector3(...o.to).sub(Pg);yg=near(yaw,Math.atan2(-d.x,-d.z));pg=Math.atan2(d.y,Math.hypot(d.x,d.z));if(H>W&&k!='door')pg-=k=='window'?.12:.1;vy=vp=0;
-if(k=='notebook'){setTimeout(()=>at==k&&NOTEBOOK.open(note1,()=>at==k&&back()),still.matches?0:520);note1=0;return}
+if(k=='notebook'){const n1=note1;setTimeout(()=>at==k&&NOTEBOOK.open(n1,()=>at==k&&back()),still.matches?0:520);note1=0;return}
 $('h').textContent=o.h;o.first=0;$('body').replaceChildren();$('opts').replaceChildren();if(o.b)$('body').append(o.b());
 const opt=(L,key)=>(L||[]).forEach(v=>{const b=document.createElement('button');b.textContent=v;b.dataset.k=key;b.setAttribute('aria-pressed',S[key]==v);b.onclick=()=>{S[key]=v;o.room?saveRoom():save({[key]:v});o.f();for(const q of $('opts').querySelectorAll(`[data-k=${key}]`))q.setAttribute('aria-pressed',q==b)};$('opts').append(b)});opt(o.o,o.k);if(o.o2){$('opts').append(Object.assign(document.createElement('hr')));opt(o.o2,o.k2)}opened=k=='door'&&S.name?1:0;$('panel').classList.add('on');if(opened){icons();lay()}$('out').classList.toggle('on',!!opened)};
 $('way').onclick=()=>go('door');
-const back=()=>{if(!at)return;at=null;opened=0;$('out').classList.remove('on');Pg.set(...home);yg=yaw;pg=pit;redraw();$('panel').classList.remove('on');document.activeElement.blur()};
+const back=()=>{if(!at)return;at=null;if(pend){pend=0;setTimeout(()=>{if(!at&&!NOTEBOOK.isOpen)RW.treat()},1100)}opened=0;$('out').classList.remove('on');Pg.set(...home);yg=yaw;pg=pit;redraw();$('panel').classList.remove('on');document.activeElement.blur()};
 $('back').onclick=back;addEventListener('keydown',e=>{if(NOTEBOOK.isOpen)return;if(e.key=='Escape')back();if(e.target.tagName!='INPUT'&&!at){if(e.key=='ArrowLeft')vy=.03;if(e.key=='ArrowRight')vy=-.03}});
 const listing=()=>$('list').replaceChildren(...Object.keys(O).filter(k=>got(O[k])).map(k=>{const b=document.createElement('button');b.textContent=O[k].n;b.onclick=()=>go(k);return b}));
 $('lb').onclick=()=>{listing();const h=$('list').hidden=!$('list').hidden;$('lb').setAttribute('aria-expanded',!h)};
 const B3=(a,b)=>new T.Box3(new T.Vector3(...a),new T.Vector3(...b)),BIG={window:B3([.03,1.02,-1.1],[1.37,2.2,-1]),lamp:B3([.15,.78,-.84],[.35,1.18,-.62]),notebook:B3([.42,.77,-.64],[.88,.83,-.31]),card:B3([.97,.78,-.53],[1.19,.92,-.42]),speaker:B3([1.18,.78,-.84],[1.53,.97,-.6]),door:B3([-1.86,0,-.74],[-1.76,2.1,.15]),tag:B3([1.7,1.06,-.29],[1.77,1.33,-.11]),postcard:B3([1.46,1.24,-1],[1.69,1.42,-.97]),map:B3([1.34,.78,-.53],[1.62,.82,-.33])};
+const RW=REWARDS({T,sc,U,VS,FS,IDS,face,paint,redraw,parts,O,BIG,S:()=>S,read,save,still,go,shut:back,hear,B3,time:()=>S.time,pics:{pic1:p1,pic2:p2,pic3:p3}});for(const k in O){if(O[k].v)continue;O[k].v=new T.Vector3(...O[k].dot);const d=O[k].e=document.createElement('i');d.className=k;$('dots').append(d)}
 const ray=new T.Raycaster(),cv=$('c');let dn=null;
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);dn={x:e.clientX,y:e.clientY,m:0};vy=vp=0};
 cv.onpointermove=e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;dn.m+=Math.abs(dx)+Math.abs(dy);dn.x=e.clientX;dn.y=e.clientY;if(at)return;const k=cam.fov*Math.PI/180/H;vy=dx*k*1.15;vp=dy*k*.9;yaw+=vy;pit=Math.max(-.75,Math.min(.55,pit+vp));if(dn.m>30)$('hint').style.opacity=0};
@@ -302,7 +305,7 @@ const frame=n=>{requestAnimationFrame(frame);const gap=n-last,dt=Math.min(.05,ga
 if(P.distanceTo(Pg)>.0015){P.lerp(Pg,a);mv=1}if(at){yaw=go1(yaw,yg,.0005);pit=go1(pit,pg,.0005)}else if(!dn){yaw+=vy;pit=Math.max(-.75,Math.min(.55,pit+vp));vy*=Math.exp(-dt*4);vp*=Math.exp(-dt*6);if(Math.abs(vy)+Math.abs(vp)<.0002||q)vy=vp=0}
 const L0=lampK,D0=parts.hinge?parts.hinge.rotation.y:0,N0=ndl;lampK=go1(lampK,lampG,.004);ndl=go1(ndl,spd[S.speed],.004);nd.rotation.y=-ndl;if(parts.hinge)parts.hinge.rotation.y=go1(D0,opened?-1.9:0,.003);
 if(yaw!=ya||pit!=pa||lampK!=L0||ndl!=N0||(parts.hinge&&parts.hinge.rotation.y!=D0)||yaw!=frame.y||pit!=frame.p)mv=1;frame.y=yaw;frame.p=pit;
-const wetf=rain.visible&&!q;if(wetf)rain.position.y=-((n/1000*4)%1);
+if(RW.tick(n,cam,at=='cat'))dirty=Math.max(dirty,1);const wetf=rain.visible&&!q;if(wetf)rain.position.y=-((n/1000*4)%1);
 if(!mv&&dirty<1){run=0;if(wetf&&A3&&dpr==FULL&&(frame.o=!frame.o))drip();if(dpr<FULL&&++idle>12){dpr=FULL;size()}return}idle=0;if(!mv)dirty--;
 // Moving for a while under 40 a second: try fewer pixels. If that's no quicker, it isn't the drawing (Low Power Mode holds every page to 30), so go back to full and stop trying
 if(mv&&!run&&easy<dpr){dpr=easy;size()}
@@ -314,7 +317,7 @@ const fresh=()=>{drawTag();drawPost();drawMap();drawCal();setTime();setLamp();dr
 // a soft beep from the blank name card, once you've touched the screen
 let beeps=0;const beep=new Audio('a/beep.mp3');beep.volume=.5;const nag=()=>{if(!S.name&&!at&&!document.hidden&&beeps<6){beeps++;beep.play().catch(()=>{})}};addEventListener('pointerup',function f(){removeEventListener('pointerup',f);if(!S.name){setTimeout(nag,500);setInterval(nag,5200)}});
 size();fresh();
-Promise.all([fetch('room/room.json').then(r=>r.json()),fetch('room/mesh.bin').then(r=>r.arrayBuffer())]).then(([m,b])=>{build(m,b);keep();return Promise.race([Promise.all(late),new Promise(r=>setTimeout(r,6000))])}).then(()=>{redraw();{const d=new URLSearchParams(location.search).get('done');if(d){history.replaceState(null,'','./');arrive(d)}}if(new URLSearchParams(location.search).get('notebook')){history.replaceState(null,'','./');note1=1;go('notebook')}$('wait').classList.add('off');setTimeout(()=>$('wait').remove(),500);window.__room=1}).catch(()=>window.noRoom&&noRoom());
+Promise.all([fetch('room/room.json').then(r=>r.json()),fetch('room/mesh.bin').then(r=>r.arrayBuffer())]).then(([m,b])=>{build(m,b);keep();late.push(RW.start());return Promise.race([Promise.all(late),new Promise(r=>setTimeout(r,6000))])}).then(()=>{redraw();let came=0;{const d=new URLSearchParams(location.search).get('done');if(d){history.replaceState(null,'','./');came=arrive(d)}}if(!came&&!new URLSearchParams(location.search).get('notebook'))setTimeout(()=>{if(!at)RW.treat()},900);if(new URLSearchParams(location.search).get('notebook')){history.replaceState(null,'','./');note1=1;go('notebook')}$('wait').classList.add('off');setTimeout(()=>$('wait').remove(),500);window.__room=1;window.__cam=s=>{P.set(s[0],s[1],s[2]);Pg.copy(P);const d=new T.Vector3(s[3],s[4],s[5]).sub(P);yaw=yg=Math.atan2(-d.x,-d.z);pit=pg=Math.atan2(d.y,Math.hypot(d.x,d.z));redraw()}}).catch(()=>window.noRoom&&noRoom());
 // the card and notebook are drawn, not laid out, so ask for their fonts by name
 Promise.all([["italic 92px 'Libre Baskerville'",'Jake'],['86px WenKai','你好我叫什么名字nǐ'],['44px Outfit','nǐ hǎo'],["44px 'Noto Serif SC'",'一月星期'],["190px 'Libre Baskerville'",'29']].map(a=>document.fonts.load(...a))).then(()=>{drawCard();drawNote();drawTag();drawPost();drawMap();drawCal()}).catch(()=>{});
 look();
