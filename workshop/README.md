@@ -56,10 +56,10 @@ The desk woman is `zf_099`. `voice/rec3.py` recorded her; `voice/alt.py` made th
 
 ## Lessons 4 to 6: voices, places and catches
 
-- Driver `zm_053`, Wang Lan `zf_083`, the hotel owner not chosen yet. The lines are in `lessons-4-6-lines.json`. A few unclear ones were re-made, some from two halves.
+- Driver `zm_053`, Wang Lan `zf_083`, hotel owner `zf_019`. The lines are in `lessons-4-6-lines.json`. A few unclear ones were re-made, some from two halves.
 - `places` and `at`: `travel()` in `lesson.html` changes place, with a ride when it leaves `rank`. The ride is only passing lights for now; a drawn cutscene can replace what's inside `#veil`.
 - `behind: 1` hides the person and darkens the picture until the next turn.
-- `test/catches.py` tests the wrong hotel, the room number and the shut door. Until the pictures are in, run the tests in a copy with stand-ins for `bg5.jpg`, `front5.png`, `bg6.jpg`, `front6.png`, `ho-*.png`, `wl-*.png` and the owner's `h-*.mp3`.
+- `test/catches.py` tests the wrong hotel, the room number and the shut door. Until the pictures are in, run the tests in a copy with stand-ins for `bg5.jpg`, `front5.png`, `bg6.jpg`, `front6.png`, `ho-*.png` and `wl-*.png`.
 
 ## The room
 
