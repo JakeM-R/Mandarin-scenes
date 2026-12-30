@@ -94,7 +94,7 @@
 
       // small talk while the food's on its way. Three days is what you told the hotel in Lesson 5
       { id: 'days', part: 4, tray: [], task: 'You’re staying three days. Answer both questions.', ask: [['l10-hotel']], good: ['很好！三天。', '三天。', '不好。三天。'], tiles: ['很', '好', '不', '饭店', '三', '四', '天', '一天', '是', '我'],
-        r: { [J([['', ''], ['很好', 'Very good.'], ['好', 'Good.'], ['不好', 'Not good.'], ['饭店很好', 'The hotel’s very good.'], ['饭店不好', 'The hotel isn’t good.'], ['是很好', 'Yes, very good.']], [['三天', 'three days.'], ['是三天', 'it’s three days.']])]: { ok: 1, say: ['l10-three'] }, [J([['', ''], ['很好', 'Very good.'], ['好', 'Good.']], [['一天', 'one day.'], ['四天', 'four days.']])]: HUH, '很好|好|不好|饭店很好|饭店不好': { mood: 'happy' } } },
+        r: { [J([['', ''], ['很好', 'Very good.'], ['好', 'Good.'], ['不好', 'Not good.'], ['饭店很好', 'The hotel’s very good.'], ['饭店不好', 'The hotel isn’t good.'], ['是很好', 'Yes, very good.']], [['三天', 'Three days.'], ['是三天', 'It’s three days.']])]: { ok: 1, say: ['l10-three'] }, [J([['', ''], ['很好', 'Very good.'], ['好', 'Good.']], [['一天', 'One day.'], ['四天', 'Four days.']])]: HUH, '很好|好|不好|饭店很好|饭店不好': { mood: 'happy' } } },
 
       // What turned up: two buns, only one, or whatever you agreed to
       { id: 'check', part: 3, pick: 'dish', task: 'Look at the table, and answer him.', v: {
