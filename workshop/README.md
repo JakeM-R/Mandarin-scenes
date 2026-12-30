@@ -29,11 +29,11 @@ Same files and same rules for showing them as Li Ming. What differs, in the play
 
 ## The backgrounds' style
 
-Match Lessons 1 to 3: hardly any ink lines, smooth light, soft blurred reflections, indigo shadows and amber light. The people have the dark outlines, so they stand out. New pictures drift towards comic-book ink; `art/soften.py` brings them back.
+Match Lessons 1 to 3: thin dark outlines, large smooth areas of colour, soft reflections, indigo shadows and amber light. Don't correct drift with a filter; redraw the picture.
 
 ## The driver (Lesson 4)
 
-`art/driver.py` makes `a/dr-*.png` from `driver.jpg` and `driver-faces.jpg`; `driver-patch.json` is the outline of the eye and mouth patches. `art/taxi_signs.py` puts real characters on the signs, `art/wrong_hotel.py` does the same for the wrong hotel, `art/soften.py` repaints all three in the airport's style, then `art/lesson04_places.py` makes `a/bg4.jpg` (taxi rank) and `a/bg4b.jpg` (outside the hotel). `a/bg4c.jpg` is outside the wrong hotel. Try him at `test/driver.html`; `test/shoot_driver.py FOLDER` photographs every expression.
+`art/driver.py` makes `a/dr-*.png` from `driver.jpg` and `driver-faces.jpg`; `driver-patch.json` is the outline of the eye and mouth patches. `art/lesson04.py` makes the three places and the taxi from `l4-rank.jpg`, `l4-china.jpg`, `l4-hello.jpg` and `l4-taxi-back.jpg` (30 December; these replace every earlier taxi and hotel picture). Try him at `test/driver.html`; `test/shoot_driver.py FOLDER` photographs every expression.
 
 Same files and rules as Li Ming. In the player's CSS pixels:
 
@@ -44,11 +44,32 @@ Same files and rules as Li Ming. In the player's CSS pixels:
 | `.m` left, top, width, height | 150, 116, 95, 58 |
 | Lean-in scale | 1.06 |
 
-- **Layer order:** `#pan`, `#li`, `#floor`. Nothing is drawn over him, so there is no `front4.png`. `#floor` is 650px tall, as for the desk woman.
+- **Layer order:** `#pan` (background, then the taxi), `#li`, `#floor`. Nothing is drawn over him, so there is no `front4.png`. `#floor` is 650px tall, as for the desk woman.
+- **The front taxi:** `a/taxi4b.png` (China Hotel) and `a/taxi4c.png` (Hello Hotel). Lay them inside `#pan`, exactly over the background, same size. At the rank the taxi is part of `bg4.jpg`.
+- **Driving off, China Hotel:** `taxi4b` faces you. Scale from 1 to 4 over 2.6s, `cubic-bezier(.6,0,.9,.6)`, `transform-origin` 51.4% 38.4%.
+- **The Hello Hotel is mirrored:** the road is on the left, so the lane beside you runs away from you, as it should in China. `taxi4c` is beside you, facing away, with only its front half in the picture.
+- **Driving off, Hello Hotel:** swap to `taxi4c-away.png` over .3s and scale that from 2.3 to .05 over 4.2s, `cubic-bezier(.35,0,.25,1)`, `transform-origin` 38.2% 37.9%. "Drive off" on the test page does both hotels.
+- **His light:** `brightness(.88)` on `#li` at both hotels. None at the rank.
+- **The two hotels on his phone:** `pics` in `lesson04.js` should be `china: ['bg4b.jpg', 75, 420, 230]`, `hello: ['bg4c.jpg', 410, 200, 300]`.
 - **Height of the background:** `--by = min(0, H - tilt - ((455-92)*k - 16) - bh*.4)`. The player only uses this form when a lesson has a desk, so it needs to allow a person with `back` (.4) and `cross` (92) but no desk. The same numbers suit all three places.
-- **Arriving at the hotel:** start with the background 75px to the right, so the green door and its 中国饭店 sign show, then drift to the middle over 3.4 seconds while he walks in. "Arrive" on the test page does this.
-- **Arriving at the wrong hotel:** the same, but keep drifting until the background is 60px to the left. The taxi is further right in `bg4c.jpg`, and only half of it shows in the middle position.
+- **Arriving at the China Hotel:** start with the background 75px to the right, so the door and sign show, then drift until it is 60px to the left over 3.4 seconds while he walks in, so the taxi shows. "Arrive" on the test page does this.
+- **Arriving at the Hello Hotel:** the other way round: start 75px to the left, drift until it is 75px to the right.
 - The inside of the taxi isn't used.
+
+## Lesson 4's cutscene
+
+`cutscene/index.html` plays it, with a button for each route. It's drawn on one canvas, not a video: `frame(t, route)` draws any moment, so the player can use the same code. `cutscene/record.py` films it.
+
+| Going | Shots | Seconds |
+|---|---|---|
+| Taxi rank to the Hello Hotel (`hello`) | bridge, right to left; pulls up | 9 |
+| Hello Hotel to the China Hotel (`back`) | bridge, left to right; street from the window; pulls up | 15.4 |
+| Taxi rank to the China Hotel (`china`) | street from the window; pulls up. No bridge | 11.4 |
+
+- **Why:** the Hello Hotel is across the river, so crossing the bridge means you're going the wrong way.
+- **Each ends** on the hotel's sign, 75px to one side, which is where the lesson's arrival starts. Don't play the arrival's own opening after it.
+- **Pictures:** `a/cs-bridge.jpg`, `a/cs-street.webp` (its sky is cut out), and the hotels and taxis above. The street passes once, so no building is seen twice. The window, towers, raindrops and the tiny taxi are drawn in code. Originals: `art/l4-bridge.jpg`, `art/l4-street.jpg`.
+- **Sounds:** `ride.mp3` over the bridge, `cs-slow.mp3` at the window, `cs-stop-little.mp3` or `cs-stop-big.mp3` from the start of pulling up. `cutscene/sounds.py` makes them; `record.py` has the levels and fades. Keep the stop very quiet: Jake turned down a louder crunch.
 
 ## Lesson 3's voice
 

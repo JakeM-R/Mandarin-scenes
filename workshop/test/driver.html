@@ -24,12 +24,12 @@ button[aria-pressed=true]{background:#f4e9e2;color:#1d2338}
 @media(prefers-reduced-motion:reduce){#br{animation:none}#li,#pan,#floor{transition:none}}
 </style></head><body><div id="app">
 <div id="cam">
-<div id="pan"><img src="../../a/bg4.jpg" id="bg" alt="A busy airport taxi rank at night"></div>
+<div id="pan"><img src="../../a/bg4.jpg" id="bg" alt="A busy airport taxi rank at night"><img id="taxi" hidden alt="" style="position:absolute;inset:0;width:100%;height:100%"></div>
 <div id="li"><div id="br"><img src="../../a/dr-body.png" alt="The taxi driver, in an olive jacket" style="left:0;top:0;width:390px;height:455px">
 <img class="e" id="e1" src="../../a/dr-eyes1.png" alt=""><img class="e" id="e4" src="../../a/dr-eyes4.png" alt=""><img class="e" id="e5" src="../../a/dr-eyes5.png" alt="">
 <img class="m" id="m2" src="../../a/dr-mouth2.png" alt=""><img class="m" id="m3" src="../../a/dr-mouth3.png" alt=""><img class="m" id="m4" src="../../a/dr-mouth4.png" alt=""><img class="m" id="m5" src="../../a/dr-mouth5.png" alt=""></div></div>
 <div id="floor"></div></div>
-<div id="me"><button data-mood="wait">Calm</button><button data-mood="happy">Delighted</button><button data-mood="puzzled">Puzzled</button><button data-mood="lean">Lean in</button><button id="blink">Blink</button><button id="talk">Talk</button><button id="rank">Taxi rank</button><button id="hotel">Hotel</button><button id="arrive">Arrive</button></div>
+<div id="me"><button data-mood="wait">Calm</button><button data-mood="happy">Delighted</button><button data-mood="puzzled">Puzzled</button><button data-mood="lean">Lean in</button><button id="blink">Blink</button><button id="talk">Talk</button><button id="rank">Taxi rank</button><button id="hotel">China Hotel</button><button id="hello">Hello Hotel</button><button id="arrive">Arrive</button><button id="off">Drive off</button></div>
 </div>
 <script>
 {
@@ -46,11 +46,17 @@ const blink=()=>setTimeout(()=>{if(!still.matches&&!frozen)shut();blink()},2200+
 const talk=()=>{if(talking){clearInterval(talking);talking=0;face.mouth=0;return draw()}
   const line='0232023320220323022000';let i=0;talking=setInterval(()=>{face.mouth=+line[i++%line.length];draw()},80);draw()};
 document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>mood(b.dataset.mood));$('blink').onclick=()=>shut(260);$('talk').onclick=talk;
-// the places. Arrive: the hotel scene opens on the green door, then drifts across to him
-const q=new URLSearchParams(location.search),bg=n=>{$('bg').src='../../a/'+n+'.jpg'};
-$('rank').onclick=()=>bg('bg4');$('hotel').onclick=()=>bg('bg4b');if(q.get('place')=='hotel')bg('bg4b');
-$('arrive').onclick=()=>{bg('bg4b');const p=$('pan').style,l=$('li').style;p.transition='none';p.setProperty('--bx','75px');l.transition='none';l.translate='430px';
-  setTimeout(()=>{p.transition=still.matches?'none':'transform 3.4s cubic-bezier(.45,0,.2,1)';p.setProperty('--bx','0px');l.transition=still.matches?'none':'translate 2.6s 1s cubic-bezier(.2,0,.2,1)';l.translate='0px';setTimeout(()=>{p.transition=l.transition=''},3800)},1600)};
+// the places. Arrive: a hotel scene opens on the door and sign, then drifts across to him and the taxi.
+// Drive off: at the China Hotel it faces you, so it grows and passes you. At the Hello Hotel it swaps to the view from behind, moves ahead of you and shrinks away
+const q=new URLSearchParams(location.search),FAR={bg4b:'51.4% 38.4%',bg4c:'38.2% 37.9%'};let place='bg4';
+const bg=n=>{place=n;const t=$('taxi');t.getAnimations().forEach(a=>a.cancel());document.querySelectorAll('.away').forEach(e=>e.remove());$('bg').src='../../a/'+n+'.jpg';t.hidden=!FAR[n];if(FAR[n]){t.src='../../a/'+n.replace('bg','taxi')+'.png';t.style.transformOrigin=FAR[n]}
+  $('li').style.filter=FAR[n]?'brightness(.88)':'';$('pan').style.setProperty('--bx',n=='bg4c'?'75px':FAR[n]?'-60px':'0px')};
+$('rank').onclick=()=>bg('bg4');$('hotel').onclick=()=>bg('bg4b');$('hello').onclick=()=>bg('bg4c');bg({hotel:'bg4b',hello:'bg4c'}[q.get('place')]||'bg4');
+$('off').onclick=()=>{const t=$('taxi');if(place=='bg4b')return t.animate([{transform:'none'},{transform:'scale(4)'}],{duration:2600,easing:'cubic-bezier(.6,0,.9,.6)',fill:'forwards'});if(place!='bg4c')return;
+  const w=t.cloneNode();w.id='';w.src='../../a/taxi4c-away.png';w.className='away';t.after(w);t.animate([{opacity:1},{opacity:0}],{duration:350,delay:150,fill:'both'});
+  w.animate([{opacity:0},{opacity:1}],{duration:300,fill:'both'});w.animate([{transform:'scale(2.3)'},{transform:'scale(.05)'}],{duration:4200,easing:'cubic-bezier(.35,0,.25,1)',fill:'both'}).onfinish=()=>w.remove()};
+$('arrive').onclick=()=>{bg(FAR[place]?place:'bg4b');const p=$('pan').style,l=$('li').style;p.transition='none';p.setProperty('--bx',place=='bg4c'?'-75px':'75px');l.transition='none';l.translate='430px';
+  setTimeout(()=>{p.transition=still.matches?'none':'transform 3.4s cubic-bezier(.45,0,.2,1)';p.setProperty('--bx',place=='bg4c'?'75px':'-60px');l.transition=still.matches?'none':'translate 2.6s 1s cubic-bezier(.2,0,.2,1)';l.translate='0px';setTimeout(()=>{p.transition=l.transition=''},3800)},1600)};
 // HIS: the far end of the street is BACK down the picture; his eyes, 92px down his 455px picture, stay just below it
 const BACK=.4,CROSS=92,UNDER=16;
 const fit=()=>{const W=app.clientWidth,H=app.clientHeight,t=me.offsetHeight,k=Math.min(.66,Math.max(.47,(H-440)/455)),bh=(W+150)*1688/780;
