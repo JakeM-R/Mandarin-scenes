@@ -15,7 +15,7 @@
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle fill="#ffd0a0" fill-opacity=".24" cx="15" cy="24" r="9"/><path d="M24 24h19v7M36 24v5"/></svg>',
     bg: 'bg5.jpg', bgAlt: 'A hotel lobby at night', dusk: 0,
     // back and cross are Lesson 3's desk, to be replaced by the hotel counter's from the pictures chat
-    who: { she: 1, img: 'ho-', alt: 'The hotel’s owner, a woman of about 65, behind the counter', voice: 'd-', under: 16, lean: 1.06, e: [138, 75, 116, 61], m: [156, 142, 78, 44], desk: 'front5.png', back: 1180 / 1688, cross: 345 },
+    who: { she: 1, img: 'ho-', alt: 'The hotel’s owner, a woman of about 65, behind the counter', voice: 'h-', under: 16, lean: 1.06, head: 97, e: [156, 138, 80, 38], m: [168, 175, 56, 33], desk: 'front5.png', back: 1180 / 1688, cross: 345 },
     noise: 'lobby',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
     fin: ['h-bye', 'h-bye'],

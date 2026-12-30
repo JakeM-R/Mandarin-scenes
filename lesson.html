@@ -63,7 +63,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 /* the dark between two places, and the taxi ride */
 #veil{position:absolute;inset:0;background:#05070e;opacity:0;transition:opacity .5s;pointer-events:none;overflow:hidden}#veil.on{opacity:1}#veil canvas{position:absolute;left:50%;top:0;height:max(100%,216.42vw);height:max(100%,calc(min(100vw,480px)*2.1642));aspect-ratio:780/1688;transform:translateX(-50%);opacity:0;transition:opacity .45s}#veil canvas.on{opacity:1}#veil p{position:absolute;left:0;right:0;bottom:calc(30px + max(var(--sb),var(--gap)));margin:0;text-align:center;color:var(--dim);font-size:15px}
 #taxi{position:absolute;inset:0;width:100%;height:100%}.away{position:absolute;inset:0;width:100%;height:100%}
-#app.shut #li,#app.shut #desk{visibility:hidden}#app.shut #bg{filter:brightness(.42)}#bg{transition:filter .8s}
+#app.shut #li,#app.shut #desk{visibility:hidden}#shut{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}#app.shut #shut{opacity:1}
 /* a word: how it sounds, how it's written, what it means */
 .ws{display:flex;flex-wrap:wrap;gap:4px 14px}
 .wd{display:grid;justify-items:center;align-content:start;text-align:center}
@@ -140,7 +140,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 </head>
 <body>
 <div id="app">
-<div id="cam"><div id="pan"><img id="bg" alt=""><img id="taxi" alt="" hidden><div id="sky"></div><img id="frm" alt="" hidden><div id="hall"></div></div><div id="dusk"></div>
+<div id="cam"><div id="pan"><img id="bg" alt=""><img id="taxi" alt="" hidden><img id="shut" alt="" hidden><div id="sky"></div><img id="frm" alt="" hidden><div id="hall"></div></div><div id="dusk"></div>
 <div id="li" class="off" data-p><div id="br"><img src="a/body.png" alt="Li Ming, in a navy jacket and red scarf" style="left:0;top:0;width:390px;height:455px"><img class="e" id="e1" src="a/eyes1.png" alt=""><img class="e" id="e4" src="a/eyes4.png" alt=""><img class="e" id="e5" src="a/eyes5.png" alt=""><img class="m" id="m2" src="a/mouth2.png" alt=""><img class="m" id="m3" src="a/mouth3.png" alt=""><img class="m" id="m4" src="a/mouth4.png" alt=""><img class="m" id="m5" src="a/mouth5.png" alt=""></div></div><div id="desk" hidden><img alt=""></div><div id="floor"></div><div id="veil"></div></div>
 <div id="ph" class="gone" aria-hidden="true"></div>
 <div id="ttl"></div>
@@ -183,7 +183,7 @@ const bind=()=>{if(!RAW.country)return RAW;const c=nation(S.country),[g,h]=['us'
 let L=RAW;
 // who's in front of you: Li Ming, unless the lesson says someone else
 const WHO={under:46,...RAW.who},he=WHO.she?t=>t.replace(/\bhis\b/g,'her').replace(/\bhim\b/g,'her').replace(/\bHe\b/g,'She').replace(/\bhe\b/g,'she'):t=>t;
-if(RAW.who){const l=$('li'),px=(e,[x,y,w,h])=>Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});l.style.bottom=-WHO.under+'px';l.querySelectorAll('img').forEach(e=>{e.src=e.getAttribute('src').replace('a/','a/'+WHO.img);if(e.className=='e')px(e,WHO.e);if(e.className=='m')px(e,WHO.m)});l.querySelector('img').alt=WHO.alt;$('app').style.setProperty('--lean',WHO.lean);if(WHO.desk){$('desk').hidden=false;$('desk').firstChild.src='a/'+WHO.desk}else{const i=l.querySelector('img');i.style.webkitMaskImage=i.style.maskImage='linear-gradient(#000 76%,transparent 97%)'}$('floor').style.height='650px'}
+if(RAW.who){const l=$('li'),px=(e,[x,y,w,h])=>Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});l.style.bottom=-WHO.under+'px';l.querySelectorAll('img').forEach(e=>{e.src=e.getAttribute('src').replace('a/','a/'+WHO.img);if(e.className=='e')px(e,WHO.e);if(e.className=='m')px(e,WHO.m)});l.querySelector('img').alt=WHO.alt;$('app').style.setProperty('--lean',WHO.lean);if(WHO.shut){$('shut').hidden=false;$('shut').src='a/'+WHO.shut}if(WHO.desk){$('desk').hidden=false;$('desk').firstChild.src='a/'+WHO.desk}if(!WHO.desk||WHO.fade){const i=l.querySelector('img');i.style.webkitMaskImage=i.style.maskImage='linear-gradient(#000 76%,transparent 97%)'}$('floor').style.height='650px'}
 document.title=PR?'Practise':RAW.title;$('bg').src='a/'+RAW.bg;$('bg').alt=RAW.bgAlt;if(RAW.frames){$('frm').src='a/'+RAW.frames;$('frm').hidden=false}
 if(RAW.glass){const m=`url(a/${RAW.glass}) 0 0/100% auto no-repeat`;$('sky').style.webkitMask=m;$('sky').style.mask=m}if(RAW.origin)$('pan').style.transformOrigin=RAW.origin;
 const rnd=a=>a[Math.floor(Math.random()*a.length)],mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
@@ -207,7 +207,7 @@ let run=0;class Gone extends Error{}
 const guard=id=>{if(id!==run)throw new Gone()};
 const sleep=(ms,id=run)=>new Promise((r,j)=>setTimeout(()=>id===run?r():j(new Gone()),ms/(window.__fast||1)));
 let tok=0;const hush=()=>{tok++;A.onended=A.onerror=null;A.pause();playing=0;face.mouth=0;draw()};
-const play=(f,slow)=>new Promise(res=>{hush();const me=tok,id=run,c=L.clips[f];let done=false;const end=()=>{if(done||me!==tok)return;done=true;playing=0;face.mouth=0;draw();A.onended=A.onerror=null;res()};
+const play=(f,slow)=>new Promise(res=>{hush();if(window.__heard)__heard.push(f);const me=tok,id=run,c=L.clips[f];let done=false;const end=()=>{if(done||me!==tok)return;done=true;playing=0;face.mouth=0;draw();A.onended=A.onerror=null;res()};
 A.onended=end;A.onerror=()=>{if(url[f]&&me===tok){for(const k in url)delete url[k];A.src='a/'+f+'.mp3';A.play().catch(()=>setTimeout(end,900))}else end()};A.src=url[f]||'a/'+f+'.mp3';A.preservesPitch=A.webkitPreservesPitch=true;A.playbackRate=(slow||(c&&S.speed=='Slow'&&!/-[sf]$/.test(f))?.86:1)*(window.__fast||1);
 if(c)playing=1;const p=A.play();p&&p.catch(e=>{if(e.name!='NotSupportedError'&&e.name!='AbortError')setTimeout(end,900)});
 const tick=()=>{if(done||me!==tok)return;if(id!==run)return hush();if(c){const q=+c.m[Math.floor(A.currentTime/.08)]||0;if(q!==face.mouth){face.mouth=q;draw()}}requestAnimationFrame(tick)};tick()});
@@ -221,7 +221,7 @@ const sa=()=>(parseFloat(getComputedStyle($('top')).paddingTop)||4)-4;
 const fit=(force)=>{const W0=app.clientWidth,H=app.clientHeight,h=pg.hidden&&me.childElementCount?me.offsetHeight:0,k=Math.min(.66,Math.max(.47,(H-440-sa())/455));
   const want=h?Math.floor(h/24)*24:0;if(force||want<tilt&&tilt-want>56||want>tilt||h<tilt)tilt=want;
   const bh=(W0+150)*1688/780,by=WHO.back?Math.min(0,H-tilt-((455-WHO.cross)*k-WHO.under)-bh*WHO.back):Math.min(0,Math.max(H-bh,H-tilt-k*455*.44-bh*.525));$('floor').style.transitionDelay=h?'0s':'0s,.45s';$('floor').style.opacity=h?1:0;root('--k',k);root('--t',tilt+'px');root('--by',by+'px');
-  const head=tilt-WHO.under+k*455+6;root('--bb',Math.min(head,H-50-sa()-bub.offsetHeight)+'px');const room=Math.max(0,(W0-28-bub.offsetWidth)/2),bx=Math.max(-room,Math.min(room,PX));root('--bx',bx+'px');root('--tx',Math.max(-bub.offsetWidth/2+24,Math.min(bub.offsetWidth/2-24,PX-bx))+'px')};
+  const head=tilt-WHO.under+k*(455-(WHO.head||0))+6;root('--bb',Math.min(head,H-50-sa()-bub.offsetHeight)+'px');const room=Math.max(0,(W0-28-bub.offsetWidth)/2),bx=Math.max(-room,Math.min(room,PX));root('--bx',bx+'px');root('--tx',Math.max(-bub.offsetWidth/2+24,Math.min(bub.offsetWidth/2-24,PX-bx))+'px')};
 // A Home Screen app on iPhone is told the screen is shorter than it is by the height of the status bar. Fill that strip, but keep the buttons out of it
 const strip=()=>{const p=innerHeight>innerWidth,f=p?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width),g=f-innerHeight;document.documentElement.style.setProperty('--gap',(navigator.standalone&&g>0&&g<100?g:0)+'px')};strip();
 addEventListener('resize',()=>{strip();fit(1)});
