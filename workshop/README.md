@@ -27,9 +27,87 @@ Same files and same rules for showing them as Li Ming. What differs, in the play
 - `#floor` starts lower than his (650px tall, not 704), so the desk front shows.
 - `bg3.jpg` has the desk in it but not the plant. No window frames picture is needed unless planes fly past.
 
+## The backgrounds' style
+
+Match Lessons 1 to 3: thin dark outlines, large smooth areas of colour, soft reflections, indigo shadows and amber light. Don't correct drift with a filter; redraw the picture.
+
+## The driver (Lesson 4)
+
+`art/driver.py` makes `a/dr-*.png` from `driver.jpg` and `driver-faces.jpg`; `driver-patch.json` is the outline of the eye and mouth patches. `art/lesson04.py` makes the three places and the taxi from `l4-rank.jpg`, `l4-china.jpg`, `l4-hello.jpg` and `l4-taxi-back.jpg` (30 December; these replace every earlier taxi and hotel picture). Try him at `test/driver.html`; `test/shoot_driver.py FOLDER` photographs every expression.
+
+Same files and rules as Li Ming. In the player's CSS pixels:
+
+| | Driver |
+|---|---|
+| `#li` bottom | -16px |
+| `.e` left, top, width, height | 135, 63, 125, 55 |
+| `.m` left, top, width, height | 150, 116, 95, 58 |
+| Lean-in scale | 1.06 |
+
+- **Layer order:** `#pan` (background, then the taxi), `#li`, `#floor`. Nothing is drawn over him, so there is no `front4.png`. `#floor` is 650px tall, as for the desk woman.
+- **The front taxi:** `a/taxi4b.png` (China Hotel) and `a/taxi4c.png` (Hello Hotel). Lay them inside `#pan`, exactly over the background, same size. At the rank the taxi is part of `bg4.jpg`.
+- **Driving off, China Hotel:** `taxi4b` faces you. Scale from 1 to 4 over 2.6s, `cubic-bezier(.6,0,.9,.6)`, `transform-origin` 51.4% 38.4%.
+- **The Hello Hotel is mirrored:** the road is on the left, so the lane beside you runs away from you, as it should in China. `taxi4c` is beside you, facing away, with only its front half in the picture.
+- **Driving off, Hello Hotel:** swap to `taxi4c-away.png` over .3s and scale that from 2.3 to .05 over 4.2s, `cubic-bezier(.35,0,.25,1)`, `transform-origin` 38.2% 37.9%. "Drive off" on the test page does both hotels.
+- **His light:** `brightness(.88)` on `#li` at both hotels. None at the rank.
+- **The two hotels on his phone:** `pics` in `lesson04.js` should be `china: ['bg4b.jpg', 75, 420, 230]`, `hello: ['bg4c.jpg', 410, 200, 300]`.
+- **Height of the background:** `--by = min(0, H - tilt - ((455-92)*k - 16) - bh*.4)`. The player only uses this form when a lesson has a desk, so it needs to allow a person with `back` (.4) and `cross` (92) but no desk. The same numbers suit all three places.
+- **Arriving at the China Hotel:** start with the background 75px to the right, so the door and sign show, then drift until it is 60px to the left over 3.4 seconds while he walks in, so the taxi shows. "Arrive" on the test page does this.
+- **Arriving at the Hello Hotel:** the other way round: start 75px to the left, drift until it is 75px to the right.
+- The inside of the taxi isn't used.
+
+## Lesson 4's cutscene
+
+`cutscene/index.html` plays it, with a button for each route. It's drawn on one canvas, not a video: `frame(t, route)` draws any moment, so the player can use the same code. `cutscene/record.py` films it.
+
+| Going | Shots | Seconds |
+|---|---|---|
+| Taxi rank to the Hello Hotel (`hello`) | bridge, right to left; pulls up | 9 |
+| Hello Hotel to the China Hotel (`back`) | bridge, left to right; street from the window; pulls up | 15.4 |
+| Taxi rank to the China Hotel (`china`) | street from the window; pulls up. No bridge | 11.4 |
+
+- **Why:** the Hello Hotel is across the river, so crossing the bridge means you're going the wrong way.
+- **Each ends** on the hotel's sign, 75px to one side, which is where the lesson's arrival starts. Don't play the arrival's own opening after it.
+- **Pictures:** `a/cs-bridge.jpg`, `a/cs-street.webp` (its sky is cut out), and the hotels and taxis above. The street passes once, so no building is seen twice. The window, towers, raindrops and the tiny taxi are drawn in code. Originals: `art/l4-bridge.jpg`, `art/l4-street.jpg`.
+- **Sounds:** `ride.mp3` over the bridge, `cs-slow.mp3` at the window, `cs-stop-little.mp3` or `cs-stop-big.mp3` from the start of pulling up. `cutscene/sounds.py` makes them; `record.py` has the levels and fades. Keep the stop very quiet: Jake turned down a louder crunch.
+
+## Lesson 5: the hotel's owner, and Lesson 6: Wang Lan
+
+`art/lesson05.py` makes `a/bg5.jpg`, `a/front5.png` and `a/ho-*.png`. `art/lesson06.py` makes `a/bg6.jpg` (door open), `a/bg6s.jpg` (door shut), `a/front6.png` and `a/wl-*.png`. Tried in the real player.
+
+| | Owner | Wang Lan |
+|---|---|---|
+| `under`, `lean` | 16, 1.06 | 16, 1.06 |
+| `e` | 156, 138, 80, 38 | 151, 108, 85, 46 |
+| `m` | 168, 175, 56, 33 | 166, 152, 56, 36 |
+| `desk` | `front5.png` | `front6.png` |
+| `back`, `cross` | 1180 / 1688, 345 | 1180 / 1688, 345 |
+| Top of her head, in her 455px picture | 97 | 60 |
+
+- **Speech bubble:** both are smaller than the others in their picture, so the bubble floats too high. Lower it by the last row times `--k`.
+- **The shut door:** `bg6s.jpg` lines up exactly with `bg6.jpg`. Show it, at full brightness, while `#app` has `shut`, in place of darkening `bg6.jpg`; fade to `bg6.jpg` when the door opens. Leave `front6.png` hidden until then.
+- **The owner's voice** in `lesson05.js` should be `'h-'`, not `'d-'`: her greeting by name plays the airport desk woman.
+- The plate says 235, Wang Lan's room. No English points to it.
+
 ## Lesson 3's voice
 
 The desk woman is `zf_099`. `voice/rec3.py` recorded her; `voice/alt.py` made the better take of 没关系. Clips ending `-f` are 1.55 times normal speed, on purpose.
+
+## Lessons 4 to 6 in the player
+
+- **Voices:** driver `zm_053`, hotel owner `zf_019`, Wang Lan `zf_083`. The lines are in `lessons-4-6-lines.json`. A few unclear ones were re-made, some from two halves.
+- **Places:** `places`, `at` and `spots` in the lesson file; `travel()` in `lesson.html` changes place. `spots` holds where the picture starts and settles, his light, and the taxi.
+- **The rides:** `ride4.js` is the cutscene's drawing code as one function, with a gradient lamp post because Safari has no canvas blur. The sound is one mixed track per route (`a/cs-hello.mp3`, `cs-back`, `cs-china`) and `cs-pull-*` for the pulling up alone. The separate sounds are in `cutscene/`. A route plays in full once per visit, then only pulls up. After it's been seen once ever, a tap skips it (`rides` in the saved data).
+- **The taxi drives off** at the end of the final conversation, or when you don't notice the wrong hotel (`away()`).
+- **The shut door:** `who.shut` is the picture, shown while `behind` turns run. `who.head` is the space above a smaller person's head, so the bubble sits lower. `who.fade` softens the bottom edge of someone with nothing in front of them.
+- `test/catches.py` tests the wrong hotel, the room number, the shut door and the owner's greeting.
+
+## Rewards
+
+- `rewards.js` holds all of it: the notebook's bits of paper (`KEEPS`, `PAPER`), the hotel key, the paintings and the cat. It draws its own objects, so none of it needs the room's light worked out again.
+- Chapters: one thing each, on the dashed outlines in `index.html`. Only the next one is outlined. Lessons 1 to 3's keepsakes leave the desk when chapter 1 is finished.
+- Days practised (`days` plus the dates of `runs`): a painting on days 3, 21 and 45. Each picture on the wall has three of its own (`WALL`): by the window, over the records, then over the bed. Once one is open you can swap between its three; the cat on 7 (outside), 14 (windowsill) and 30 (stays, gets a name, sleeps on the bed at night and in the rain).
+- `room/build/cat.py` makes the cat, `room/build/paintings.py` the paintings. `test/rewards.py` checks everything.
 
 ## The room
 

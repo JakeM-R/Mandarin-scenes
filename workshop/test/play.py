@@ -5,6 +5,9 @@ ROOT=str(pathlib.Path(__file__).resolve().parents[2]);PORT=8170
 class Q(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k): super().__init__(*a,directory=ROOT,**k)
     def log_message(s,*a): pass
+    def copyfile(s,a,b):
+        try:super().copyfile(a,b)
+        except (BrokenPipeError,ConnectionResetError):pass
 threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1',PORT),Q).serve_forever,daemon=True).start()
 J='''()=>{const q=s=>[...document.querySelectorAll('#me '+s)].filter(e=>!e.disabled&&getComputedStyle(e).pointerEvents!='none');const T=e=>(e.querySelector('b')||e).textContent;const b=document.querySelector('#bub').getBoundingClientRect();return{end:!!document.querySelector('#rows'),note:document.querySelector('#me .note')?.textContent||'',flip:q('.flip').length,now:q('.now').length,tiles:q('.tile').map(T),pair:q('.pair button').map(T),go:q('.go').map(T),gaps:q('.gap').length,mine:[...document.querySelectorAll('#me .mine .wd')].map(T),h:me.offsetHeight/innerHeight,bub:document.querySelector('#bub').className=='gone'?null:[b.left,b.top,b.right],wide:document.documentElement.scrollWidth}}'''
 def solve(r,T):
@@ -41,7 +44,7 @@ def go(p,les,seed,err=0,size=(390,844),fast=8,country='au',shots=None,limit=200,
             elif d['tiles']:
                 T=list(map(N,d['tiles']))
                 if 'That’s what I said' in d['go'] or g.locator('#me button.go').count():
-                    c=[w for P in A['p'] for q in P.get('beats',[]) if q['k']=='free' and sorted(q['tiles'])==sorted(T) for w in q['ok']] or [x for x in goods if solve(x,T)]
+                    c=[w for P in A['p'] for q in P.get('beats',[]) if q['k']=='free' and sorted(q['tiles'])==sorted(T) for w in q['ok']] or [x for x in map(lambda x:N(re.sub('[，。！？]','',x)),g.evaluate('window.__G||[]')) if solve(x,T)] or [x for x in goods if solve(x,T)]
                     want=random.choice(c) if c and random.random()>=err else None
                     for x in (solve(want,T) if want else random.sample(T,random.randint(1,min(4,len(T))))):pick(x)
                     g.locator('#me button.go').click(timeout=400)
@@ -56,6 +59,6 @@ def go(p,les,seed,err=0,size=(390,844),fast=8,country='au',shots=None,limit=200,
     st=g.evaluate("localStorage.getItem('scene')");b.close();return st
 if __name__=='__main__':
     with sync_playwright() as p:
-        for a in [('01',1),('01',2,.35,(375,667)),('02',3),('02',4,.35,(375,620),8,'id'),('03',5),('03',6,.35,(375,667),8,'nz'),('03',7,.5,(430,932),8,'us'),('03',8,.1)]:
+        for a in [('01',1),('01',2,.35,(375,667)),('02',3),('02',4,.35,(375,620),8,'id'),('03',5),('03',6,.35,(375,667),8,'nz'),('03',7,.5,(430,932),8,'us'),('03',8,.1),('04',9),('04',10,.35,(375,667)),('04',11,.5),('05',12),('05',13,.35,(375,620)),('06',14),('06',15,.4,(375,667),8,'nz')]:
             if len(sys.argv)<2 or a[0] in sys.argv[1:]:
                 import json;w=json.loads(go(p,*a))['w'];print('   words tracked',len(w),'with a stroke',sum(x['n']>0 for x in w.values()))

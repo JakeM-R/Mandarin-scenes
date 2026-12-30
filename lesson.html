@@ -35,7 +35,7 @@ p{margin:0}
 h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
 /* the hall fills the screen; the camera tilts to make room for your words */
 #cam,#dusk{position:absolute;inset:0;overflow:hidden}
-#pan{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(-50%,var(--by,0px)) scale(var(--z,1));transition:transform .7s cubic-bezier(.3,0,.2,1)}
+#pan{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(calc(-50% + var(--px,0px)),var(--by,0px)) scale(var(--z,1));transition:transform .7s cubic-bezier(.3,0,.2,1)}
 #pan.on{transition:transform 3s cubic-bezier(.35,0,.3,1)}
 #desk{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(-50%,var(--by,0px));transition:transform .7s cubic-bezier(.3,0,.2,1);pointer-events:none}#desk img{display:block;width:100%;height:100%}
 #bg,#frm{position:absolute;left:0;top:0;width:100%;height:auto}#sky,#hall{position:absolute;inset:0}
@@ -58,6 +58,12 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 #top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:6px;padding:calc(4px + var(--st)) 8px 0 20px}
 #segs{flex:1;display:flex;gap:5px}#segs i{flex:1;height:3px;border-radius:2px;background:rgba(244,233,226,.32);overflow:hidden}#segs b{display:block;height:100%;width:0;background:var(--ink);transition:width .5s}
 #leave{width:44px;height:44px;display:grid;place-items:center}
+/* two hotels on a phone. The finger is on 这个 */
+#ph{position:absolute;left:50%;bottom:calc(var(--t) + 24px);z-index:1;overflow:hidden;display:flex;gap:7px;padding:8px 8px 13px;transform-origin:50% 100%;border-radius:14px;background:#12141f;border:1.5px solid #4a4d63;box-shadow:0 6px 22px rgba(5,7,16,.55);transform:translate(-50%,0);transition:opacity .35s,transform .35s,bottom .7s cubic-bezier(.3,0,.2,1);pointer-events:none}#ph.gone{opacity:0;transform:translate(-50%,24px)}#ph i{position:relative;display:block;width:78px;height:96px;border-radius:7px;background-repeat:no-repeat;filter:brightness(1.05)}#ph i.at{filter:brightness(1.35);box-shadow:0 0 0 2.5px var(--warm)}#ph i.at::after{content:'';position:absolute;left:50%;top:74%;width:21px;height:62px;margin-left:-10px;border-radius:11px 11px 4px 4px;background:linear-gradient(90deg,#b77a55,#dca67c 45%,#b06f4c);border:1.5px solid #3a2420}#ph.mine i.at::after{display:none}@media(max-height:700px){#ph{scale:.7;bottom:calc(var(--t) + 14px)}}
+/* the dark between two places, and the taxi ride */
+#veil{position:absolute;inset:0;background:#05070e;opacity:0;transition:opacity .5s;pointer-events:none;overflow:hidden}#veil.on{opacity:1}#veil canvas{position:absolute;left:50%;top:0;height:max(100%,216.42vw);height:max(100%,calc(min(100vw,480px)*2.1642));aspect-ratio:780/1688;transform:translateX(-50%);opacity:0;transition:opacity .45s}#veil canvas.on{opacity:1}#veil p{position:absolute;left:0;right:0;bottom:calc(30px + max(var(--sb),var(--gap)));margin:0;text-align:center;color:var(--dim);font-size:15px}
+#taxi{position:absolute;inset:0;width:100%;height:100%}.away{position:absolute;inset:0;width:100%;height:100%}
+#app.shut #li,#app.shut #desk{visibility:hidden}#shut{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}#app.shut #shut{opacity:1}
 /* a word: how it sounds, how it's written, what it means */
 .ws{display:flex;flex-wrap:wrap;gap:4px 14px}
 .wd{display:grid;justify-items:center;align-content:start;text-align:center}
@@ -134,8 +140,9 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 </head>
 <body>
 <div id="app">
-<div id="cam"><div id="pan"><img id="bg" alt=""><div id="sky"></div><img id="frm" alt="" hidden><div id="hall"></div></div><div id="dusk"></div>
-<div id="li" class="off" data-p><div id="br"><img src="a/body.png" alt="Li Ming, in a navy jacket and red scarf" style="left:0;top:0;width:390px;height:455px"><img class="e" id="e1" src="a/eyes1.png" alt=""><img class="e" id="e4" src="a/eyes4.png" alt=""><img class="e" id="e5" src="a/eyes5.png" alt=""><img class="m" id="m2" src="a/mouth2.png" alt=""><img class="m" id="m3" src="a/mouth3.png" alt=""><img class="m" id="m4" src="a/mouth4.png" alt=""><img class="m" id="m5" src="a/mouth5.png" alt=""></div></div><div id="desk" hidden><img alt=""></div><div id="floor"></div></div>
+<div id="cam"><div id="pan"><img id="bg" alt=""><img id="taxi" alt="" hidden><img id="shut" alt="" hidden><div id="sky"></div><img id="frm" alt="" hidden><div id="hall"></div></div><div id="dusk"></div>
+<div id="li" class="off" data-p><div id="br"><img src="a/body.png" alt="Li Ming, in a navy jacket and red scarf" style="left:0;top:0;width:390px;height:455px"><img class="e" id="e1" src="a/eyes1.png" alt=""><img class="e" id="e4" src="a/eyes4.png" alt=""><img class="e" id="e5" src="a/eyes5.png" alt=""><img class="m" id="m2" src="a/mouth2.png" alt=""><img class="m" id="m3" src="a/mouth3.png" alt=""><img class="m" id="m4" src="a/mouth4.png" alt=""><img class="m" id="m5" src="a/mouth5.png" alt=""></div></div><div id="desk" hidden><img alt=""></div><div id="floor"></div><div id="veil"></div></div>
+<div id="ph" class="gone" aria-hidden="true"></div>
 <div id="ttl"></div>
 <button id="bub" class="gone"></button>
 <div id="me"></div>
@@ -148,6 +155,9 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 <script src="lesson01.js"></script>
 <script src="lesson02.js"></script>
 <script src="lesson03.js"></script>
+<script src="lesson04.js"></script>
+<script src="lesson05.js"></script>
+<script src="lesson06.js"></script>
 <script>
 {
 const ALL=Object.keys(LESSONS).sort(),ask=new URLSearchParams(location.search).get('l'),ID=LESSONS[ask]?ask:'01',NEXT=ALL[ALL.indexOf(ID)+1],$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)');
@@ -159,7 +169,7 @@ if(!S.L['01'])S.L['01']={at:S.at||0,done:S.done||[]};
 if(S.L['01'].done.includes(5)&&!S.finished.includes('01'))S.finished.push('01');
 const Q=new URLSearchParams(location.search).get('practise')?{at:0,done:[]}:S.L[ID]=S.L[ID]||{at:0,done:[]};
 S.w=S.w||{};S.days=S.days||[];const PR=!!new URLSearchParams(location.search).get('practise')&&S.finished.length>0,WL=PROGRESS.known(LESSONS);
-const save=()=>{const o={...read()};for(const k of['w','days','name','call','country','words','speed','runs','finished','L','quiet'])o[k]=S[k];try{localStorage.setItem('scene',JSON.stringify(o))}catch(e){}};
+const save=()=>{const o={...read()};for(const k of['w','days','name','call','country','words','speed','runs','finished','L','quiet','hotel','rides'])o[k]=S[k];try{localStorage.setItem('scene',JSON.stringify(o))}catch(e){}};
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 // ---------- a lesson knows every word from the lessons before it
 const MINE=PR?ALL.filter(i=>S.finished.includes(i)&&(!LESSONS[i].country||S.country)):ALL.filter(i=>i<=ID);
@@ -173,7 +183,7 @@ const bind=()=>{if(!RAW.country)return RAW;const c=nation(S.country),[g,h]=['us'
 let L=RAW;
 // who's in front of you: Li Ming, unless the lesson says someone else
 const WHO={under:46,...RAW.who},he=WHO.she?t=>t.replace(/\bhis\b/g,'her').replace(/\bhim\b/g,'her').replace(/\bHe\b/g,'She').replace(/\bhe\b/g,'she'):t=>t;
-if(RAW.who){const l=$('li'),px=(e,[x,y,w,h])=>Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});l.style.bottom=-WHO.under+'px';l.querySelectorAll('img').forEach(e=>{e.src=e.getAttribute('src').replace('a/','a/'+WHO.img);if(e.className=='e')px(e,WHO.e);if(e.className=='m')px(e,WHO.m)});l.querySelector('img').alt=WHO.alt;$('app').style.setProperty('--lean',WHO.lean);$('desk').hidden=false;$('desk').firstChild.src='a/'+WHO.desk;$('floor').style.height='650px'}
+if(RAW.who){const l=$('li'),px=(e,[x,y,w,h])=>Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});l.style.bottom=-WHO.under+'px';l.querySelectorAll('img').forEach(e=>{e.src=e.getAttribute('src').replace('a/','a/'+WHO.img);if(e.className=='e')px(e,WHO.e);if(e.className=='m')px(e,WHO.m)});l.querySelector('img').alt=WHO.alt;$('app').style.setProperty('--lean',WHO.lean);if(WHO.shut){$('shut').hidden=false;$('shut').src='a/'+WHO.shut}if(WHO.desk){$('desk').hidden=false;$('desk').firstChild.src='a/'+WHO.desk}if(!WHO.desk||WHO.fade){const i=l.querySelector('img');i.style.webkitMaskImage=i.style.maskImage=`linear-gradient(#000 ${WHO.fade?93:76}%,transparent ${WHO.fade?99.5:97}%)`}$('floor').style.height='650px'}
 document.title=PR?'Practise':RAW.title;$('bg').src='a/'+RAW.bg;$('bg').alt=RAW.bgAlt;if(RAW.frames){$('frm').src='a/'+RAW.frames;$('frm').hidden=false}
 if(RAW.glass){const m=`url(a/${RAW.glass}) 0 0/100% auto no-repeat`;$('sky').style.webkitMask=m;$('sky').style.mask=m}if(RAW.origin)$('pan').style.transformOrigin=RAW.origin;
 const rnd=a=>a[Math.floor(Math.random()*a.length)],mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
@@ -186,7 +196,7 @@ const W=(t,c)=>{const h=esc(t.replace(/\{N\}/g,' '+S.name+' ').replace(/ ([，�
 const EN=k=>esc((L.en[k]||'').replace('{N}',S.name));
 // ---------- sound
 const A=new Audio(),url={};let playing=0;
-const files=[...Object.keys(LESSONS[ID].clips),...(RAW.uses||[]),'noise','beep','ok','no'];
+const files=[...Object.keys(LESSONS[ID].clips),...(RAW.uses||[]),RAW.noise||'noise',...(RAW.rides?['cs-hello','cs-back','cs-china','cs-pull-big','cs-pull-little']:[]),...(RAW.alone?['knock']:[]),'beep','ok','no'];
 const load=async f=>{try{const r=await fetch('a/'+f+'.mp3');if(r.ok)url[f]=URL.createObjectURL(await r.blob())}catch(e){}};
 const ready=Promise.all(files.map(load));
 const face={mood:'wait',mouth:0,blink:false};
@@ -197,7 +207,7 @@ let run=0;class Gone extends Error{}
 const guard=id=>{if(id!==run)throw new Gone()};
 const sleep=(ms,id=run)=>new Promise((r,j)=>setTimeout(()=>id===run?r():j(new Gone()),ms/(window.__fast||1)));
 let tok=0;const hush=()=>{tok++;A.onended=A.onerror=null;A.pause();playing=0;face.mouth=0;draw()};
-const play=(f,slow)=>new Promise(res=>{hush();const me=tok,id=run,c=L.clips[f];let done=false;const end=()=>{if(done||me!==tok)return;done=true;playing=0;face.mouth=0;draw();A.onended=A.onerror=null;res()};
+const play=(f,slow)=>new Promise(res=>{hush();if(window.__heard)__heard.push(f);const me=tok,id=run,c=L.clips[f];let done=false;const end=()=>{if(done||me!==tok)return;done=true;playing=0;face.mouth=0;draw();A.onended=A.onerror=null;res()};
 A.onended=end;A.onerror=()=>{if(url[f]&&me===tok){for(const k in url)delete url[k];A.src='a/'+f+'.mp3';A.play().catch(()=>setTimeout(end,900))}else end()};A.src=url[f]||'a/'+f+'.mp3';A.preservesPitch=A.webkitPreservesPitch=true;A.playbackRate=(slow||(c&&S.speed=='Slow'&&!/-[sf]$/.test(f))?.86:1)*(window.__fast||1);
 if(c)playing=1;const p=A.play();p&&p.catch(e=>{if(e.name!='NotSupportedError'&&e.name!='AbortError')setTimeout(end,900)});
 const tick=()=>{if(done||me!==tok)return;if(id!==run)return hush();if(c){const q=+c.m[Math.floor(A.currentTime/.08)]||0;if(q!==face.mouth){face.mouth=q;draw()}}requestAnimationFrame(tick)};tick()});
@@ -210,16 +220,18 @@ const root=(k,v)=>app.style.setProperty(k,v);
 const sa=()=>(parseFloat(getComputedStyle($('top')).paddingTop)||4)-4;
 const fit=(force)=>{const W0=app.clientWidth,H=app.clientHeight,h=pg.hidden&&me.childElementCount?me.offsetHeight:0,k=Math.min(.66,Math.max(.47,(H-440-sa())/455));
   const want=h?Math.floor(h/24)*24:0;if(force||want<tilt&&tilt-want>56||want>tilt||h<tilt)tilt=want;
-  const bh=(W0+150)*1688/780,by=WHO.desk?Math.min(0,H-tilt-((455-WHO.cross)*k-WHO.under)-bh*WHO.back):Math.min(0,Math.max(H-bh,H-tilt-k*455*.44-bh*.525));$('floor').style.transitionDelay=h?'0s':'0s,.45s';$('floor').style.opacity=h?1:0;root('--k',k);root('--t',tilt+'px');root('--by',by+'px');
-  const head=tilt-WHO.under+k*455+6;root('--bb',Math.min(head,H-50-sa()-bub.offsetHeight)+'px');const room=Math.max(0,(W0-28-bub.offsetWidth)/2),bx=Math.max(-room,Math.min(room,PX));root('--bx',bx+'px');root('--tx',Math.max(-bub.offsetWidth/2+24,Math.min(bub.offsetWidth/2-24,PX-bx))+'px')};
+  const bh=(W0+150)*1688/780,by=WHO.back?Math.min(0,H-tilt-((455-WHO.cross)*k-WHO.under)-bh*WHO.back):Math.min(0,Math.max(H-bh,H-tilt-k*455*.44-bh*.525));$('floor').style.transitionDelay=h?'0s':'0s,.45s';$('floor').style.opacity=h?1:0;root('--k',k);root('--t',tilt+'px');root('--by',by+'px');
+  const head=tilt-WHO.under+k*(455-(WHO.head||0))+6;root('--bb',Math.min(head,H-50-sa()-bub.offsetHeight)+'px');const room=Math.max(0,(W0-28-bub.offsetWidth)/2),bx=Math.max(-room,Math.min(room,PX));root('--bx',bx+'px');root('--tx',Math.max(-bub.offsetWidth/2+24,Math.min(bub.offsetWidth/2-24,PX-bx))+'px')};
 // A Home Screen app on iPhone is told the screen is shorter than it is by the height of the status bar. Fill that strip, but keep the buttons out of it
 const strip=()=>{const p=innerHeight>innerWidth,f=p?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width),g=f-innerHeight;document.documentElement.style.setProperty('--gap',(navigator.standalone&&g>0&&g<100?g:0)+'px')};strip();
-addEventListener('resize',()=>{strip();fit(1)});new ResizeObserver(()=>fit()).observe(me);new ResizeObserver(()=>fit()).observe(bub);
+addEventListener('resize',()=>{strip();fit(1)});
+// the first picture is the one he's pointing at
+const phone=list=>{const e=$('ph'),on=list&&RAW.pics&&!PR;e.classList.toggle('gone',!on);if(!on)return;e.classList.toggle('mine',list.length<2);e.innerHTML=list.map((n,i)=>{const[f,x,y,w]=RAW.pics[n],z=78/w;return`<i${i?'':' class="at"'} style="background-image:url(a/${f});background-size:${780*z}px ${1688*z}px;background-position:${-x*z}px ${-y*z}px"></i>`}).join('')};new ResizeObserver(()=>fit()).observe(me);new ResizeObserver(()=>fit()).observe(bub);
 const btn=(t,f,c='big')=>{const b=document.createElement('button');b.className=c;b.innerHTML=t;b.onclick=f;return b};
 const wait=f=>new Promise(r=>f(r));
 const clear=()=>{me.innerHTML=''};
 const page=h=>{clear();bub.className='gone';$('top').hidden=true;pg.hidden=false;pg.innerHTML=h;pg.scrollTop=0;fit(1)};
-const stop=()=>{run++;hush();mood('wait')};
+const stop=()=>{run++;phone();hush();mood('wait')};
 const move=async(x,enter)=>{const l=$('li'),id=run;if(enter){l.style.transition='none';l.classList.add('off');l.offsetWidth;l.style.transition=''}l.classList.add('walk');l.classList.remove('off');PX=x;root('--x',x+'px');fit();await sleep(enter?1750:1300,id);l.classList.remove('walk')};
 $('leave').onclick=()=>{stop();home()};
 // ---------- the hall is busy: travellers on the floor, traffic in the sky (u is one pixel of the background)
@@ -238,7 +250,7 @@ const clip=c=>c=='name!'?(WHO.voice||'')+(S.call||'hi2'):c=='end!'?(S.call||'end
 const said=c=>L.says[c.replace(/-s$/,'')]||(c.startsWith('n-')?`Good! Hello, ${S.name}!`:c.startsWith('q-')?`You’re called ${S.name}, right?`:'');
 const Nm=s=>s.replace('{N}',S.name);
 const line=(who,t,en)=>`<div class="ln"><span>${who}</span><span>${W(t)}<em>${esc(en)}</em></span></div>`;
-const nice=t=>t.replace(/^(不是|是|对不起|谢谢你?)(?=[我请再说])/,'$1，').replace(/(王兰|李明)(是吗)/,'$1，$2').replace(/(.)(你呢)$/,'$1，$2').replace(/^(.*(吗|呢|什么|什么名字|哪国人))$/,'$1？');
+const nice=t=>L.turns.flatMap(q=>q.v?Object.values(q.v).flatMap(v=>v.good):q.good).find(g=>norm(g)==t)||t.replace(/^(不是|是|对不起|谢谢你?)(?=[我请再说])/,'$1，').replace(/(王兰|李明)(是吗)/,'$1，$2').replace(/(.)(你呢)$/,'$1，$2').replace(/^(.*(吗|呢|什么|什么名字|哪国人))$/,'$1？');
 const zhed=t=>esc(Nm(t)).replace(/[\u4e00-\u9fff]+/g,z=>`<span class="zh" lang="zh">${z}</span>`);
 // ---------- words
 const cutup=t=>{const o=[];let i=0;while(i<t.length){const k=[5,4,3,2,1].map(n=>t.slice(i,i+n)).find(x=>x=='{N}'||L.py[x]);if(k){o.push({z:k,p:''});i+=k.length}else{if(o.length)o[o.length-1].p+=t[i];i++}}return o};
@@ -252,12 +264,12 @@ const wd=(z,o)=>`<span class="wd">${word(z,o)}</span>`;
 let last=null;
 const bubble=(c,o={})=>{const t=L.clips[c].t,w=cutup(t);last={c,o};bub.className='';
   bub.innerHTML=o.hide?'<div id="dots"><i></i><i></i><i></i></div>':`<div class="ws">${w.map((x,i)=>wd(x.z,{p:x.p,g:o.g&&o.g[i],t:o.tone&&tones(x.z,w[i+1]&&w[i+1].z)})).join('')}</div>`+(o.g?'':`<div class="en">${esc(said(c))}</div>`);
-  bub.setAttribute('aria-label',o.hide?he('Hear him again'):`${t} ${said(c)}. Hear it again`);fit()};
+  bub.disabled=!!o.once;bub.setAttribute('aria-label',o.hide?he('Hear him again'):`${t} ${said(c)}. Hear it again`);fit()};
 const speak=async(c,o={})=>{c=clip(c);const id=run;bubble(c,o);mood(o.m||'wait');bub.classList.add('talk');const w=[...bub.querySelectorAll('.wd')],n=cutup(L.clips[c].t).map(x=>x.z.length),tot=n.reduce((a,b)=>a+b,0)||1;
   const my=tok+1;const lit=()=>{if(id!==run||tok!==my)return;const f=A.duration?A.currentTime/A.duration:0;let s=0;w.forEach((e,i)=>{if(f>=s/tot*.92)e.classList.add('lit');s+=n[i]});requestAnimationFrame(lit)};
   const p=play(c,o.slow);requestAnimationFrame(lit);await p;guard(id);bub.classList.remove('talk');await sleep(180)};
 const quiet=()=>{hush();bub.classList.remove('talk')};
-bub.onclick=e=>{e.stopPropagation();if(last)speak(last.c,last.o).catch(()=>{})};
+bub.onclick=e=>{e.stopPropagation();if(last&&!last.o.once)speak(last.c,last.o).catch(()=>{})};
 const hideBub=()=>{bub.className='gone';last=null};
 const chime=f=>play(f);
 // move on by itself once there's been time to take it in; a tap goes sooner
@@ -288,12 +300,12 @@ const COUNT=['','One word','Two words','Three words'];
 const fault=(k,goods)=>{const a=cutup(k).map(x=>x.z),left=(x,y)=>{y=[...y];return x.filter(t=>{const i=y.indexOf(t);if(i<0)return 1;y.splice(i,1)})};
   const [g,extra,miss]=goods.map(s=>cutup(norm(s)).map(x=>x.z)).map(g=>[g,left(a,g),left(g,a)]).sort((p,q)=>p[1].length+p[2].length-q[1].length-q[2].length)[0];
   if(!extra.length&&!miss.length)return'Right words, wrong order.';if(!miss.length)return`${COUNT[extra.length]||'Too many words,'} too many.`.replace('Too many words, too many','Too many words');if(!extra.length)return'Something’s missing.';return a.length>g.length?'Too many words, and one you need is missing.':'Those words don’t go together.'};
-const nudge=(n,why,good,tiles)=>{const g=norm(good),f=tiles.filter(t=>g.startsWith(t)).sort((a,b)=>b.length-a.length)[0],z=t=>`<span class="zh" lang="zh">${esc(Nm(t))}</span>`;return why+(n==1?' Say it again.':n==2?` Start with ${z(f)}.`:` Say ${z(nice(g))}${/？$/.test(nice(g))?'':'.'}`)};
+const nudge=(n,why,good,tiles)=>{if(L.alone&&n>1)n--;const g=norm(good),f=tiles.filter(t=>g.startsWith(t)).sort((a,b)=>b.length-a.length)[0],z=t=>`<span class="zh" lang="zh">${esc(Nm(t))}</span>`;return why+(n==1?' Say it again.':n==2?` Start with ${z(f)}.`:` Say ${z(nice(g))}${/？$/.test(nice(g))?'':'.'}`)};
 // ---------- what the notebook remembers: words you got right from memory, and words you missed
 const words=t=>cutup(t).map(x=>x.z);
 const mark=(a,ok,goods)=>{const said=words(a.k);if(ok){if(a.help)PROGRESS.seen(S,WL,said);else PROGRESS.test(S,WL,said,[],a.ms)}else{const g=goods.map(x=>words(norm(x))).map(x=>[x,x.filter(z=>!said.includes(z))]).sort((p,q)=>p[1].length-q[1].length)[0];PROGRESS.test(S,WL,[],g[1])}save()};
 // ---------- the taught beats
-async function step(q){
+async function step(q){phone(q.show);
   const id=run;clear();q={...q};
   if(q.k=='ear'){q.r=mix(q.r);note(zhed(q.n));const pips=el(`<div class="pips">${q.r.map(()=>'<i></i>').join('')}</div>`,me),pair=el('<div class="pair"></div>',me);let pick;const b=q.o.map((t,i)=>btn(esc(t),()=>pick&&pick(i),''));pair.append(...b);hideBub();await sleep(500);
     for(let n=0;n<q.r.length;n++){const [c,a]=q.r[n];for(;;){const got=wait(r=>pick=r);speak(c,{hide:1}).catch(()=>{});const x=await got;pick=null;guard(id);quiet();b.forEach(e=>e.className='');
@@ -311,47 +323,67 @@ async function step(q){
   if(q.k=='fill'){if(!q.pre){const g=btn('I’ve said it',()=>{},'go');me.append(g);const lean=setTimeout(()=>{if(id===run&&!playing&&g.isConnected)mood('lean')},7000);await wait(r=>g.onclick=r);clearTimeout(lean);guard(id);quiet();mood('wait');g.remove()}m=await fill(q);guard(id);l=q.ok;PROGRESS.seen(S,WL,l);if(q.after){me.querySelector('.tiles').remove();note(zhed(q.after));if(q.model)speak(q.model,{tone:1}).catch(()=>{});await say1(l,{el:m,q:ASK.test(l.join(''))})}}
   guard(id);quiet();if(q.k!='fill'){PROGRESS.seen(S,WL,l);save()}await right(q,m,EN2(l));return true}
 // the first thing you see: where you are, and who that is
+let place='';const spot=()=>(L.spots||{})[place]||{},ridden=new Set();
+const show=(p,taxi=1)=>{place=p;$('bg').src='a/'+L.places[p];const q=spot(),t=$('taxi');t.getAnimations().forEach(a=>a.cancel());document.querySelectorAll('.away').forEach(e=>e.remove());t.hidden=!q.taxi||!taxi;if(q.taxi){t.src='a/'+q.taxi[0];t.style.transformOrigin=q.taxi[1]}$('li').style.filter=q.light?`brightness(${q.light})`:'';root('--px',(q.px?q.px[1]:0)+'px')};
+// the picture jumps to one side, then drifts across to him and the taxi
+const drift=()=>{const q=spot(),pan=$('pan');if(!q.px)return;pan.classList.add('on');root('--px',q.px[1]+'px');fit(1);setTimeout(()=>pan.classList.remove('on'),3000/rate())};
+const jump=()=>{const q=spot(),pan=$('pan');if(!q.px)return;pan.style.transition='none';root('--px',q.px[0]+'px');root('--by',-app.clientWidth*.1333+'px');pan.offsetWidth;pan.style.transition=''};
+// the ride. All of it the first time, only the pulling up when you've already seen it in this lesson. Can be skipped once you've seen it on another day
+let taxi4;const rider=()=>taxi4=taxi4||new Promise((ok,no)=>{const e=document.createElement('script');e.src=L.rides;e.onload=()=>{const c=document.createElement('canvas');c.width=780;c.height=1688;const q=RIDE4(c);q.c=c;q.ready.then(()=>ok(q),no)};e.onerror=no;document.head.append(e)});
+const ride4=async(from,to)=>{const id=run,V=$('veil'),R=await rider();guard(id);const r=to=='wrong'?'hello':from=='wrong'?'back':'china',S0=R.long(r),short=ridden.has(r)||still.matches,a=short?R.pull(r):0,seen=(S.rides||[]).includes(r)||short;V.append(R.c);const tip=seen?el('<p>Tap to skip</p>',V):null;
+  let t=a,skip=0;const go=()=>{skip=1};if(seen)app.addEventListener('click',go);R.frame(a,r);R.c.classList.add('on');play(short?(r=='hello'?'cs-pull-big':'cs-pull-little'):'cs-'+r);
+  try{const t0=performance.now();let last=0;await new Promise((ok,no)=>{const f=n=>{if(id!==run)return no(new Gone);t=a+(n-t0)/1000*rate();if(skip||t>=S0||still.matches){R.frame(S0-.01,r);return ok()}if(n-last>30){last=n;R.frame(t,r)}requestAnimationFrame(f)};requestAnimationFrame(f)})}finally{app.removeEventListener('click',go);tip&&tip.remove();hush()}
+  ridden.add(r);if(!short){S.rides=[...new Set([...(S.rides||[]),r])];save()}};
+const travel=async(to,o={})=>{if(!L.places||!to||to=='stay'||to==place)return;phone();const from=place,drive=to!='rank'&&(from=='rank'||o.drive),li=$('li').classList,shown=!li.contains('off');clear();hideBub();mood('wait');if(shown){li.add('walk','off');await sleep(1100);li.remove('walk')}
+  const V=$('veil');V.innerHTML='';V.classList.add('on');await sleep(drive?700:550);show(to);let rode=0;if(drive&&L.rides)try{await ride4(from,to);rode=1}catch(e){if(e instanceof Gone)throw e;console.error(e)}
+  if(drive)jump();else await sleep(250);V.classList.remove('on');if(rode)await sleep(450);else await sleep(drive?900:500);if(drive)drift();await sleep(drive?700:100);V.querySelectorAll('canvas').forEach(e=>e.classList.remove('on'));V.innerHTML='';if(shown||drive)await move(0,true)};
+// he gets in and drives off
+const away=async()=>{const q=spot(),t=$('taxi');if(!q.taxi||t.hidden)return;hideBub();clear();const li=$('li').classList;li.add('walk','off');await sleep(1300);li.remove('walk');const ms=m=>m/rate();if(still.matches){t.hidden=true;return}
+  if(!q.taxi[2]){t.animate([{transform:'none'},{transform:'scale(4)'}],{duration:ms(2600),easing:'cubic-bezier(.6,0,.9,.6)',fill:'forwards'});await sleep(2300);t.hidden=true;return}
+  const w=t.cloneNode();w.id='';w.src='a/'+q.taxi[2];w.className='away';t.after(w);t.animate([{opacity:1},{opacity:0}],{duration:ms(350),delay:ms(150),fill:'both'});w.animate([{opacity:0},{opacity:1}],{duration:ms(300),fill:'both'});w.animate([{transform:'scale(2.3)'},{transform:'scale(.05)'}],{duration:ms(4200),easing:'cubic-bezier(.35,0,.25,1)',fill:'both'});await sleep(3600);w.remove();t.hidden=true};
 const tale=async(t,ms)=>{const e=$('ttl');e.className='tale';e.textContent=t;e.offsetWidth;e.classList.add('on');await beat(ms);e.classList.remove('on');await sleep(420);e.className=''};
-const arrive=async()=>{scenery(L.scene.arrive);for(const [i,[t,ms]] of L.arrive.entries()){if(i==(L.scene.enter??L.arrive.length-1))move(0,true).catch(()=>{});await tale(t,ms)}};
+const arrive=async()=>{scenery(L.scene.arrive);for(const [i,[t,ms,see]] of L.arrive.entries()){const was=place;if(see){$('veil').classList.add('on');await sleep(500);show(see,0);jump();fit(1);$('veil').classList.remove('on')}else if(!L.alone&&!L.places&&i==(L.scene.enter??L.arrive.length-1))move(0,true).catch(()=>{});await tale(t,ms);if(see){$('veil').classList.add('on');await sleep(500);show(was);$('veil').classList.remove('on')}}if(L.places)await move(0,true)};
 const title=async(t)=>{$('ttl').textContent=t;$('ttl').classList.add('on');await sleep(1500);$('ttl').classList.remove('on')};
 async function start(p0=0){
-  stop();if(PR)set();L=window.__L=bind();const id=run;pg.hidden=true;$('top').hidden=false;clear();hideBub();$('li').classList.add('off');segs(p0,0);$('dusk').style.opacity=p0*L.dusk;walkOn(p0);$('hall').innerHTML=$('sky').innerHTML='';fit(1);
-  try{play('noise');await ready;if(L.country)await Promise.all([...'cgh'].flatMap(k=>L[k]||[]).map(load));let first=true;
+  stop();if(PR)set();L=window.__L=bind();const id=run;pg.hidden=true;$('top').hidden=false;clear();hideBub();$('li').classList.add('off');segs(p0,0);$('dusk').style.opacity=p0*L.dusk;walkOn(p0);$('hall').innerHTML=$('sky').innerHTML='';$('veil').className='';$('veil').innerHTML='';root('--px','0px');$('taxi').hidden=true;$('li').style.filter='';app.classList.remove('shut');if(L.places){for(const k in L.places)new Image().src='a/'+L.places[k];if(L.rides)rider().catch(()=>{taxi4=0});show(L.parts[p0].at)}fit(1);
+  try{play(L.noise||'noise');await ready;if(L.country)await Promise.all([...'cgh'].flatMap(k=>L[k]||[]).map(load));let first=true;
     for(let p=p0;p<L.parts.length;p++){const P=L.parts[p];Q.at=p;save();segs(p,0);
-      if(!first){clear();hideBub();mood('wait');scenery(L.scene.cut[p]);$('dusk').style.opacity=p*L.dusk;walkOn(p,1);if(P.meet){$('li').classList.add('walk','off');await sleep(1500);$('li').classList.remove('walk')}else await sleep(1100)}
-      if(P.meet){await meet(P);return}
+      if(!first){clear();hideBub();mood('wait');scenery(L.scene.cut[p]);$('dusk').style.opacity=p*L.dusk;walkOn(p,1);if(P.meet){$('li').classList.add('walk','off');await sleep(1500);$('li').classList.remove('walk')}else await sleep(1100);if(!P.meet)await travel(P.at)}
+      if(P.meet){if(L.alone&&!Q.done.length){app.classList.add('shut');await arrive()}if(L.places&&P.at!=place)await travel(P.at);await meet(P);return}
       const met=first&&!p&&!PR;if(met)await arrive();
       title(P.t).catch(()=>{});if(met){hush();await sleep(1300)}else if(first){scenery(L.scene.cut[p]);await sleep(400);await move(0,true);hush()}else await sleep(1500);first=false;mood('wait');
-      const list=[...P.beats];let n=0;const tried=new Set();while(list.length){const q=list.shift(),r=await step(q);if(PR&&!tried.has(q)){tried.add(q);PR1.of++;if(r)PR1.first++}if(P.again&&!r)list.push(q);else n++;segs(p,n/P.beats.length)}
+      const list=[...P.beats];let n=0;const tried=new Set();while(list.length){const q=list.shift();if(L.places)await travel(q.at||P.at,{drive:1});const r=await step(q);if(PR&&!tried.has(q)){tried.add(q);PR1.of++;if(r)PR1.first++}if(P.again&&!r)list.push(q);else n++;segs(p,n/P.beats.length)}
       if(!Q.done.includes(p))Q.done.push(p);save()}
     if(PR)practised();
   }catch(e){if(!(e instanceof Gone)){console.error(e);home()}}}
 // ---------- the meeting, alone
-const look=(t,vk,k)=>{for(const p in t.r)if(p.split('|').includes(k)){const x=t.r[p];return x.v?(x.v[vk]?{...x.v[vk]}:{...x,v:0}):{...x}}return{say:['what'],mood:'puzzled'}};
+const look=(t,vk,k)=>{for(const p in t.r)if(p.split('|').includes(k)){const x=t.r[p];return x.v?(x.v[vk]?{...x.v[vk]}:{...x,v:0}):{...x}}return{say:[(WHO.voice||'')+'what'],mood:'puzzled'}};
 async function meet(P){
   const id=run,log=[],w={noise:S.quiet!==0,tease:Math.random()<.5,tells:Math.random()<.3,sure:S.call&&Math.random()<.45};S.quiet=w.noise?0:1;save();
-  $('li').classList.add('off');title(P.t).catch(()=>{});note(esc(P.intro));me.append(btn(P.go||'Walk out',()=>{},'go'));await wait(r=>me.querySelector('.go').onclick=r);guard(id);clear();play('noise');scenery(L.scene.meet);await sleep(900);await move(0,true);hush();
+  $('li').classList.add('off');app.classList.toggle('shut',!!L.turns[0].behind);title(P.t).catch(()=>{});note(zhed(P.intro));me.append(btn(P.go||'Walk out',()=>{},'go'));await wait(r=>me.querySelector('.go').onclick=r);guard(id);clear();if(L.turns[0].behind){await play('knock');guard(id)}else{play(L.noise||'noise');scenery(L.scene.meet);await sleep(900)}await move(0,true);hush();
   const T=L.turns.filter(t=>t.id!='again'||w.noise),mp=L.parts.length-1;
-  for(const t of L.turns){if(t.id=='again'&&(w.wang||!w.noise))continue;if(t.id=='find'&&w.knows)continue;segs(mp,T.indexOf(t)/T.length);await turn(t,w,log)}
-  segs(mp,1);clear();await speak(L.fin[w.wang?1:0],{m:'happy'});mood('happy');await beat(1600);
+  for(const t of L.turns){if(t.id=='again'&&(w.wang||!w.noise))continue;if(t.id=='find'&&w.knows||w.left)continue;segs(mp,T.indexOf(t)/T.length);await turn(t,w,log)}
+  segs(mp,1);clear();if(!w.left){await speak(L.fin[w.wang?1:0],{m:'happy'});mood('happy');await beat(1600);await away();guard(id)}
   S.runs.push({v:3,l:ID,at:new Date().toISOString(),kind:'meet',first:log.filter(x=>x.ok).length,of:log.length,turns:log.map(({id,ok,ms,help,tries})=>({id,ok,ms,help,tries}))});if(S.runs.length>200)S.runs.shift();if(!Q.done.includes(mp))Q.done.push(mp);Q.at=0;if(!S.finished.includes(ID))S.finished.push(ID);save();results(log,w)}
 async function turn(t,w,log){
-  const id=run;if(t.alt&&w.sure&&!w.wang)t={...t,...t.alt,ask:[['q'+S.call.slice(1)]]};let vk=t.v?(t.wrong&&w.wang?t.wrong:rnd(Object.keys(t.v).filter(k=>k!=t.wrong&&!t.v[k].later))):null,v=vk&&t.v[vk],cur=rnd((v||t).ask),miss=0,why='';const rec={part:t.part,id:t.id,help:0,ms:null,ok:null,tries:0,ask:cur,good:(v||t).good[0]};log.push(rec);
-  clear();hideBub();if(t.noise){mood('lean');note('A plane goes over.');jet(SKY.low);await play('noise');guard(id);clear()}
-  await sleep(250);if(cur.length)await speak(cur[0],{hide:1,m:t.noise?'lean':'wait'});
-  for(;;){const good=(v||t).good;clear();note(miss?why:esc(t.task),miss?'no':'');const a=await free({tiles:(v&&v.tiles)||t.tiles,peek:cur.length});guard(id);
+  const id=run;if(t.alt&&w.sure&&!w.wang)t={...t,...t.alt,ask:[['q'+S.call.slice(1)]]};let vk=t.v?(t.pick&&t.v[S[t.pick]]?S[t.pick]:t.wrong&&w.wang?t.wrong:rnd(Object.keys(t.v).filter(k=>k!=t.wrong&&!t.v[k].later))):null,v=vk&&t.v[vk],cur=rnd((v||t).ask),miss=0,why='';const rec={part:t.part,id:t.id,help:0,ms:null,ok:null,tries:0,ask:cur,good:(v||t).good[0]};log.push(rec);
+  if(t.keep){S[t.keep]=vk;save()}phone(v&&v.show||t.show);clear();hideBub();if(!t.behind&&app.classList.contains('shut')){app.classList.remove('shut');await sleep(1000)}if(L.places)await travel(v&&v.at||t.at);if(t.noise){mood('lean');note('A plane goes over.');jet(SKY.low);await play('noise');guard(id);clear()}
+  await sleep(250);if(cur.length)await speak(cur[0],{hide:1,once:t.once,m:t.noise?'lean':'wait'});
+  for(;;){const good=window.__G=(v||t).good;clear();note(miss?why:esc(t.task),miss?'no':'');const a=await free({tiles:(v&&v.tiles)||t.tiles,peek:cur.length&&!t.once&&!L.alone});guard(id);
     const r=look(t,vk,a.k),en=EN2(a.l);if(!rec.tries||r.ok&&miss==0)mark(a,!!r.ok,(v||t).good);rec.tries++;rec.help+=a.help;rec.ms??=a.ms;if(rec.ok==null){rec.ok=r.ok?1:0;rec.you=nice(a.k)}
     if(r.knows)w.knows=1;if(r.wang)w.wang=1;else if(r.ok&&t.id=='check')w.wang=0;
     let heard=r.any?rnd(r.any):(r.say||[]).slice(0,r.asked&&r.say.length>1?-1:9);if(r.slow||r.end||r.ok&&r.noise&&w.noise)heard=[];if(r.tease&&w.tease)heard=['tease1','tease2'];if(r.ok&&t.id=='hello'&&w.tells){heard=['iam'];w.knows=1}
     me.querySelectorAll('.tiles,.go,.sm').forEach(e=>e.remove());
     if(r.ok){a.m.classList.add('ok');note(RIGHT[rn++%4],'ok');mood('happy');await chime('ok');guard(id);await beat(350);
-      for(const c of heard){await speak(c,{hide:1,m:c=='tease1'?'puzzled':'happy'});await sleep(c=='tease1'?1000:300)}if(heard.length)await beat(900);
-      if(!r.then)return;vk=r.then;v=t.v[vk];cur=rnd(v.ask);miss=0;clear();await speak(cur[0],{hide:1});continue}
+      for(const c of heard){await speak(c,{hide:1,m:c=='tease1'?'puzzled':'happy'});await sleep(c=='tease1'?1000:300)}if(heard.length)await beat(900);if(r.ride){await travel(r.ride,{drive:1});for(const c of r.after||[])await speak(c,{m:'happy'});await beat(900)}
+      if(!r.then)return;vk=r.then;v=t.v[vk];cur=rnd(v.ask);miss=0;clear();await speak(cur[0],{hide:1,once:t.once});continue}
     a.m.classList.add('no');const what=L.why[a.k]||(L.en[a.k]?`You said “${esc(en)}”`+(/[?…!]$/.test(en)?'':'.'):fault(a.k,good));if(rec.tries==1&&!L.en[a.k])rec.why=what;
-    if(r.next){mood(r.mood||'happy');note(r.wang?(r.end?L.txt.still:L.txt.believes):`${what} ${he('He')}’s told you anyway.`,'no');await chime('no');guard(id);for(const c of heard)await speak(c,{m:'happy'});me.append(btn('Carry on',()=>{},'go'));await wait(z=>me.querySelector('.go').onclick=z);guard(id);return}
+    // he believes you and says nothing about it: you find out when you get there
+    if(r.next&&r.wang&&L.places&&!r.end){me.querySelectorAll('.note').forEach(e=>e.remove());mood('happy');for(const c of heard)await speak(c,{hide:1,m:'happy'});await beat(900);return}
+    if(r.next){mood(r.mood||'happy');if(r.end&&spot().taxi){w.left=1;await away();guard(id)}note(r.wang?(r.end?L.txt.still:L.txt.believes):`${what} ${he('He')}’s told you anyway.`,'no');await chime('no');guard(id);for(const c of heard)await speak(c,{m:'happy'});me.append(btn('Carry on',()=>{},'go'));await wait(z=>me.querySelector('.go').onclick=z);guard(id);return}
     miss++;mood('puzzled');note(what,'no');await chime('no');guard(id);for(const c of heard){await speak(c,{hide:1,m:r.mood||'wait'});await sleep(500)}
     if(r.then){vk=r.then;v=t.v[vk]}if(r.asked)cur=[r.say[r.say.length-1]];
-    const g=(v||t).good[0];why=nudge(miss,what,g,(v&&v.tiles)||t.tiles);if(cur.length)await speak(cur[0],{slow:r.slow,hide:miss<3})}}
+    const g=(v||t).good[0];why=miss<2+(L.alone||0)&&(v||t).good.some(x=>norm(x).startsWith(a.k)&&norm(x)!=a.k)?what+' That’s a start. Now say the rest too.':nudge(miss,what,g,(v&&v.tiles)||t.tiles);if(cur.length)await speak(cur[0],{slow:r.slow,once:t.once,hide:miss<3||L.alone})}}
 const pace=()=>{const a=S.runs.filter(x=>x.v==3&&x.kind!='practice'&&(x.l||'01')==ID).map(x=>x.turns.map(t=>t.ms).filter(x=>x)).filter(x=>x.length).map(x=>x.reduce((p,q)=>p+q,0)/x.length/1000);if(!a.length)return'';const n=a[a.length-1].toFixed(1);return`<p class="mu">You took ${n} seconds to answer, on average${a.length>1?`. Your first time it was ${a[0].toFixed(1)}`:''}.</p>`};
 const results=(log,w)=>{const n=log.filter(x=>x.ok).length;
 page(`<h1>${w.wang?L.txt.wrong:L.txt.met}</h1><p>${n==log.length?'Every answer right first time.':`${n} of ${log.length} answers right first time.`} ${w.wang?L.txt.fix:''}</p>${pace()}<div id="go"></div><h2>What you said</h2><div id="rows"></div>`);
@@ -375,15 +407,16 @@ const plane='<svg width="42" height="42" viewBox="0 0 48 48" fill="#ffd0a0" aria
 let beep=0,touched=false,offline=false;
 const home=()=>{if(PR)return corner();hush();const id=++run;clearInterval(beep);if(Q.at>=L.parts.length)Q.at=0;
 // the desk card in your room holds your name and country. Only ask here for what's still missing
+let key='';const pk=L.turns.find(t=>t.pick);if(pk&&!(S.hotel in pk.v)){S.hotel=rnd(Object.keys(pk.v).filter(k=>!pk.v[k].later));save();key=`<p>You’re in room ${S.hotel.slice(1)}. Remember it.</p>`}
 const askN=!S.name,askC=!!L.country&&!S.country,ch=COURSE.chapters[Math.floor((+ID-1)/6)],been=Q.at||Q.done.length,wh=askN?null:`You’re ${esc(S.name)}${L.country&&!askC?`, from ${esc(nation(S.country).e)}`:''}.`;
-page(`<div><div class="hd">${L.icon||plane}<a class="back" href="./">Your room</a></div><p class="mu" style="margin-top:14px">${esc(ch.name)}, lesson ${+ID} of 24</p><h1>${esc(ID=='01'&&!been?'You’ve just landed in China.':L.title)}</h1></div><p>${esc(L.can)}</p>
+page(`<div><div class="hd">${L.icon||plane}<a class="back" href="./">Your room</a></div><p class="mu" style="margin-top:14px">${esc(ch.name)}, lesson ${+ID} of 24</p><h1>${esc(ID=='01'&&!been?'You’ve just landed in China.':L.title)}</h1></div><p>${esc(L.can)}</p>${key}
 ${askN||askC?`<div class="card" id="card">${askN?'<label for="name">Name</label><input id="name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Write your name">':''}${askC?`<label for="land">Country</label><select id="land"><option value="">Choose your country</option>${COUNTRIES.map(c=>`<option value="${c[0]}">${esc(c[1])}</option>`).join('')}</select>`:''}</div>`:''}<div id="call"></div><div id="go"></div>${wh?`<p class="mu">${wh} That’s on the card on your desk if you want to change it.</p>`:''}
 <h2>In this lesson</h2><div class="list" id="list"></div>
 <details><summary>Settings</summary><div class="set"><span>Show words as</span><div class="seg" data-k="words"><button>Characters</button><button>Pinyin</button><button>Both</button></div></div>
 <div class="set"><span>People speak</span><div class="seg" data-k="speed"><button>Slow</button><button>Natural</button></div></div></details><p class="mu" id="off" ${offline?'':'hidden'}>Saved on this phone. It works with no signal.</p>`);
 const n=$('name'),cy=$('land'),go=c=>{clearInterval(beep);start(c)},need=()=>!S.name||L.country&&!S.country;
 if(cy)cy.onchange=()=>{S.country=cy.value||null;upd()};
-$('go').append(btn(Q.at?`Carry on: ${esc(L.parts[Q.at].t)}`:Q.done.length?'Start again':'Start the lesson',()=>go(Q.at),'big go'),btn(he('I know these words. Meet him now'),()=>go(L.parts.length-1),'big'),btn('Not now',()=>location.href='./','no'));
+$('go').append(btn(Q.at?`Carry on: ${esc(L.parts[Q.at].t)}`:Q.done.length?'Start again':'Start the lesson',()=>go(Q.at),'big go'),...(L.alone?[]:[btn(he('I know these words. Meet him now'),()=>go(L.parts.length-1),'big')]),btn('Not now',()=>location.href='./','no'));
 L.parts.forEach((c,i)=>$('list').append(btn(`${esc(c.t)}<span>${Q.done.includes(i)?'Done':''}</span>`,()=>go(i),'')));
 // if people can say your name aloud, ask once
 let asked=S.call===null;const call=()=>{const c=$('call'),q=NAMES[S.name.toLowerCase()];c.innerHTML='';if(!q){S.call=null;return}if(!asked&&S.call!==null)return;el(`<div class="set"><span>${esc(S.name)} can be said aloud as <span class="zh" lang="zh">${q[1]}</span> ${q[2]}. Let people call you that?</span><div class="seg"><button aria-pressed="${S.call===q[0]}">Yes</button><button aria-pressed="${S.call===false}">No</button></div></div>`,c).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{S.call=i?false:q[0];save();call()})};
