@@ -71,6 +71,24 @@ Same files and rules as Li Ming. In the player's CSS pixels:
 - **Pictures:** `a/cs-bridge.jpg`, `a/cs-street.webp` (its sky is cut out), and the hotels and taxis above. The street passes once, so no building is seen twice. The window, towers, raindrops and the tiny taxi are drawn in code. Originals: `art/l4-bridge.jpg`, `art/l4-street.jpg`.
 - **Sounds:** `ride.mp3` over the bridge, `cs-slow.mp3` at the window, `cs-stop-little.mp3` or `cs-stop-big.mp3` from the start of pulling up. `cutscene/sounds.py` makes them; `record.py` has the levels and fades. Keep the stop very quiet: Jake turned down a louder crunch.
 
+## Lesson 5: the hotel's owner, and Lesson 6: Wang Lan
+
+`art/lesson05.py` makes `a/bg5.jpg`, `a/front5.png` and `a/ho-*.png`. `art/lesson06.py` makes `a/bg6.jpg` (door open), `a/bg6s.jpg` (door shut), `a/front6.png` and `a/wl-*.png`. Tried in the real player.
+
+| | Owner | Wang Lan |
+|---|---|---|
+| `under`, `lean` | 16, 1.06 | 16, 1.06 |
+| `e` | 156, 138, 80, 38 | 151, 108, 85, 46 |
+| `m` | 168, 175, 56, 33 | 166, 152, 56, 36 |
+| `desk` | `front5.png` | `front6.png` |
+| `back`, `cross` | 1180 / 1688, 345 | 1180 / 1688, 345 |
+| Top of her head, in her 455px picture | 97 | 60 |
+
+- **Speech bubble:** both are smaller than the others in their picture, so the bubble floats too high. Lower it by the last row times `--k`.
+- **The shut door:** `bg6s.jpg` lines up exactly with `bg6.jpg`. Show it, at full brightness, while `#app` has `shut`, in place of darkening `bg6.jpg`; fade to `bg6.jpg` when the door opens. Leave `front6.png` hidden until then.
+- **The owner's voice** in `lesson05.js` should be `'h-'`, not `'d-'`: her greeting by name plays the airport desk woman.
+- The plate says 235, Wang Lan's room. No English points to it.
+
 ## Lesson 3's voice
 
 The desk woman is `zf_099`. `voice/rec3.py` recorded her; `voice/alt.py` made the better take of 没关系. Clips ending `-f` are 1.55 times normal speed, on purpose.
