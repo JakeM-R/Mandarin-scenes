@@ -56,6 +56,21 @@ Same files and rules as Li Ming. In the player's CSS pixels:
 - **Arriving at the Hello Hotel:** the other way round: start 75px to the left, drift until it is 75px to the right.
 - The inside of the taxi isn't used.
 
+## Lesson 4's cutscene
+
+`cutscene/index.html` plays it, with a button for each route. It's drawn on one canvas, not a video: `frame(t, route)` draws any moment, so the player can use the same code. `cutscene/record.py` films it.
+
+| Going | Shots | Seconds |
+|---|---|---|
+| Taxi rank to the Hello Hotel (`hello`) | bridge, right to left; pulls up | 9 |
+| Hello Hotel to the China Hotel (`back`) | bridge, left to right; street from the window; pulls up | 15.4 |
+| Taxi rank to the China Hotel (`china`) | street from the window; pulls up. No bridge | 11.4 |
+
+- **Why:** the Hello Hotel is across the river, so crossing the bridge means you're going the wrong way.
+- **Each ends** on the hotel's sign, 75px to one side, which is where the lesson's arrival starts. Don't play the arrival's own opening after it.
+- **Pictures:** `a/cs-bridge.jpg`, `a/cs-street.webp` (its sky is cut out), and the hotels and taxis above. The street passes once, so no building is seen twice. The window, towers, raindrops and the tiny taxi are drawn in code. Originals: `art/l4-bridge.jpg`, `art/l4-street.jpg`.
+- **Sounds:** `ride.mp3` over the bridge, `cs-slow.mp3` at the window, `cs-stop-little.mp3` or `cs-stop-big.mp3` from the start of pulling up. `cutscene/sounds.py` makes them; `record.py` has the levels and fades. Keep the stop very quiet: Jake turned down a louder crunch.
+
 ## Lesson 3's voice
 
 The desk woman is `zf_099`. `voice/rec3.py` recorded her; `voice/alt.py` made the better take of 没关系. Clips ending `-f` are 1.55 times normal speed, on purpose.
