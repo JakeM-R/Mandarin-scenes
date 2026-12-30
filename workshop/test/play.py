@@ -19,7 +19,7 @@ def solve(r,T):
 def go(p,les,seed,err=0,size=(390,844),fast=8,country='au',shots=None,limit=200,start=None,name='Jake'):
     random.seed(seed);b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--autoplay-policy=no-user-gesture-required']);g=b.new_page(viewport=dict(width=size[0],height=size[1]),device_scale_factor=1.5);er=[]
     g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else None);g.on('response',lambda r:er.append(r.url) if r.status>=400 else None)
-    g.add_init_script(f"window.__fast={fast}");g.goto(f'http://127.0.0.1:{PORT}/lesson.html?l={les}');g.fill('#name',name)
+    g.add_init_script(f"window.__fast={fast};window.__heard=[]");g.goto(f'http://127.0.0.1:{PORT}/lesson.html?l={les}');g.fill('#name',name)
     if g.locator('#call button').count():g.locator('#call button').first.click()
     if g.locator('#land').count():g.select_option('#land',country)
     if shots:g.screenshot(path=f'/tmp/{shots}-000.png')
@@ -36,7 +36,13 @@ def go(p,les,seed,err=0,size=(390,844),fast=8,country='au',shots=None,limit=200,
         tall=max(tall,d['h']);key=d['note']+str(d['go'])+str(d['pair'])
         if shots and key!=prev and (d['note'] or d['go']):prev=key;g.wait_for_timeout(1100 if fast==1 else 170);n+=1;g.screenshot(path=f'/tmp/{shots}-{n:03d}.png')
         try:
-            if d['pair']:
+            if g.locator('#me .cash button').count():
+                # money: put down what was asked for, or, on a wrong turn, one note; now and then, ask to hear it again
+                say=g.locator('#me .sm');G=g.evaluate('window.__G||[]');c=g.evaluate('__heard.filter(x=>/-(t|b|u)\\d/.test(x)).pop()')or'0';n=int(re.sub(r'\D','',c))
+                if say.count() and random.random()<max(err,.15):say.first.click(timeout=300);continue
+                if random.random()<err:n=5
+                g.evaluate('''n=>{const q=s=>[...document.querySelectorAll('#me '+s)];q('.pile button').forEach(()=>q('.pile button')[0].click());for(const v of[20,10,5,1])while(n>=v){q('.cash .n'+v)[0].click();n-=v}q('.go')[0].click()}''',n)
+            elif d['pair']:
                 beat=next(q for P in A['p'] for q in P.get('beats',[]) if q['k']=='ear' and q['o']==d['pair'])
                 g.locator('#me .pair button').nth(random.randrange(2)).click(timeout=300);g.wait_for_timeout(350)
             elif d['flip']:g.locator('#me .flip').first.click(timeout=300)
@@ -59,6 +65,6 @@ def go(p,les,seed,err=0,size=(390,844),fast=8,country='au',shots=None,limit=200,
     st=g.evaluate("localStorage.getItem('scene')");b.close();return st
 if __name__=='__main__':
     with sync_playwright() as p:
-        for a in [('01',1),('01',2,.35,(375,667)),('02',3),('02',4,.35,(375,620),8,'id'),('03',5),('03',6,.35,(375,667),8,'nz'),('03',7,.5,(430,932),8,'us'),('03',8,.1),('04',9),('04',10,.35,(375,667)),('04',11,.5),('05',12),('05',13,.35,(375,620)),('06',14),('06',15,.4,(375,667),8,'nz')]:
+        for a in [('01',1),('01',2,.35,(375,667)),('02',3),('02',4,.35,(375,620),8,'id'),('03',5),('03',6,.35,(375,667),8,'nz'),('03',7,.5,(430,932),8,'us'),('03',8,.1),('04',9),('04',10,.35,(375,667)),('04',11,.5),('05',12),('05',13,.35,(375,620)),('06',14),('06',15,.4,(375,667),8,'nz'),('07',16),('07',17,.35,(375,667)),('08',18),('08',19,.35,(375,620)),('08',20,.5),('09',21),('09',22,.35,(375,667))]:
             if len(sys.argv)<2 or a[0] in sys.argv[1:]:
                 import json;w=json.loads(go(p,*a))['w'];print('   words tracked',len(w),'with a stroke',sum(x['n']>0 for x in w.values()))
