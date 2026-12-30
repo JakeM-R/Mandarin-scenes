@@ -1,4 +1,4 @@
-"""python3 paintings.py: the five paintings you can unlock. Writes /room/art-*.jpg, 900 square; frames show the middle of each."""
+"""python3 paintings.py: the nine paintings you can unlock. Writes /room/art-*.jpg, 900 square; frames show the middle of each."""
 import numpy as np,pathlib
 from PIL import Image,ImageDraw,ImageFilter
 from scipy.ndimage import gaussian_filter as gf
@@ -83,3 +83,90 @@ wl=(np.abs(X-cx)<232)*soft(Y-top[None],2)*(Y<706);hole=soft(50-np.hypot(X-cx,Y-c
 im=over(im,hx('#e9b06c'),hole*.96);im=over(im,hx('#8a5a44'),hole*np.clip((Y-664)/44,0,1)*.7);im=over(im,hx('#141b22'),draw(lambda d,k:[d.line([((cx+a)*k,704*k),((cx+a+b*.5)*k,(704-h*.6)*k),((cx+a+b)*k,(704-h)*k)],fill=255,width=int(1.7*k)) for a,b,h in((-30,6,66),(-24,-8,50),(-19,12,44),(27,-7,38))])*hole*.8)
 im=over(im,hx('#2b3338'),np.clip(soft(4.5-np.abs(np.hypot(X-cx,Y-cy)-52),1.5)*(Y<704),0,1));cap_=draw(lambda d,k:[d.polygon([((cx-244)*k,590*k),((cx-236)*k,574*k),((cx+236)*k,574*k),((cx+244)*k,590*k)],fill=255)]+[d.ellipse([(cx-243+q*13.5-5)*k,584*k,(cx-243+q*13.5+5)*k,596*k],fill=255) for q in range(37)]);im=over(im,hx('#161e25'),cap_)
 g2=np.hypot(X-cx,Y-cy);im=over(im,hx('#f2a75c'),np.exp(-(np.maximum(g2-50,0)/46)**1.2)*.34*(g2>50));im=over(im,hx('#e79a57'),np.exp(-((X-cx)/58)**2)*np.exp(-((Y-722)/40)**2)*(Y>700)*.5);fin(im,'gate')
+# 6. an old bridge in spring, willow over it
+im=grad([(0,'#cfd8c6'),(.4,'#e6e6d2'),(.6,'#c3cdb6'),(1,'#7f9a8a')]);WL=560
+for i,(b,a,c,s) in enumerate(((395,46,'#b3c2b4',.8),(470,34,'#93a996',.8))):im=over(im,hx(c),np.clip((Y-(b-np.abs(line(110+i,3,a))*1.5)[None])/2,0,1)*(Y<WL)*s)
+im=over(im,hx('#e9e8d6'),np.exp(-((Y-520)/40)**2)*np.clip(.6+fbm(180,24,4,61)*.3,0,1)*(Y<WL)*.85)
+def bridge(d,k):
+    cx,R=470,118;top=[(cx+t*300,WL-10-168*np.cos(t*np.pi/2)**1.25) for t in np.linspace(-1,1,80)]
+    d.polygon([(x*k,y*k) for x,y in top]+[((cx+300)*k,WL*k),((cx-300)*k,WL*k)],fill=255);d.ellipse([(cx-R)*k,(WL-R)*k,(cx+R)*k,(WL+R)*k],fill=0)
+def rail(d,k):
+    cx=470;top=[(cx+t*300,WL-10-168*np.cos(t*np.pi/2)**1.25) for t in np.linspace(-1,1,80)]
+    d.line([(x*k,(y-24)*k) for x,y in top[5:-5]],fill=255,width=int(5*k))
+    for x,y in top[5:-4:5]:d.rectangle([(x-3)*k,(y-32)*k,(x+3)*k,(y+3)*k],fill=255)
+bd=draw(bridge)*(Y<WL);rl=draw(rail);cour=np.clip(fbm(26,5,4,62)*.5,-1,1);im=over(im,hx('#77837a'),bd);im=over(im,hx('#a3ab9b'),bd*np.clip(.35+cour*.3,0,1));im=over(im,hx('#4c5953'),bd*np.clip(1-np.abs(np.hypot(X-470,Y-WL)-126)/9,0,1)*.7);im=over(im,hx('#5a6760'),rl)
+def walker(d,k):
+    x,y=432,392;d.polygon([((x+a)*k,(y+b)*k) for a,b in((-9,4),(-8,-26),(0,-36),(8,-26),(10,4))],fill=255);d.ellipse([(x-6)*k,(y-46)*k,(x+6)*k,(y-34)*k],fill=255);d.chord([(x-29)*k,(y-66)*k,(x+31)*k,(y-26)*k],180,360,fill=255);d.line([(x+1)*k,(y-62)*k,(x+3)*k,(y-18)*k],fill=255,width=int(2*k))
+im=over(im,hx('#a5473d'),draw(walker))
+# the water holds the picture upside down
+rf=np.zeros_like(im);src=np.clip(2*WL-np.arange(W),0,W-1);rf=im[src];wob=np.clip(fbm(90,3,4,63),-2,2);rf=np.take_along_axis(rf,np.clip(X+wob*3*((Y-WL)/60+.4),0,W-1).astype(int)[...,None].repeat(3,2),1);rf=np.stack([gf(rf[...,c],(3,1.5)) for c in range(3)],-1)
+im=over(im,rf*.86+hx('#7f9a8a')*.12,(Y>=WL)*np.clip(.92-(Y-WL)/560,0,1));im=over(im,hx('#eef0dd'),np.clip(fbm(130,2.6,4,64)*.6-.35,0,1)*(Y>WL)*.4)
+def bank(d,k):d.polygon([(900*k,900*k),(560*k,900*k)]+[((560+340*t)*k,(900-300*np.sin(t*np.pi/2)**1.5+7*np.sin(t*23))*k) for t in np.linspace(0,1,50)],fill=255)
+bkm=draw(bank,1.2);im=over(im,hx('#4a6350'),bkm);im=over(im,hx('#2f4339'),bkm*np.clip((Y-640)/260+fbm(40,14,4,65)*.12,0,1)*.85);im=over(im,hx('#5f7a55'),draw(lambda d,k:[d.line([(x*k,y*k),((x+l)*k,(y-h)*k)],fill=230,width=int(1.6*k)) for x,y,l,h in[(560+340*t+gr.normal()*3,905-300*np.sin(t*np.pi/2)**1.5+gr.uniform(0,16),gr.normal()*7,gr.uniform(9,24)) for gr in[np.random.default_rng(5)] for t in gr.uniform(.03,1,230)]],.5))
+wr=np.random.default_rng(12);LV=[];TW=[]
+for i in range(74):
+    x=wr.uniform(470,930);y=wr.uniform(20,120)+(900-x)*.05;l=wr.uniform(150,430)*(.55+.6*(x-470)/460);px,py=x,y;am=wr.uniform(4,16);ph=wr.uniform(0,6)
+    for q in range(int(l/9)):
+        nx=x+np.sin(q*.13+ph)*am-q*.55;ny=y+q*9;TW.append((px,py,nx,ny));px,py=nx,ny
+        for s in(-1,1):LV.append((nx,ny,nx+s*wr.uniform(3,8),ny+wr.uniform(9,17),wr.random()))
+def limb(d,k,P,w0,w1):
+    P=np.array(P,float);t=np.linspace(0,1,120)[:,None];n=len(P)-1;from math import comb;C=sum(comb(n,i)*t**i*(1-t)**(n-i)*P[i] for i in range(n+1))
+    for i,(x,y) in enumerate(C):w=(w0+(w1-w0)*(i/119)**.7)/2;d.ellipse([(x-w)*k,(y-w)*k,(x+w)*k,(y+w)*k],fill=255)
+im=over(im,hx('#3b3a33'),draw(lambda d,k:[limb(d,k,*a) for a in(([(838,650),(806,500),(872,360),(815,180)],54,24),([(822,215),(800,90),(690,60),(520,54)],24,4),([(836,330),(850,220),(890,170),(930,120)],22,10),([(815,190),(812,110),(850,60),(880,10)],20,6),([(838,630),(815,645),(790,655)],40,6),([(838,630),(868,645),(892,650)],40,6))]))
+im=over(im,hx('#5d7350'),draw(lambda d,k:[d.line([(a*k,b*k),(c*k,e*k)],fill=200,width=int(1.2*k)) for a,b,c,e in TW]))
+for lo,hi,c in((0,.4,'#59774f'),(.4,.75,'#7f9a5e'),(.75,1,'#a9b974')):im=over(im,hx(c),draw(lambda d,k:[d.line([(a*k,b*k),(x*k,y*k)],fill=255,width=int(2.8*k)) for a,b,x,y,q in LV if lo<=q<hi],.5)*.92)
+fin(im,'bridge')
+# 7. geese going south
+im=grad([(0,'#b98a5a'),(.3,'#dba765'),(.52,'#f0cd8c'),(.66,'#e0ad70'),(1,'#8a5a3c')]);r=np.hypot(X-600,Y-455);im=over(im,hx('#fbe6b4'),np.exp(-(r/210)**1.3)*.6);im=over(im,hx('#c9543a'),soft(92-r,2)*.95);im=over(im,hx('#ecc183'),np.clip(fbm(200,8,4,71)*.7-.2,0,1)*np.exp(-((Y-480)/46)**2)*.9);im=over(im,hx('#a8764e'),np.clip(fbm(210,16,5,72)*.5-.1,0,1)*np.exp(-((v-.14)/.12)**2)*.6)
+for b,a,c in((575,30,'#b98357'),(612,20,'#935f42')):im=over(im,hx(c),np.clip((Y-(b-np.abs(line(int(b)+1,3,a))*1.6)[None])/2,0,1)*.9)
+im=over(im,hx('#e2b377'),np.exp(-((Y-655)/34)**2)*np.clip(.55+fbm(190,16,4,73)*.35,0,1)*.8)
+def geese(d,k):
+    g=np.random.default_rng(8);P=[(250,250)]+[(250+i*41+g.normal()*4,250+i*13+g.normal()*4) for i in range(1,9)]+[(250+i*34+g.normal()*3,250-i*18+g.normal()*4) for i in range(1,5)]
+    for x,y in P:
+        s=g.uniform(.95,1.15);f=g.uniform(-13,9);q=lambda *a:[((x+c*s)*k,(y+e*s)*k) for c,e in a]
+        d.polygon(q((-27,-2),(-15,-2),(-6,-4),(8,-3),(17,1),(7,4),(-6,3),(-15,0)),fill=255);d.polygon(q((-5,-2),(3,f-9),(17,f-17),(9,f-5),(7,0)),fill=255);d.polygon(q((-4,0),(-1,f*.4+8),(9,f*.4+18),(6,f*.4+7),(6,1)),fill=235)
+im=over(im,hx('#3c2a26'),draw(geese,.5))
+def grass(d,k):
+    g=np.random.default_rng(15)
+    for i in range(300):
+        x=g.uniform(-20,920);h=g.uniform(90,230)*(.62+.5*abs(x-430)/470);l=26+g.normal()*16;b=912;pts=[(x+l*t*t,b-h*t) for t in np.linspace(0,1,7)];d.line([(a*k,c*k) for a,c in pts],fill=255,width=int(1.8*k))
+        if i%2==0:
+            for q in range(9):a,c=x+l+q*2.4,b-h-14+q*q*.55;d.ellipse([(a-3.4)*k,(c-5)*k,(a+3.4)*k,(c+6)*k],fill=255)
+im=over(im,hx('#4a2f27'),np.maximum(draw(grass),soft(Y-868,40)));fin(im,'geese')
+# 8. a lotus after rain
+im=grad([(0,'#3d5f5c'),(.5,'#2c4c4d'),(1,'#16302f')]);im=over(im,hx('#8fb0a2'),np.clip(fbm(130,5,4,81)*.5-.1,0,1)*.4);im=over(im,hx('#c4d3c0'),np.exp(-((v-.03)/.2)**2)*.45)
+def leaf(im,x,y,a,b,t,c,sd,al=1):
+    dx,dy=X-x,Y-y;ct,st=np.cos(t),np.sin(t);p,q=(dx*ct+dy*st)/a,(-dx*st+dy*ct)/b;th=np.arctan2(q,p);rd=np.hypot(p,q)/(1+.035*np.sin(th*7+sd)+.025*np.sin(th*12+sd*2));m=soft((1-rd)*b,2.4)
+    im=over(im,hx('#0e2322'),gf(np.where(Y<12,0,np.roll(m,12,0)),7)*.5*al);im=over(im,hx(c),m*al);im=over(im,hx('#b7cfa9'),m*np.clip(.55-q*.6-rd*.35,0,1)*.42*al);im=over(im,hx('#173833'),m*np.clip(q*.55,0,1)*.5*al)
+    ve=np.exp(-(np.abs(np.mod(th*13/(2*np.pi)+sd,1)-.5)*rd*b/5.2)**2)*(rd>.06);im=over(im,hx('#a9c69c'),m*ve*.33*al);return over(im,hx('#cfdcb8'),m*np.exp(-((rd-.985)/.018)**2)*.5*al)
+for a in((120,180,120,40,.05,'#4c7566',1,.6),(700,130,150,44,-.04,'#47705f',2.2,.55),(400,235,110,32,.03,'#426b5d',3.1,.6),(820,335,170,62,-.06,'#3f6d58',4,.85),(90,420,190,78,.07,'#3f6f57',5.3,.95),(700,610,215,98,-.05,'#3c6c50',6.1,1),(180,745,240,118,.05,'#36654a',7.7,1),(720,870,230,110,.02,'#2f5a43',8.5,1)):im=leaf(im,*a[:7],al=a[7])
+im=over(im,hx('#6f8f62'),draw(lambda d,k:d.line([(x*k,y*k) for x,y in((452,700),(446,620),(455,540),(462,440))],fill=255,width=int(9*k))));im=over(im,hx('#5b7d55'),draw(lambda d,k:d.line([(x*k,y*k) for x,y in((560,560),(574,470),(590,372))],fill=255,width=int(6*k))))
+def petal(im,x,y,L,wd,t,c0,c1):
+    dx,dy=X-x,Y-y;q=(dx*np.sin(t)-dy*np.cos(t))/L;p=(dx*np.cos(t)+dy*np.sin(t));w_=wd*np.sin(np.clip(q,0,1)**.8*np.pi)**.8+.01;m=soft(w_-np.abs(p),2)*(q>0)*(q<1);col=hx(c0)+(hx(c1)-hx(c0))*np.clip(q,0,1)[...,None]**1.6;im=im+(col-im)*m[...,None]
+    im=over(im,hx('#a8505f'),m*np.clip(1-(w_-np.abs(p))/3.2,0,1)*.6);return over(im,hx('#c46f7c'),m*np.exp(-(np.mod(p/(w_+1)*3.5+.5,1)-.5)**2/.012)*.16)
+cx,cy=463,452
+for t,L,w in((-1.35,150,36),(1.35,150,36),(-.98,172,42),(.98,172,42),(-.6,186,44),(.6,186,44),(-.22,194,44),(.22,194,44)):im=petal(im,cx,cy,L,w,t,'#f6e3d8','#dc8291')
+im=over(im,hx('#e3b659'),draw(lambda d,k:d.ellipse([(cx-30)*k,(cy-64)*k,(cx+30)*k,(cy-30)*k],fill=255)))
+for t,L,w in((-1.12,122,38),(1.12,122,38),(-.72,136,42),(.72,136,42),(-.3,128,42),(.32,128,42),(0,112,42)):im=petal(im,cx,cy+6,L,w,t,'#fbeee4','#eaa3ab')
+for t,L,w in((-.2,96,20),(.2,96,20),(0,104,22)):im=petal(im,590,378,L,w,t,'#f0c9c4','#cf6f80')
+g=np.random.default_rng(6);dr=[(g.uniform(20,880),g.uniform(330,880),g.uniform(2,5.5)) for _ in range(60)];im=over(im,hx('#dcebdc'),draw(lambda d,k:[d.ellipse([(x-s)*k,(y-s*.7)*k,(x+s)*k,(y+s*.7)*k],fill=170) for x,y,s in dr if not(300<x<640 and y<500)]));fin(im,'lotus')
+# 9. one light in the snow
+im=grad([(0,'#59708f'),(.45,'#93a5bb'),(.7,'#c3cbd6'),(1,'#dfe2e6')])
+for i,(b,a,c,pk) in enumerate(((330,60,'#8fa1b8',(300,150,170)),(450,50,'#a8b6c7',(690,170,130)))):
+    y=b-np.abs(line(130+i,4,a))*1.5-np.exp(-((np.arange(W)-pk[0])/pk[1])**2)*pk[2];im=ridge(im,y,hx(c),0,420,2,0,0,.95);im=over(im,hx('#e9edf2'),np.clip((Y-y[None])/2,0,1)*np.exp(-(Y-y[None]).clip(0)/46)*np.clip(.45+fbm(16,34,4,132+i)*.5,0,1)*.8)
+im=over(im,hx('#6e8097'),draw(trees(21,26,590,120),1.8)*.55);im=over(im,hx('#d3dae3'),np.exp(-((Y-590)/46)**2)*np.clip(.65+fbm(180,30,4,134)*.3,0,1)*.8)
+sg=640+line(141,3,16)-np.exp(-((X[0]-240)/190)**2)*34;im=over(im,hx('#dde3ea'),soft(Y-sg[None],3));im=over(im,hx('#a9b8cb'),soft(Y-sg[None],3)*np.clip(fbm(200,26,4,142)*.45,0,1)*.55)
+def tall(d,k):
+    for x,y,h,s in((190,672,330,5),(100,694,240,9),(708,684,270,14),(806,706,370,22),(268,668,180,31)):
+        g=np.random.default_rng(s);d.rectangle([(x-h*.018)*k,(y-h*.2)*k,(x+h*.018)*k,y*k],fill=255);N=8
+        for i in range(N):
+            t=i/N;yb=y-h*.1-h*.86*t;yt=yb-h*(.24-.09*t);w=h*.235*(1-t)**.85+h*.022;P=[(x,yt)]
+            for q in np.linspace(1,-1,9):P.append((x+w*q,yb+h*.028*abs(q)**2+(g.uniform(.4,1)*h*.024 if int(round((q+1)*4))%2 else 0)))
+            d.polygon([(a*k,b*k) for a,b in P],fill=255)
+tl=draw(tall);im=over(im,hx('#34465a'),tl*.96);im=over(im,hx('#7e92a8'),tl*np.clip(fbm(9,5,4,143)*.4,0,1)*.6);im=over(im,hx('#eef1f4'),gf(np.clip(tl-np.roll(tl,7,0),0,1),1)*.95);im=over(im,hx('#dfe6ed'),tl*np.clip(fbm(12,4,4,144)*.7-.45,0,1)*.8)
+hut=lambda pts:draw(lambda d,k:d.polygon([(a*k,b*k) for a,b in pts],fill=255),.7)
+im=over(im,hx('#4b4344'),hut(((402,672),(402,598),(556,598),(556,672))));im=over(im,hx('#2f2c33'),hut(((374,604),(420,546),(540,546),(586,604))));im=over(im,hx('#f1f3f5'),hut(((372,598),(420,536),(540,536),(588,598),(560,592),(480,596),(400,592))))
+wn=hut(((452,616),(506,616),(506,652),(452,652)));gl=np.hypot((X-479)/1.25,Y-634);im=over(im,hx('#ffb866'),np.exp(-(gl/62)**1.3)*.55);im=over(im,hx('#ffd58c'),wn);im=over(im,hx('#5b3f33'),draw(lambda d,k:[d.line([(a*k,616*k),(a*k,652*k)],fill=255,width=int(2*k)) for a in(465,479,493)]+[d.line([(452*k,634*k),(506*k,634*k)],fill=255,width=int(2*k))]))
+im=over(im,hx('#f6b46c'),np.exp(-((X-479-(Y-672)*.12)/(34+(Y-672).clip(0)*.4))**2)*np.exp(-(Y-672).clip(0)/70)*(Y>670)*.55)
+fp=[(479+(i/17)**1.5*-170+(6 if i%2 else -6)*(1+i/17),682+(i/17)**1.35*215,2+i*.32) for i in range(18)];im=over(im,hx('#8ea0b6'),draw(lambda d,k:[d.ellipse([(x-s*1.5)*k,(y-s*.8)*k,(x+s*1.5)*k,(y+s*.8)*k],fill=255) for x,y,s in fp],.8)*.9)
+q=np.random.default_rng(33);im=over(im,hx('#fbfbfa'),draw(lambda d,k:[d.ellipse([(x-z)*k,(y-z)*k,(x+z)*k,(y+z)*k],fill=int(130+z*36)) for x,y,z in zip(q.uniform(0,900,360),q.uniform(0,900,360),q.uniform(.8,3.1,360))],.9));fin(im,'snow')

@@ -106,7 +106,7 @@ The desk woman is `zf_099`. `voice/rec3.py` recorded her; `voice/alt.py` made th
 
 - `rewards.js` holds all of it: the notebook's bits of paper (`KEEPS`, `PAPER`), the hotel key, the paintings and the cat. It draws its own objects, so none of it needs the room's light worked out again.
 - Chapters: one thing each, on the dashed outlines in `index.html`. Only the next one is outlined. Lessons 1 to 3's keepsakes leave the desk when chapter 1 is finished.
-- Days practised (`days` plus the dates of `runs`): paintings on days 3, 21 and 45, chosen from three; the cat on 7 (outside), 14 (windowsill) and 30 (stays, gets a name, sleeps on the bed at night and in the rain).
+- Days practised (`days` plus the dates of `runs`): a painting on days 3, 21 and 45. Each picture on the wall has three of its own (`WALL`): by the window, over the records, then over the bed. Once one is open you can swap between its three; the cat on 7 (outside), 14 (windowsill) and 30 (stays, gets a name, sleeps on the bed at night and in the rain).
 - `room/build/cat.py` makes the cat, `room/build/paintings.py` the paintings. `test/rewards.py` checks everything.
 
 ## The room
