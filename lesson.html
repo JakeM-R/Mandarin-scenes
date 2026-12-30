@@ -21,7 +21,7 @@
 @font-face{font-family:'Libre Baskerville';font-style:normal;font-display:swap;src:url(fonts/libre-baskerville-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Libre Baskerville';font-style:italic;font-display:swap;src:url(fonts/libre-baskerville-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:'Noto Serif SC';font-display:swap;src:url(fonts/noto-serif-sc.woff2) format('woff2')}
-:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#111420;--ink:#f4e9e2;--dim:#c6bdc8;--warm:#ffd0a0;--line:rgba(255,214,170,.42);--hair:rgba(244,233,226,.2);--red:#e2483d;--ok:#b6dcb0;--no:#f5ad94;--paper:#f3eadb;--navy:#27305a;--t:0px;--k:.62;--x:0px}
+:root{--gap:0px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#111420;--ink:#f4e9e2;--dim:#c6bdc8;--warm:#ffd0a0;--line:rgba(255,214,170,.42);--hair:rgba(244,233,226,.2);--red:#e2483d;--ok:#b6dcb0;--no:#f5ad94;--paper:#f3eadb;--navy:#27305a;--t:0px;--k:.62;--x:0px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#0b0d16;color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;overflow:hidden}
@@ -30,7 +30,7 @@ button{background:none;border:0;cursor:pointer;padding:0;touch-action:manipulati
 :focus-visible{outline:2px solid var(--warm);outline-offset:3px}
 [hidden]{display:none!important}
 p{margin:0}
-#app{position:relative;max-width:480px;height:100vh;height:100dvh;margin:auto;overflow:hidden;overflow:clip;isolation:isolate;background:var(--bg)}
+#app{position:relative;max-width:480px;height:100vh;height:calc(100dvh + var(--gap));margin:auto;overflow:hidden;overflow:clip;isolation:isolate;background:var(--bg)}
 .zh{font-family:'Noto Serif SC','Songti SC',serif}
 h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
 /* the hall fills the screen; the camera tilts to make room for your words */
@@ -76,7 +76,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 #dots{display:flex;gap:7px;padding:9px 4px 8px}#dots i{width:9px;height:9px;border-radius:50%;background:var(--navy);opacity:.45}#bub.talk #dots i{animation:dt .8s ease-in-out infinite}#dots i:nth-child(2){animation-delay:.12s!important}#dots i:nth-child(3){animation-delay:.24s!important}
 @keyframes dt{50%{transform:translateY(-6px);opacity:1}}
 /* your side: only as tall as what's in it */
-#me{isolation:isolate;position:absolute;left:0;right:0;bottom:0;padding:0 20px max(24px,calc(var(--sb) + 8px));display:grid;gap:14px;justify-items:center;text-align:center}
+#me{isolation:isolate;position:absolute;left:0;right:0;bottom:0;padding:0 20px max(24px,calc(var(--sb) + 8px),calc(var(--gap) + 8px));display:grid;gap:14px;justify-items:center;text-align:center}
 #me>*{animation:up .28s ease-out .16s backwards}@keyframes up{from{opacity:0;transform:translateY(8px)}}
 .note .zh{white-space:nowrap}
 .note{font-size:18px;line-height:1.38;max-width:31ch;text-wrap:balance}
@@ -111,7 +111,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 .big{min-height:54px;border:1px solid var(--line);border-radius:27px;font-size:18px;width:100%}
 .big.go{border-color:var(--warm)}
 /* pages */
-#pg{position:absolute;inset:0;overflow-y:auto;padding:calc(30px + var(--st)) 22px calc(26px + var(--sb));display:flex;flex-direction:column;gap:18px;background:rgba(15,18,29,.9)}
+#pg{position:absolute;inset:0;overflow-y:auto;padding:calc(30px + var(--st)) 22px calc(26px + max(var(--sb),var(--gap)));display:flex;flex-direction:column;gap:18px;background:rgba(15,18,29,.9)}
 #pg .no{align-self:center;color:var(--dim);min-height:44px}#pg details{border-top:1px solid var(--line);padding-top:6px}#pg summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}#pg summary::-webkit-details-marker{display:none}#pg summary::after{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg)}#pg details[open] summary::after{transform:translateY(2px) rotate(225deg)}#pg details .set{margin:8px 0 14px}
 #pg h1{font-size:33px;line-height:1.15}#pg h2{font-size:17px;font-weight:500;margin:6px 0 0}
 #go{display:grid;gap:8px}
@@ -212,7 +212,9 @@ const fit=(force)=>{const W0=app.clientWidth,H=app.clientHeight,h=pg.hidden&&me.
   const want=h?Math.floor(h/24)*24:0;if(force||want<tilt&&tilt-want>56||want>tilt||h<tilt)tilt=want;
   const bh=(W0+150)*1688/780,by=WHO.desk?Math.min(0,H-tilt-((455-WHO.cross)*k-WHO.under)-bh*WHO.back):Math.min(0,Math.max(H-bh,H-tilt-k*455*.44-bh*.525));$('floor').style.transitionDelay=h?'0s':'0s,.45s';$('floor').style.opacity=h?1:0;root('--k',k);root('--t',tilt+'px');root('--by',by+'px');
   const head=tilt-WHO.under+k*455+6;root('--bb',Math.min(head,H-50-sa()-bub.offsetHeight)+'px');const room=Math.max(0,(W0-28-bub.offsetWidth)/2),bx=Math.max(-room,Math.min(room,PX));root('--bx',bx+'px');root('--tx',Math.max(-bub.offsetWidth/2+24,Math.min(bub.offsetWidth/2-24,PX-bx))+'px')};
-addEventListener('resize',()=>fit(1));new ResizeObserver(()=>fit()).observe(me);new ResizeObserver(()=>fit()).observe(bub);
+// A Home Screen app on iPhone is told the screen is shorter than it is by the height of the status bar. Fill that strip, but keep the buttons out of it
+const strip=()=>{const p=innerHeight>innerWidth,f=p?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width),g=f-innerHeight;document.documentElement.style.setProperty('--gap',(navigator.standalone&&g>0&&g<100?g:0)+'px')};strip();
+addEventListener('resize',()=>{strip();fit(1)});new ResizeObserver(()=>fit()).observe(me);new ResizeObserver(()=>fit()).observe(bub);
 const btn=(t,f,c='big')=>{const b=document.createElement('button');b.className=c;b.innerHTML=t;b.onclick=f;return b};
 const wait=f=>new Promise(r=>f(r));
 const clear=()=>{me.innerHTML=''};
