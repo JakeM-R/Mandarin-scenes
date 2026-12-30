@@ -34,7 +34,7 @@ with sync_playwright() as p:
         for i in range(4):g.click(f'#nb [role=tab] >> nth={i}');g.wait_for_timeout(700);w.append(g.evaluate("(e=>e.scrollWidth-e.clientWidth)(document.querySelector('#nb .page:not(.out) .in'))"))
         g.click('#nb [role=tab] >> nth=1');g.wait_for_timeout(700);g.screenshot(path=f'{OUT}/size-{s[0]}.png');check(f'{s} fits',max(w)<=0,w);check(f'{s} tabs 44 px',g.evaluate("Math.min(...[...document.querySelectorAll('#nb [role=tab]')].map(b=>b.offsetHeight))")>=44);c.close()
     # a new person
-    c,g,er=ctx(b,S=dict(name='Ann'),d=1);g.goto(U+'?notebook=1');g.wait_for_selector('#nb.on');g.wait_for_timeout(600);check('empty notebook says so','Nothing here yet' in g.inner_text('#nb .in'));c.close()
+    c,g,er=ctx(b,S=dict(name='Ann'),d=1);g.goto(U+'?notebook=1');g.wait_for_selector('#nb.on');g.wait_for_timeout(600);check('back from practice it opens on Practise, and says it’s empty','Finish Lesson 1 first' in g.inner_text('#nb .in'));c.close()
     # practice rounds, played right and with mistakes
     for err in(0,.35):
         random.seed(3);c,g,er=ctx(b,d=1.5);g.goto(U+'?notebook=1');g.wait_for_selector('#nb.on');g.click('#nb [role=tab] >> nth=1');g.wait_for_timeout(800);g.click('#nb >> text=Practise these');g.wait_for_selector('#go .go');g.wait_for_timeout(500)

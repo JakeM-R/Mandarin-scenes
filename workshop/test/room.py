@@ -72,7 +72,7 @@ with sync_playwright() as p:
     g.evaluate("{const d=JSON.parse(localStorage.scene);d.done.push(5);localStorage.scene=JSON.stringify(d)}"); g.reload(); settle(g); go(g, 'Door'); settle(g); shot(g, '8-lesson-2-open')
     check('finishing Lesson 1 opens Lesson 2 only', g.evaluate(lit)[:4] == [True, True, False, False])
     g.evaluate("{const d=JSON.parse(localStorage.scene);d.finished=['01','02','03'];localStorage.scene=JSON.stringify(d)}"); g.reload(); settle(g); go(g, 'Door'); settle(g, 1500)
-    g.click('#out button >> nth=3'); check('an unlocked lesson that isn’t made says so', 'isn’t made yet' in g.inner_text('#say'))
+    g.click('#out button >> nth=6'); check('a locked lesson says so', 'is locked' in g.inner_text('#say'))
     g.click('#out button >> nth=0'); g.wait_for_selector('#go .go'); check('offline: plane opens the lesson page', 'lesson.html?l=01' in g.url and 'lesson 1 of 24' in g.inner_text('#pg'), g.url)
     g.go_back(); settle(g); check('offline: back to the room', g.is_visible('#c') and g.evaluate("getComputedStyle(document.getElementById('fade')).opacity") == '0')
     check('no errors', not g.er, g.er); c.close()

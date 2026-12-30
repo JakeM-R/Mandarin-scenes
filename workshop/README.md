@@ -93,12 +93,21 @@ Same files and rules as Li Ming. In the player's CSS pixels:
 
 The desk woman is `zf_099`. `voice/rec3.py` recorded her; `voice/alt.py` made the better take of 没关系. Clips ending `-f` are 1.55 times normal speed, on purpose.
 
-## Lessons 4 to 6: voices, places and catches
+## Lessons 4 to 6 in the player
 
-- Driver `zm_053`, Wang Lan `zf_083`, hotel owner `zf_019`. The lines are in `lessons-4-6-lines.json`. A few unclear ones were re-made, some from two halves.
-- `places` and `at`: `travel()` in `lesson.html` changes place, with a ride when it leaves `rank`. The ride is only passing lights for now; a drawn cutscene can replace what's inside `#veil`.
-- `behind: 1` hides the person and darkens the picture until the next turn.
-- `test/catches.py` tests the wrong hotel, the room number and the shut door. Until the pictures are in, run the tests in a copy with stand-ins for `bg5.jpg`, `front5.png`, `bg6.jpg`, `front6.png`, `ho-*.png` and `wl-*.png`.
+- **Voices:** driver `zm_053`, hotel owner `zf_019`, Wang Lan `zf_083`. The lines are in `lessons-4-6-lines.json`. A few unclear ones were re-made, some from two halves.
+- **Places:** `places`, `at` and `spots` in the lesson file; `travel()` in `lesson.html` changes place. `spots` holds where the picture starts and settles, his light, and the taxi.
+- **The rides:** `ride4.js` is the cutscene's drawing code as one function, with a gradient lamp post because Safari has no canvas blur. The sound is one mixed track per route (`a/cs-hello.mp3`, `cs-back`, `cs-china`) and `cs-pull-*` for the pulling up alone. The separate sounds are in `cutscene/`. A route plays in full once per visit, then only pulls up. After it's been seen once ever, a tap skips it (`rides` in the saved data).
+- **The taxi drives off** at the end of the final conversation, or when you don't notice the wrong hotel (`away()`).
+- **The shut door:** `who.shut` is the picture, shown while `behind` turns run. `who.head` is the space above a smaller person's head, so the bubble sits lower. `who.fade` softens the bottom edge of someone with nothing in front of them.
+- `test/catches.py` tests the wrong hotel, the room number, the shut door and the owner's greeting.
+
+## Rewards
+
+- `rewards.js` holds all of it: the notebook's bits of paper (`KEEPS`, `PAPER`), the hotel key, the paintings and the cat. It draws its own objects, so none of it needs the room's light worked out again.
+- Chapters: one thing each, on the dashed outlines in `index.html`. Only the next one is outlined. Lessons 1 to 3's keepsakes leave the desk when chapter 1 is finished.
+- Days practised (`days` plus the dates of `runs`): paintings on days 3, 21 and 45, chosen from three; the cat on 7 (outside), 14 (windowsill) and 30 (stays, gets a name, sleeps on the bed at night and in the rain).
+- `room/build/cat.py` makes the cat, `room/build/paintings.py` the paintings. `test/rewards.py` checks everything.
 
 ## The room
 
