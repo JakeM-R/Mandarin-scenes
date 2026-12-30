@@ -64,7 +64,7 @@ with sync_playwright() as p:
     g.reload(); settle(g); shot(g, '5-offline')
     check('offline: room opens', g.evaluate('!!window.THREE') and not g.is_visible('#wait'))
     check('offline: fonts load', g.evaluate("['Outfit','Libre Baskerville','WenKai'].every(f=>[...document.fonts].some(x=>x.family.replace(/\"/g,'')==f&&x.status=='loaded'))"))
-    go(g, 'Notebook'); settle(g); shot(g, '6-notebook'); g.click('#nb [role=tab] >> nth=3'); g.wait_for_timeout(900); g.click('#nb >> text=Pinyin')
+    go(g, 'Notebook'); settle(g); shot(g, '6-notebook'); g.click('#nb [role=tab] >> nth=4'); g.wait_for_timeout(900); g.click('#nb >> text=Pinyin')
     want = {**keep, 'words': 'Pinyin'}; check('leaves other saved data alone', data(g) == want, data(g))
     g.click('#nb .shut'); g.wait_for_timeout(900); go(g, 'Door'); settle(g); shot(g, '7-door-dusk')
     check('Lesson 2 locked until Lesson 1 is finished', g.evaluate(lit)[:3] == [True, False, False])

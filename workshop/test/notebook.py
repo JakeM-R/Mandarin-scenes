@@ -23,7 +23,7 @@ with sync_playwright() as p:
     check('progress names you',g.inner_text('#nb h2').startswith('Jake'));t=g.inner_text('#nb .in');check('faster is shown','6.4 seconds to answer at first, 3.7 now' in t,t);g.screenshot(path=OUT+'/1-progress.png')
     tab(1);t=g.inner_text('#nb .in');first=g.inner_text('#nb .w >> nth=0');check('a missed word comes first','missed last time' in first,first);check('eight words at most',g.locator('#nb .w').count()==8);g.screenshot(path=OUT+'/2-practise.png')
     tab(2);check('every word is there',g.locator('#nb .w').count()==30,g.locator('#nb .w').count());g.screenshot(path=OUT+'/3-words.png')
-    tab(3);g.screenshot(path=OUT+'/4-setup.png');g.click('#nb >> text=Characters');g.wait_for_timeout(300);check('writing setting saved',g.evaluate("JSON.parse(localStorage.scene).words")=='Characters');check('nothing else lost',g.evaluate("JSON.parse(localStorage.scene).room.time")=='Night')
+    tab(4);g.screenshot(path=OUT+'/4-setup.png');g.click('#nb >> text=Characters');g.wait_for_timeout(300);check('writing setting saved',g.evaluate("JSON.parse(localStorage.scene).words")=='Characters');check('nothing else lost',g.evaluate("JSON.parse(localStorage.scene).room.time")=='Night')
     with g.expect_download() as dl:g.click('#nb [data-do=copy]')
     f=OUT+'/copy.json';dl.value.save_as(f);check('the copy holds everything',json.load(open(f))['data']['w']['你好']['n']==5)
     g.evaluate("localStorage.scene='{\"name\":\"Someone\"}'");ch=[];g.on('filechooser',lambda c:ch.append(c));g.click('#nb [data-do=load]');g.wait_for_timeout(500);ch[0].set_files(f);g.click('#nb >> text=Yes, replace it');g.wait_for_timeout(1500);check('and comes back',g.evaluate("JSON.parse(localStorage.scene).name")=='Jake')
