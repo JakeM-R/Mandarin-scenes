@@ -54,7 +54,7 @@ const bridge=(t,back)=>{const e=P['cs-bridge.jpg'],z=(1688/1376)*(1.02+.012*t),u
   for(let y=975;y<1376;y+=3){const k=Math.min(1,(y-975)/60),a=(Math.sin(y*.19+t*2.3)+.6*Math.sin(y*.47-t*3.1))*k*2.4;x.drawImage(e,0,y,768,3,a-3,y,774,3.4)}
   const glow=(X,Y,r,c,a)=>{const q=x.createRadialGradient(X,Y,0,X,Y,r);q.addColorStop(0,`rgba(${c},${a})`);q.addColorStop(1,`rgba(${c},0)`);x.fillStyle=q;x.fillRect(X-r,Y-r,2*r,2*r)};
   // the taxi goes behind the tower and the rail
-  x.save();x.beginPath();if(back)x.rect(0,0,768,865);else{x.rect(0,0,371,865);x.rect(397,0,400,865)}x.clip();const s=.17;if(back){x.translate(tx,0);x.scale(-1,1);x.translate(-tx,0)}
+  x.save();x.beginPath();x.rect(0,0,371,865);x.rect(397,0,400,865);x.clip();const s=.17;if(back){x.translate(tx,0);x.scale(-1,1);x.translate(-tx,0)}
   const q=x.createLinearGradient(tx-26,0,tx-8,0);q.addColorStop(0,'rgba(255,226,160,0)');q.addColorStop(1,'rgba(255,226,160,.5)');x.fillStyle=q;x.beginPath();x.moveTo(tx-8,861);x.lineTo(tx-27,858.5);x.lineTo(tx-27,865);x.closePath();x.fill();
   x.drawImage(cab,tx-75*s,866-72*s,150*s,80*s);x.globalCompositeOperation='lighter';glow(tx+.5,857,6,'255,214,130',.5);glow(tx-9,862,5.5,'255,232,180',.8);glow(tx+9,862,4.5,'255,70,50',.6);x.restore();
   x.globalCompositeOperation='lighter';for(let i=0;i<32;i++){const Y=1000+i*3.6,X=tx+Math.sin(i*.9+t*4)*2.2;x.save();x.translate(X,Y);x.scale(1,.75);glow(0,0,7,'255,205,130',.13*(1-i/32));x.restore()}
@@ -73,7 +73,7 @@ const ROUTES={hello:['bridge','hello'],back:['bridge','window','china'],china:['
 const long=r=>ROUTES[r].reduce((a,k)=>a+LONG[k],0);window.long=long;
 window.frame=(t,r)=>{let k,q=t,L;for(k of ROUTES[r]){L=LONG[k];if(q<L)break;q-=L}q=Math.min(q,L);let f=0;x.setTransform(1,0,0,1,0,0);
   if(k=='bridge'){bridge(q,r=='back');f=Math.max(1-q/.6,(q-(L-.35))/.35)}
-  else if(k=='window'){if(r=='back')x.setTransform(-1,0,0,1,W,0);draw(q);x.setTransform(1,0,0,1,0,0);f=Math.max(1-q/.35,(q-(L-.4))/.4)}      // mirrored after the bridge, so the taxi keeps heading the same way
+  else if(k=='window'){draw(q);f=Math.max(1-q/.35,(q-(L-.4))/.4)}
   else{pull(q,k=='hello'?'c':'b');f=1-q/.45}
   if(f>0){x.fillStyle=`rgba(5,7,14,${Math.min(1,f)})`;x.fillRect(0,0,W,H)}};
 window.all=all;
