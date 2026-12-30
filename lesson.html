@@ -21,7 +21,7 @@
 @font-face{font-family:'Libre Baskerville';font-style:normal;font-display:swap;src:url(fonts/libre-baskerville-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Libre Baskerville';font-style:italic;font-display:swap;src:url(fonts/libre-baskerville-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:'Noto Serif SC';font-display:swap;src:url(fonts/noto-serif-sc.woff2) format('woff2')}
-:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#111420;--ink:#f4e9e2;--dim:#c6bdc8;--warm:#ffd0a0;--line:rgba(255,214,170,.42);--hair:rgba(244,233,226,.2);--red:#e2483d;--ok:#b6dcb0;--no:#f5ad94;--paper:#f3eadb;--navy:#27305a;--t:0px;--k:.62;--x:0px}
+:root{--gap:0px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#111420;--ink:#f4e9e2;--dim:#c6bdc8;--warm:#ffd0a0;--line:rgba(255,214,170,.42);--hair:rgba(244,233,226,.2);--red:#e2483d;--ok:#b6dcb0;--no:#f5ad94;--paper:#f3eadb;--navy:#27305a;--t:0px;--k:.62;--x:0px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#0b0d16;color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;overflow:hidden}
@@ -30,7 +30,7 @@ button{background:none;border:0;cursor:pointer;padding:0;touch-action:manipulati
 :focus-visible{outline:2px solid var(--warm);outline-offset:3px}
 [hidden]{display:none!important}
 p{margin:0}
-#app{position:relative;max-width:480px;height:100vh;height:100dvh;margin:auto;overflow:hidden;overflow:clip;isolation:isolate;background:var(--bg)}
+#app{position:relative;max-width:480px;height:100vh;height:calc(100dvh + var(--gap));margin:auto;overflow:hidden;overflow:clip;isolation:isolate;background:var(--bg)}
 .zh{font-family:'Noto Serif SC','Songti SC',serif}
 h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
 /* the hall fills the screen; the camera tilts to make room for your words */
@@ -58,6 +58,8 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 #top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:6px;padding:calc(4px + var(--st)) 8px 0 20px}
 #segs{flex:1;display:flex;gap:5px}#segs i{flex:1;height:3px;border-radius:2px;background:rgba(244,233,226,.32);overflow:hidden}#segs b{display:block;height:100%;width:0;background:var(--ink);transition:width .5s}
 #leave{width:44px;height:44px;display:grid;place-items:center}
+/* two hotels on a phone. The finger is on 这个 */
+#ph{position:absolute;left:50%;bottom:calc(var(--t) + 10px);z-index:1;display:flex;gap:7px;padding:8px 8px 13px;border-radius:14px;background:#12141f;border:1.5px solid #4a4d63;box-shadow:0 6px 22px rgba(5,7,16,.55);transform:translate(-50%,0);transition:opacity .35s,transform .35s,bottom .7s cubic-bezier(.3,0,.2,1);pointer-events:none}#ph.gone{opacity:0;transform:translate(-50%,24px)}#ph i{position:relative;display:block;width:78px;height:96px;border-radius:7px;background-repeat:no-repeat;opacity:.62}#ph i.at{opacity:1;box-shadow:0 0 0 2.5px var(--warm)}#ph i.at::after{content:'';position:absolute;left:50%;top:74%;width:21px;height:62px;margin-left:-10px;border-radius:11px 11px 4px 4px;background:linear-gradient(90deg,#b77a55,#dca67c 45%,#b06f4c);border:1.5px solid #3a2420}#ph.mine i.at::after{display:none}
 /* a taxi ride at night: lights going by. Also the dark between two places */
 #veil{position:absolute;inset:0;background:#0d1020;opacity:0;transition:opacity .5s;pointer-events:none;overflow:hidden}#veil.on{opacity:1}#veil i{position:absolute;border-radius:50%;filter:blur(5px);animation:by linear infinite}@keyframes by{from{transform:translateX(110vw) scale(.7)}to{transform:translateX(-90vw) scale(1.5)}}
 #app.shut #li,#app.shut #desk{visibility:hidden}#app.shut #bg{filter:brightness(.42)}#bg{transition:filter .8s}
@@ -79,7 +81,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 #dots{display:flex;gap:7px;padding:9px 4px 8px}#dots i{width:9px;height:9px;border-radius:50%;background:var(--navy);opacity:.45}#bub.talk #dots i{animation:dt .8s ease-in-out infinite}#dots i:nth-child(2){animation-delay:.12s!important}#dots i:nth-child(3){animation-delay:.24s!important}
 @keyframes dt{50%{transform:translateY(-6px);opacity:1}}
 /* your side: only as tall as what's in it */
-#me{isolation:isolate;position:absolute;left:0;right:0;bottom:0;padding:0 20px max(24px,calc(var(--sb) + 8px));display:grid;gap:14px;justify-items:center;text-align:center}
+#me{isolation:isolate;position:absolute;left:0;right:0;bottom:0;padding:0 20px max(24px,calc(var(--sb) + 8px),calc(var(--gap) + 8px));display:grid;gap:14px;justify-items:center;text-align:center}
 #me>*{animation:up .28s ease-out .16s backwards}@keyframes up{from{opacity:0;transform:translateY(8px)}}
 .note .zh{white-space:nowrap}
 .note{font-size:18px;line-height:1.38;max-width:31ch;text-wrap:balance}
@@ -114,7 +116,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 .big{min-height:54px;border:1px solid var(--line);border-radius:27px;font-size:18px;width:100%}
 .big.go{border-color:var(--warm)}
 /* pages */
-#pg{position:absolute;inset:0;overflow-y:auto;padding:calc(30px + var(--st)) 22px calc(26px + var(--sb));display:flex;flex-direction:column;gap:18px;background:rgba(15,18,29,.9)}
+#pg{position:absolute;inset:0;overflow-y:auto;padding:calc(30px + var(--st)) 22px calc(26px + max(var(--sb),var(--gap)));display:flex;flex-direction:column;gap:18px;background:rgba(15,18,29,.9)}
 #pg .no{align-self:center;color:var(--dim);min-height:44px}#pg details{border-top:1px solid var(--line);padding-top:6px}#pg summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}#pg summary::-webkit-details-marker{display:none}#pg summary::after{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg)}#pg details[open] summary::after{transform:translateY(2px) rotate(225deg)}#pg details .set{margin:8px 0 14px}
 #pg h1{font-size:33px;line-height:1.15}#pg h2{font-size:17px;font-weight:500;margin:6px 0 0}
 #go{display:grid;gap:8px}
@@ -139,6 +141,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 <div id="app">
 <div id="cam"><div id="pan"><img id="bg" alt=""><div id="sky"></div><img id="frm" alt="" hidden><div id="hall"></div></div><div id="dusk"></div>
 <div id="li" class="off" data-p><div id="br"><img src="a/body.png" alt="Li Ming, in a navy jacket and red scarf" style="left:0;top:0;width:390px;height:455px"><img class="e" id="e1" src="a/eyes1.png" alt=""><img class="e" id="e4" src="a/eyes4.png" alt=""><img class="e" id="e5" src="a/eyes5.png" alt=""><img class="m" id="m2" src="a/mouth2.png" alt=""><img class="m" id="m3" src="a/mouth3.png" alt=""><img class="m" id="m4" src="a/mouth4.png" alt=""><img class="m" id="m5" src="a/mouth5.png" alt=""></div></div><div id="desk" hidden><img alt=""></div><div id="floor"></div><div id="veil"></div></div>
+<div id="ph" class="gone" aria-hidden="true"></div>
 <div id="ttl"></div>
 <button id="bub" class="gone"></button>
 <div id="me"></div>
@@ -218,12 +221,16 @@ const fit=(force)=>{const W0=app.clientWidth,H=app.clientHeight,h=pg.hidden&&me.
   const want=h?Math.floor(h/24)*24:0;if(force||want<tilt&&tilt-want>56||want>tilt||h<tilt)tilt=want;
   const bh=(W0+150)*1688/780,by=WHO.back?Math.min(0,H-tilt-((455-WHO.cross)*k-WHO.under)-bh*WHO.back):Math.min(0,Math.max(H-bh,H-tilt-k*455*.44-bh*.525));$('floor').style.transitionDelay=h?'0s':'0s,.45s';$('floor').style.opacity=h?1:0;root('--k',k);root('--t',tilt+'px');root('--by',by+'px');
   const head=tilt-WHO.under+k*455+6;root('--bb',Math.min(head,H-50-sa()-bub.offsetHeight)+'px');const room=Math.max(0,(W0-28-bub.offsetWidth)/2),bx=Math.max(-room,Math.min(room,PX));root('--bx',bx+'px');root('--tx',Math.max(-bub.offsetWidth/2+24,Math.min(bub.offsetWidth/2-24,PX-bx))+'px')};
-addEventListener('resize',()=>fit(1));new ResizeObserver(()=>fit()).observe(me);new ResizeObserver(()=>fit()).observe(bub);
+// A Home Screen app on iPhone is told the screen is shorter than it is by the height of the status bar. Fill that strip, but keep the buttons out of it
+const fill=()=>{const p=innerHeight>innerWidth,f=p?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width),g=f-innerHeight;document.documentElement.style.setProperty('--gap',(navigator.standalone&&g>0&&g<100?g:0)+'px')};fill();
+addEventListener('resize',()=>{fill();fit(1)});
+// the first picture is the one he's pointing at
+const phone=list=>{const e=$('ph'),on=list&&RAW.pics&&!PR;e.classList.toggle('gone',!on);if(!on)return;e.classList.toggle('mine',list.length<2);e.innerHTML=list.map((n,i)=>{const[f,x,y,w]=RAW.pics[n],z=78/w;return`<i${i?'':' class="at"'} style="background-image:url(a/${f});background-size:${780*z}px ${1688*z}px;background-position:${-x*z}px ${-y*z}px"></i>`}).join('')};new ResizeObserver(()=>fit()).observe(me);new ResizeObserver(()=>fit()).observe(bub);
 const btn=(t,f,c='big')=>{const b=document.createElement('button');b.className=c;b.innerHTML=t;b.onclick=f;return b};
 const wait=f=>new Promise(r=>f(r));
 const clear=()=>{me.innerHTML=''};
 const page=h=>{clear();bub.className='gone';$('top').hidden=true;pg.hidden=false;pg.innerHTML=h;pg.scrollTop=0;fit(1)};
-const stop=()=>{run++;hush();mood('wait')};
+const stop=()=>{run++;phone();hush();mood('wait')};
 const move=async(x,enter)=>{const l=$('li'),id=run;if(enter){l.style.transition='none';l.classList.add('off');l.offsetWidth;l.style.transition=''}l.classList.add('walk');l.classList.remove('off');PX=x;root('--x',x+'px');fit();await sleep(enter?1750:1300,id);l.classList.remove('walk')};
 $('leave').onclick=()=>{stop();home()};
 // ---------- the hall is busy: travellers on the floor, traffic in the sky (u is one pixel of the background)
@@ -297,7 +304,7 @@ const nudge=(n,why,good,tiles)=>{if(L.alone&&n>1)n--;const g=norm(good),f=tiles.
 const words=t=>cutup(t).map(x=>x.z);
 const mark=(a,ok,goods)=>{const said=words(a.k);if(ok){if(a.help)PROGRESS.seen(S,WL,said);else PROGRESS.test(S,WL,said,[],a.ms)}else{const g=goods.map(x=>words(norm(x))).map(x=>[x,x.filter(z=>!said.includes(z))]).sort((p,q)=>p[1].length-q[1].length)[0];PROGRESS.test(S,WL,[],g[1])}save()};
 // ---------- the taught beats
-async function step(q){
+async function step(q){phone(q.show);
   const id=run;clear();q={...q};
   if(q.k=='ear'){q.r=mix(q.r);note(zhed(q.n));const pips=el(`<div class="pips">${q.r.map(()=>'<i></i>').join('')}</div>`,me),pair=el('<div class="pair"></div>',me);let pick;const b=q.o.map((t,i)=>btn(esc(t),()=>pick&&pick(i),''));pair.append(...b);hideBub();await sleep(500);
     for(let n=0;n<q.r.length;n++){const [c,a]=q.r[n];for(;;){const got=wait(r=>pick=r);speak(c,{hide:1}).catch(()=>{});const x=await got;pick=null;guard(id);quiet();b.forEach(e=>e.className='');
@@ -315,7 +322,7 @@ async function step(q){
   if(q.k=='fill'){if(!q.pre){const g=btn('I’ve said it',()=>{},'go');me.append(g);const lean=setTimeout(()=>{if(id===run&&!playing&&g.isConnected)mood('lean')},7000);await wait(r=>g.onclick=r);clearTimeout(lean);guard(id);quiet();mood('wait');g.remove()}m=await fill(q);guard(id);l=q.ok;PROGRESS.seen(S,WL,l);if(q.after){me.querySelector('.tiles').remove();note(zhed(q.after));if(q.model)speak(q.model,{tone:1}).catch(()=>{});await say1(l,{el:m,q:ASK.test(l.join(''))})}}
   guard(id);quiet();if(q.k!='fill'){PROGRESS.seen(S,WL,l);save()}await right(q,m,EN2(l));return true}
 // the first thing you see: where you are, and who that is
-const travel=async(to,o={})=>{if(!L.places||!to||to=='stay'||to==place)return;const drive=to!='rank'&&(place=='rank'||o.drive),shown=!$('li').classList.contains('off');clear();hideBub();mood('wait');if(shown){$('li').classList.add('walk','off');await sleep(1100);$('li').classList.remove('walk')}
+const travel=async(to,o={})=>{if(!L.places||!to||to=='stay'||to==place)return;phone();const drive=to!='rank'&&(place=='rank'||o.drive),shown=!$('li').classList.contains('off');clear();hideBub();mood('wait');if(shown){$('li').classList.add('walk','off');await sleep(1100);$('li').classList.remove('walk')}
   const V=$('veil'),far=place=='rank';V.innerHTML=drive?Array.from({length:22},(_,i)=>{const z=10+Math.random()*46;return`<i style="width:${z}px;height:${z}px;top:${12+Math.random()*62}%;background:${['#ffc98a','#ff8a5e','#ffe6bd','#8fb4d8','#e9605a'][i%5]};opacity:${.25+Math.random()*.5};animation-duration:${1.5+Math.random()*2.6}s;animation-delay:-${Math.random()*4}s"></i>`}).join(''):'';
   V.classList.add('on');await sleep(550);show(to);if(drive){play('ride');await beat(far?3400:2400);hush()}else{root('--px','0px');await sleep(250)}
   const pan=$('pan');if(to!='rank'&&drive){pan.style.transition='none';root('--px','75px');pan.offsetWidth;pan.style.transition=''}V.classList.remove('on');await sleep(drive?1300:500);V.innerHTML='';
@@ -347,7 +354,7 @@ async function meet(P){
   S.runs.push({v:3,l:ID,at:new Date().toISOString(),kind:'meet',first:log.filter(x=>x.ok).length,of:log.length,turns:log.map(({id,ok,ms,help,tries})=>({id,ok,ms,help,tries}))});if(S.runs.length>200)S.runs.shift();if(!Q.done.includes(mp))Q.done.push(mp);Q.at=0;if(!S.finished.includes(ID))S.finished.push(ID);save();results(log,w)}
 async function turn(t,w,log){
   const id=run;if(t.alt&&w.sure&&!w.wang)t={...t,...t.alt,ask:[['q'+S.call.slice(1)]]};let vk=t.v?(t.pick&&t.v[S[t.pick]]?S[t.pick]:t.wrong&&w.wang?t.wrong:rnd(Object.keys(t.v).filter(k=>k!=t.wrong&&!t.v[k].later))):null,v=vk&&t.v[vk],cur=rnd((v||t).ask),miss=0,why='';const rec={part:t.part,id:t.id,help:0,ms:null,ok:null,tries:0,ask:cur,good:(v||t).good[0]};log.push(rec);
-  if(t.keep){S[t.keep]=vk;save()}clear();hideBub();if(!t.behind&&app.classList.contains('shut')){app.classList.remove('shut');await sleep(1000)}if(L.places)await travel(v&&v.at||t.at);if(t.noise){mood('lean');note('A plane goes over.');jet(SKY.low);await play('noise');guard(id);clear()}
+  if(t.keep){S[t.keep]=vk;save()}phone(v&&v.show||t.show);clear();hideBub();if(!t.behind&&app.classList.contains('shut')){app.classList.remove('shut');await sleep(1000)}if(L.places)await travel(v&&v.at||t.at);if(t.noise){mood('lean');note('A plane goes over.');jet(SKY.low);await play('noise');guard(id);clear()}
   await sleep(250);if(cur.length)await speak(cur[0],{hide:1,once:t.once,m:t.noise?'lean':'wait'});
   for(;;){const good=window.__G=(v||t).good;clear();note(miss?why:esc(t.task),miss?'no':'');const a=await free({tiles:(v&&v.tiles)||t.tiles,peek:cur.length&&!t.once&&!L.alone});guard(id);
     const r=look(t,vk,a.k),en=EN2(a.l);if(!rec.tries||r.ok&&miss==0)mark(a,!!r.ok,(v||t).good);rec.tries++;rec.help+=a.help;rec.ms??=a.ms;if(rec.ok==null){rec.ok=r.ok?1:0;rec.you=nice(a.k)}

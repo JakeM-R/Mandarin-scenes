@@ -5,6 +5,8 @@
 // The joke it runs on: you say 你好 and he hears 你好饭店, the Hello Hotel. Your hotel is 中国饭店, the China Hotel.
 // Clips have no mouth movements ("m") until they're recorded. Clips ending -f are far too fast, on purpose. Clips ending -s are slow.
 (window.LESSONS = window.LESSONS || {})['04'] = {
+  // Small photos for the phone he shows you: file, then left, top and width of the crop, on a 780 x 1688 picture
+  pics: { china: ['bg4b.jpg', 0, 420, 255], hello: ['bg4c.jpg', 0, 330, 290] },
   words: [['去', 'qù', 'to go', 1], ['饭店', 'fàndiàn', 'hotel, restaurant', 1], ['这', 'zhè', 'this', 1], ['这个', 'zhège', 'this one', 1], ['那个', 'nàge', 'that one', 1], ['再见', 'zàijiàn', 'goodbye', 1], ['您', 'nín', 'you, politely'], ['哪儿', 'nǎr', 'where'], ['到', 'dào', 'to arrive'], ['了', 'le', 'shows something has happened'], ['不客气', 'bú kèqi', 'you’re welcome']],
   id: '04', title: 'The taxi',
   can: 'Tell a taxi driver where you’re going, put him right when he picks the wrong place, check you’ve arrived, and say goodbye.',
@@ -25,9 +27,9 @@
       { k: 'fill', c: 't-helloq', hide: 1, m: 'puzzled', n: 'Say no, and tell him again.', ok: ['不是', '我', '去', '中国', '饭店'], tiles: ['去', '中国', '你好', '不是', '饭店', '我'], then: 't-okcn' },
       { k: 'ear', n: 'Which hotel does he mean?', o: ['China Hotel', 'Hello Hotel'], r: [['t-helloq', 1], ['t-cnq', 0], ['t-cngo', 0], ['t-hellogo', 1]] } ] },
     { t: 'This one, that one', at: 'rank', beats: [
-      { k: 'swap', c: 't-thisq-s', g: ['is', 'this one', '?'], n: 'He’s showing you two hotels on his phone, and pointing at the wrong one. Tap 这个 to make it that one.', line: ['是', '这个'], to: { 1: '那个' }, say: 'It’s that one. Tell him.', then: 't-okthat' },
-      { k: 'fill', c: 't-thisq', hide: 1, n: 'Wrong again. Say it’s not this one, it’s that one.', ok: ['不是', '这个', '是', '那个'], tiles: ['那个', '是', '去', '不是', '这个'], then: 't-okthat' },
-      { k: 'swap', n: 'If he can’t catch the name, hold up your own phone. Tap 中国 to say this hotel.', line: ['我', '去', '中国', '饭店'], to: { 2: '这个' }, say: 'I’m going to this hotel. Tell him.', then: 't-okcn', tn: 'This works for anywhere you can show him.' },
+      { k: 'swap', show: ['hello', 'china'], c: 't-thisq-s', g: ['is', 'this one', '?'], n: 'He’s showing you two hotels on his phone, and pointing at the wrong one. Tap 这个 to make it that one.', line: ['是', '这个'], to: { 1: '那个' }, say: 'It’s that one. Tell him.', then: 't-okthat' },
+      { k: 'fill', show: ['hello', 'china'], c: 't-thisq', hide: 1, n: 'Wrong again. Say it’s not this one, it’s that one.', ok: ['不是', '这个', '是', '那个'], tiles: ['那个', '是', '去', '不是', '这个'], then: 't-okthat' },
+      { k: 'swap', show: ['china'], n: 'If he can’t catch the name, hold up your own phone. Tap 中国 to say this hotel.', line: ['我', '去', '中国', '饭店'], to: { 2: '这个' }, say: 'I’m going to this hotel. Tell him.', then: 't-okcn', tn: 'This works for anywhere you can show him.' },
       { k: 'tap', n: 'He talks fast, so he may drive fast. 慢一点儿 slowed down her words in Lesson 3. It works on taxis too.', line: ['请', '慢', '一点儿'], then: 't-okok' },
       { k: 'ear', n: 'This one or that one?', o: ['This one', 'That one'], r: [['t-thisq', 0], ['t-thatq', 1], ['t-okthat', 1], ['t-okthis', 0]] } ] },
     { t: 'Are we there?', at: 'right', beats: [
@@ -40,7 +42,7 @@
       { k: 'ear', n: 'What must you have said to him?', o: ['Thank you', 'Sorry'], r: [['t-welcome', 0], ['t-nop', 1], ['t-welcome', 0], ['t-nop', 1]] } ] },
     { t: 'From memory', at: 'right', again: 1, beats: [
       { k: 'free', n: 'Tell him you’re going to the China Hotel.', ok: ['我去中国饭店', '去中国饭店', '请去中国饭店'], tiles: ['中国', '去', '请', '是', '饭店', '我'], then: 't-okcn' },
-      { k: 'free', n: 'Tell him it’s not this one, it’s that one.', ok: ['不是这个是那个', '是那个不是这个'], tiles: ['是', '那个', '去', '这个', '不是', '我'], then: 't-okthat' },
+      { k: 'free', show: ['hello', 'china'], n: 'Tell him it’s not this one, it’s that one.', ok: ['不是这个是那个', '是那个不是这个'], tiles: ['是', '那个', '去', '这个', '不是', '我'], then: 't-okthat' },
       { k: 'free', n: 'Ask him if this is the hotel.', ok: ['这是饭店吗', '这个是饭店吗', '是这个饭店吗', '是饭店吗'], tiles: ['饭店', '这个', '吗', '是', '去', '这'], then: 't-yeshere' },
       { k: 'free', n: 'You missed that. Ask him to say it again.', ok: ['请再说一遍', '再说一遍'], tiles: ['说', '慢', '一遍', '请', '再', '去'], then: 't-where-s' },
       { k: 'free', n: 'Tell him you speak a little Chinese.', ok: ['我会说一点儿中文', '我会说一点儿', '会说一点儿', '会说一点儿中文', '我会一点儿中文', '会一点儿中文', '我会一点儿', '会一点儿'], tiles: ['中文', '会', '一点儿', '我', '说', '是'] },
@@ -73,8 +75,8 @@
 
     // skipped if he already thinks you want the Hello Hotel (knows + the id 'find')
     { id: 'find', part: 1, at: 'rank', task: 'He shows you two hotels on his phone. Tell him which one.', v: {
-        that: { ask: [['t-pair-that']], good: ['我去那个。', '不是这个，是那个。', '那个饭店。'] },
-        this: { ask: [['t-pair-this']], good: ['我去这个。', '不是那个，是这个。', '这个饭店。'] } },
+        that: { show: ['hello', 'china'], ask: [['t-pair-that']], good: ['我去那个。', '不是这个，是那个。', '那个饭店。'] },
+        this: { show: ['china', 'hello'], ask: [['t-pair-this']], good: ['我去这个。', '不是那个，是这个。', '这个饭店。'] } },
       tiles: ['我', '去', '这个', '那个', '不是', '是', '中国', '饭店'],
       r: { '那个|是那个|去那个|我去那个|那个饭店|是那个饭店|去那个饭店|我去那个饭店|不是这个|不是这个是那个|不是这个去那个|不是这个我去那个|不是这个饭店|不是这个是那个饭店|是那个不是这个': { v: { that: { ok: 1, say: ['t-okthat'] }, this: { say: ['t-okthat'], wang: 1, next: 1, mood: 'happy' } } },
         '这个|是这个|去这个|我去这个|这个饭店|是这个饭店|去这个饭店|我去这个饭店|不是那个|不是那个是这个|不是那个去这个|不是那个我去这个|不是那个饭店|不是那个是这个饭店|是这个不是那个': { v: { this: { ok: 1, say: ['t-okthis'] }, that: { say: ['t-okthis'], wang: 1, next: 1, mood: 'happy' } } },
