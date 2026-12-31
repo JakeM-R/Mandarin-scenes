@@ -13,6 +13,7 @@ for f in (R/'a').glob('*.mp3'):
 miss=[s for s in snd if not (R/f'a/{s}.mp3').exists()];print('sounds',len(snd),'missing',miss)
 pics=set(re.findall(r"[\w-]+\.(?:png|jpg|webp)",code))|{x+'.png' for x in re.findall(r"'((?:i\d+)-[a-z0-9]+)'",code)}
 for b in {'','lm-',*re.findall(r"img: '([a-z]+-)'",code)}:pics|={f'{b}{x}.png' for x in('body','eyes1','eyes4','eyes5','mouth2','mouth3','mouth4','mouth5')}
+pics|={f'life{int(l)}.webp' for l in L}|({'w-coat.png','w-pack.png'} if '07' in L else set())|({'w-case.png'} if '05' in L else set())      # what moves in the background: life.js
 for p in pics:
     if (R/'a'/p).exists():put('a/'+p)
 for f in sorted(set(re.findall(r'src="?([\w/]+\.js)',page))|{p.name for p in R.glob('lesson??.js')}|{'countries.js','course.js','progress.js','rewards.js','notebook.js'}):
