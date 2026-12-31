@@ -41,7 +41,7 @@
     bg: 'bg12.jpg', bgAlt: 'A busy restaurant in the evening, lit by red lanterns', dusk: 0,
     // e, m, under, lean, back and cross are Lesson 3's, to be replaced by the waitress's from the pictures chat
     who: { she: 1, img: 'wt-', alt: 'The waitress, with a topknot and a coral hair clip', voice: 'x-', under: 16, lean: 1.06, e: [138, 75, 116, 61], m: [156, 142, 78, 44], desk: 'front12.png', back: 1180 / 1688, cross: 345 },
-    noise: 'restaurant',
+    noise: 'restaurant', bed: 'restaurant-bed',
     scene: { arrive: [], meet: [], cut: [[]] },
     fin: ['x-bye', 'x-bye'],
     txt: { met: 'Dinner’s done, and you only paid for what you ordered.', wrong: 'You paid for a dish you never ordered.', fix: 'It was on the bill, and on your table. 这个不是我的 takes it off.', silent: 'It was your turn to speak.', believes: '', still: '' },
@@ -124,6 +124,6 @@
     py: { '不辣': 'bú là' },
     clips: Object.fromEntries(Object.entries({
       'x-hi': '您好！想吃什么？', 'x-tired': '早上好！对不起！您好！想吃什么？', 'x-menu': '可以！饺子很好吃，也很便宜。', 'x-have': '有饺子，有面条儿，也有包子。', 'x-spicy': '饺子不辣。面条儿有点儿辣。', 'x-goodq': '是，非常好吃！', 'x-order': '您要什么？', 'x-mainq': '饺子呢？面条儿呢？', 'x-bunsq': '要包子吗？', 'x-howmany': '要几个？', 'x-goodbuns': '包子非常好吃！', 'x-bigq': '两个大包子，是吗？', 'x-smallq': '两个小包子，是吗？', 'x-okbig': '好，大的！', 'x-oksmall': '好，小的！', 'x-drink': '喝什么？', 'x-teaq': '茶呢？', 'x-hotq': '要热的吗？', 'x-okhot': '好，热茶！', 'x-okcold': '好，冷的！', 'x-coat': '您的衣服很好看！贵吗？', 'x-metoo': '我也想买一件！', 'x-worth': '很好看！', 'x-tasty': '好吃吗？', 'x-glad': '谢谢！', 'x-sorry': '对不起，对不起！', ...Object.fromEntries(Object.entries(ZH).map(([n, z]) => [`x-t${n}`, z + '块。'])), 'x-cheap': '不贵！', 'x-yours': '是您的！', 'x-no': '不是，不是！', 'x-okthx': '好，谢谢！', 'x-morning': '早上好！对不起！再见！', 'x-bye': '再见！', 'x-what': '什么？'
-    }).map(([k, t]) => [k, { t, m: '' }]))
+    }).map(([k, t]) => [k, { t, m: ({"x-hi": "00222233200002322222202200", "x-tired": "003323203200000022222000022203200000220022202000", "x-menu": "00332000003322222233223200002322222222000", "x-have": "0232232022000222222220000222022202000", "x-spicy": "00332020223300000022202222222222000", "x-goodq": "002232000322320320222000", "x-order": "002223322222200", "x-mainq": "00333022200000222022222000", "x-bunsq": "0033233302222000", "x-howmany": "03322222000", "x-goodbuns": "023322220222220220022000", "x-bigq": "003323233033222200222222000", "x-smallq": "003323223233222200222222000", "x-okbig": "0023330003332220000", "x-oksmall": "002332002332222000", "x-drink": "00332222200", "x-teaq": "23333332000", "x-hotq": "0023322322222000", "x-okhot": "002332000232222200", "x-okcold": "000333002322222000", "x-coat": "002232222220022232232000023222000", "x-metoo": "023323223233222222000", "x-worth": "22232032000", "x-tasty": "023223332000", "x-glad": "233222200", "x-sorry": "0233232222000332222222000", "x-t60": "023222232000", "x-t70": "023222332000", "x-t80": "03322223200", "x-t85": "02332232202322000", "x-t90": "03322233200", "x-t98": "002322323322222000", "x-t120": "0222332332220232000", "x-cheap": "223322000", "x-yours": "22322223200", "x-no": "22223022232000", "x-okthx": "0033320002322222000", "x-morning": "003322322222000002222220000032022000", "x-bye": "032222000", "x-what": "3233200"})[k] || '' }]))
   };
 })();

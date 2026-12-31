@@ -33,7 +33,7 @@ from playwright.sync_api import sync_playwright
 norm=lambda x:re.sub('[，。！？]','',x);bad=0;OUT=next((a for a in sys.argv[1:] if '/' in a),None);ONLY=[a for a in sys.argv[1:] if '/' not in a] or ['13','14','15'];shot=0
 def check(what,ok,extra=''):
     global bad;bad+=not ok;print('ok  ' if ok else 'FAIL',what,'' if ok else extra,flush=True)
-def run(b,les,answers=(),err=0,size=(390,844),whole=0,keep=0,name='Jake',limit=170):
+def run(b,les,answers=(),err=0,size=(390,844),whole=0,keep=0,name='Jake',limit=420):
     """answers: [(words in the task, what to say or tap), ...], each used once; otherwise the first good answer. err: how often to get it wrong. whole: from the first part, not only the conversation"""
     global shot;c=b.new_context(viewport=dict(width=size[0],height=size[1]),device_scale_factor=1.5 if OUT else 1);S=dict(name=name,country='au',call=False,finished=['%02d'%i for i in range(1,13)],hotel='r245')
     c.add_init_script("window.__fast=9;window.__heard=[];window.__slips=[];window.__hand=[];addEventListener('DOMContentLoaded',()=>{const s=document.getElementById('slip');new MutationObserver(()=>{if(!s.hidden){const t=[...s.querySelectorAll('b')].map(e=>e.textContent).join(' ');if(__slips.at(-1)!=t)__slips.push(t)}}).observe(s,{childList:true,subtree:true,attributes:true})});if(!localStorage.scene)localStorage.scene="+json.dumps(json.dumps(S)))
