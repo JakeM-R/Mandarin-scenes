@@ -1,6 +1,6 @@
 # Lessons 1 to 6: whole pictures at Jake's sizes
 
-*31 December 2026, branch `sizes-1-6`, with the newest `lessons-7-12` (46be22e) merged in. Not on `main`. Finished. Waiting for Jake to play the preview and say yes.*
+*31 December 2026, branch `sizes-1-6`, with the newest `lessons-7-12` (814aa0d) merged in. Not on `main`. Finished. Waiting for Jake to play the preview and say yes.*
 
 **1 January:** Lesson 6's shut and open doors have their own backgrounds, as he asked: `shut: { w }` in the `view`. The picture moves from one to the other as the door opens, and Wang Lan fades in with it instead of showing in front of the shut door.
 
@@ -28,6 +28,7 @@
 
 ## Joining
 
+- **`lessons-7-12`:** already merged in here, at 814aa0d, with its one clash in `fit()` sorted. If that branch hasn't moved, it can go straight to this one. Checked after the merge: Lessons 1 to 6 have the same layout numbers as before, 7 to 21 the same as on `lessons-7-12`, and 1 to 12 all play to the end.
 - **`background-life`:** tried in a throwaway copy. Two clashes: `sw.js` (rebuild it), and the line in `start()` in `lesson.html`: take theirs, and change `root('--px',(RAW.px||0)+'px')` to `aside(RAW.px||0)`. Nothing else is needed. The bridge lights, rain, clock, guest, wall light and peephole land where they should, because `old` in each `view` says where the old picture sits on the new one.
 - Run `python3 tools/build.py` last.
 
