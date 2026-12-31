@@ -1,0 +1,73 @@
+diff --git a/lesson.html b/lesson.html
+index a70a366..2497b4b 100644
+--- a/lesson.html
++++ b/lesson.html
+@@ -37,7 +37,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
+ #cam,#dusk{position:absolute;inset:0;overflow:hidden}
+ #pan{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(calc(-50% + var(--px,0px)),var(--by,0px)) scale(var(--z,1));transition:transform .7s cubic-bezier(.3,0,.2,1)}
+ #pan.on{transition:transform 3s cubic-bezier(.35,0,.3,1)}
+-#desk{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(-50%,var(--by,0px));transition:transform .7s cubic-bezier(.3,0,.2,1);pointer-events:none}#desk>img{display:block;width:100%;height:100%}#tray{position:absolute;left:0;right:0;bottom:calc(100% - var(--edge,71.5%));display:flex;justify-content:center;align-items:flex-end;gap:10px}#tray{padding:0 84px}#tray img{display:block;height:74px;width:auto;flex:0 1 auto;object-fit:contain;object-position:50% 100%}#tray img.new{animation:up .35s ease-out backwards}
++#desk{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(-50%,var(--by,0px));transition:transform .7s cubic-bezier(.3,0,.2,1);pointer-events:none}#desk>img{display:block;width:100%;height:100%}#tray{position:absolute;left:0;right:0;bottom:calc(100% - var(--edge,71.5%));display:flex;justify-content:center;align-items:flex-end;gap:10px}#tray{padding:0 84px}#tray img{display:block;height:74px;width:auto;flex:0 1 auto;object-fit:contain;object-position:50% 100%}#tray.tall{padding:0 80px;justify-content:space-between}#tray.tall img{height:calc(var(--tall)*var(--k)*1px)}#tray img.new{animation:up .35s ease-out backwards}
+ /* the bill */
+ #ck{position:absolute;left:23%;top:24.5%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%)}#ck2{position:absolute;left:14px;top:calc(var(--sa,0px) + 58px);z-index:3;width:82px;height:82px;border-radius:50%;background:#f4f5f8;box-shadow:0 0 0 4px #aeb6c6,0 6px 16px rgba(20,25,50,.35)}#ck[hidden],#ck2[hidden],#li[hidden]{display:none}#ck svg,#ck2 svg{display:block;width:100%;height:100%}#li.plain .e,#li.plain .m{display:none}
+ #slip{position:absolute;right:16px;top:calc(var(--sa,0px) + 60px);z-index:4;min-width:138px;padding:14px 16px 16px;background:#f7f3ea;color:#2a3350;transform:rotate(1.6deg);box-shadow:0 6px 18px rgba(0,0,0,.4);animation:up .35s ease-out backwards}#slip[hidden]{display:none}
+@@ -208,7 +208,7 @@ const WHO={under:46,...RAW.who},he=WHO.they?t=>t.replace(/\b[Hh]is\b/g,'their').
+ const HOME=[...$('li').querySelectorAll('img')].map(e=>[e,e.getAttribute('src'),e.getAttribute('style')||'']);
+ const dress=()=>{const l=$('li'),px=(e,[x,y,w,h])=>Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});l.hidden=!!WHO.none;if(WHO.none)return;l.style.bottom=-WHO.under+'px';l.style.filter=WHO.light?`brightness(${WHO.light})`:'';l.classList.toggle('plain',!!WHO.plain);
+   for(const[e,src,css]of HOME){e.style.cssText=css;if(e.className&&WHO.plain)continue;e.src=src.replace('a/','a/'+(WHO.img||''));if(e.className=='e'&&WHO.e)px(e,WHO.e);if(e.className=='m'&&WHO.m)px(e,WHO.m)}
+-  l.querySelector('img').alt=WHO.alt;$('app').style.setProperty('--lean',WHO.lean||1.08);if(WHO.shut){$('shut').hidden=false;$('shut').src='a/'+WHO.shut}$('desk').hidden=!WHO.desk;if(WHO.desk)$('desk').firstChild.src='a/'+WHO.desk;if((!WHO.desk||WHO.fade)&&WHO.img){const i=l.querySelector('img');i.style.webkitMaskImage=i.style.maskImage=`linear-gradient(#000 ${WHO.fade?93:76}%,transparent ${WHO.fade?99.5:97}%)`}$('floor').style.height='650px'};
++  l.querySelector('img').alt=WHO.alt;$('app').style.setProperty('--lean',WHO.lean||1.08);if(WHO.shut){$('shut').hidden=false;$('shut').src='a/'+WHO.shut}$('desk').hidden=!WHO.desk;$('tray').classList.toggle('tall',!!WHO.tall);$('app').style.setProperty('--tall',WHO.tall||0);if(WHO.desk)$('desk').firstChild.src='a/'+WHO.desk;if((!WHO.desk||WHO.fade)&&WHO.img){const i=l.querySelector('img');i.style.webkitMaskImage=i.style.maskImage=`linear-gradient(#000 ${WHO.fade?93:76}%,transparent ${WHO.fade?99.5:97}%)`}$('floor').style.height='650px'};
+ if(RAW.who)dress();
+ document.title=PR?'Practise':RAW.title;$('bg').src='a/'+RAW.bg;$('bg').alt=RAW.bgAlt;if(RAW.frames){$('frm').src='a/'+RAW.frames;$('frm').hidden=false}
+ if(RAW.glass){const m=`url(a/${RAW.glass}) 0 0/100% auto no-repeat`;$('sky').style.webkitMask=m;$('sky').style.mask=m}if(RAW.origin)$('pan').style.transformOrigin=RAW.origin;if(RAW.map)$('pan').style.transformOrigin='50% 0';if(WHO.point)new Image().src=`a/${WHO.img}point.png`;
+@@ -457,7 +457,7 @@ log.forEach(x=>{const r=el('<div class="row"></div>',$('rows'));if(x.ask.length)
+ el(line(L.map&&L.map[norm(x.you)]?'You went':'You said',x.you,Nm(L.en[norm(x.you)]||x.why||'')),r);if(!x.ok)el(line('Better',x.good,Nm(L.en[norm(x.good)]||'')),r)})};
+ // ---------- practice: short sentences from finished lessons, picked for the words you're least sure of
+ const PR1={first:0,of:0,was:{}};
+-const pool=()=>{const o=[];for(const i of MINE){const X=LESSONS[i],mine=!X.who;for(const P of X.parts)if(P.again)for(const b of P.beats)o.push({...b,n:mine?b.n:b.n.replace(/\bher\b/g,'him'),then:mine?b.then:undefined,tn:undefined});
++const pool=()=>{const o=[];for(const i of MINE){const X=LESSONS[i],mine=!X.who||X.who.li;for(const P of X.parts)if(P.again)for(const b of P.beats)o.push({...b,n:mine?b.n:b.n.replace(/\bher\b/g,'him'),then:mine?b.then:undefined,tn:undefined});
+   if(mine)for(const t of X.turns){const V=t.v?Object.entries(t.v):[[null,t]];for(const[k,v]of V){const c=v.ask[0]&&v.ask[0][0];if(!c||t.noise||v.later||t.alt||t.here)continue;const ok=v.good.map(norm);for(const s in t.r){const r=t.r[s];if((r.v&&r.v[k]?r.v[k]:r).ok)ok.push(...s.split('|'))}o.push({k:'free',c,n:'Listen, then answer him.',ok:[...new Set(ok)],tiles:v.tiles||t.tiles})}}}return o};
+ const weak=()=>PROGRESS.weak(S,WL).filter(k=>MINE.includes(k.id));
+ const set=()=>{Object.assign(PR1,{first:0,of:0,was:Object.fromEntries(Object.entries(S.w).map(([z,o])=>[z,o.n]))});const w=Object.fromEntries(weak().map(k=>[k.z,k.s]));let p=pool().map(b=>({b,l:words(b.ok[0]),r:Math.random()})),pick=[];const left={...w};
+diff --git a/lesson07.js b/lesson07.js
+index 4cd1f18..0d93062 100644
+--- a/lesson07.js
++++ b/lesson07.js
+@@ -19,8 +19,7 @@
+     can: 'Ask what something costs, catch the price, say how many you want, and pay the right money.',
+     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M24 16c-5-5-17-3-17 9 0 10 9 17 17 17s17-7 17-17c0-12-12-14-17-9z"/><path d="M24 16c0-5 3-9 9-10-1 6-4 9-9 10zM24 16c-3 5-3 10 0 15"/></svg>',
+     bg: 'bg7.jpg', bgAlt: 'A fruit stall in a morning market', dusk: 0,
+-    // under, lean, head, e, m, back and cross are the hotel owner's, to be replaced by the stallholder's from the pictures chat
+-    who: { she: 1, img: 'st-', alt: 'The stallholder, in a straw hat and a green apron', voice: 's-', under: 16, lean: 1.06, head: 97, e: [156, 138, 80, 38], m: [168, 175, 56, 33], desk: 'front7.png', back: 1180 / 1688, cross: 345 },
++    who: { she: 1, img: 'st-', alt: 'The stallholder, in a straw hat and a green apron', voice: 's-', under: 16, lean: 1.06, head: 39, e: [129, 104, 131, 52], m: [156, 168, 78, 39], desk: 'front7.png', back: 1180 / 1688, cross: 345 },
+     noise: 'market',
+     scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
+     fin: ['s-bye', 's-bye'],
+diff --git a/lesson10.js b/lesson10.js
+index 0cadf8e..95e5d97 100644
+--- a/lesson10.js
++++ b/lesson10.js
+@@ -27,6 +27,8 @@
+     can: 'Say good morning, say what you like and what you don’t, and send back a breakfast you never asked for.',
+     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M7 36c-3-13 6-22 17-22s20 9 17 22c-1 3-33 3-34 0z"/><path d="M24 14v8M16 17l4 6M32 17l-4 6"/></svg>',
+     bg: 'bg10.jpg', bgAlt: 'A street breakfast stall in the early sun', dusk: 0,
++    // Li Ming behind a table, in early light. His eyes and mouth stay where they always are
++    who: { li: 1, img: 'lm-', alt: 'Li Ming, in a navy jacket and red scarf', under: 30, lean: 1.06, head: 14, desk: 'front10.png', back: 1180 / 1688, cross: 345 },
+     noise: 'street',
+     scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
+     fin: ['l10-bye', 'l10-bye'],
+diff --git a/lesson11.js b/lesson11.js
+index 2ebac59..74fec0a 100644
+--- a/lesson11.js
++++ b/lesson11.js
+@@ -19,8 +19,8 @@
+     can: 'Say what you want to buy, ask for a different size, and bargain, all the way to walking off.',
+     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M17 7L6 14l4 10 5-2v20h18V22l5 2 4-10-11-7c-2 5-12 5-14 0z"/><path d="M24 11v31"/></svg>',
+     bg: 'bg11.jpg', bgAlt: 'The market at night, now selling clothes', dusk: 0,
+-    // e, m, under, lean, back, cross and head are Lesson 3's, to be replaced by the stallholder's from the pictures chat
+-    who: { she: 1, img: 'st-', alt: 'The stallholder from the morning market', voice: 's-', under: 16, lean: 1.06, e: [138, 75, 116, 61], m: [156, 142, 78, 44], desk: 'front11.png', back: 1180 / 1688, cross: 345 },
++    // sn- is the same stallholder as Lesson 7's st-, lit by the bulb. tall: the clothes stand beside her, this high in her own pixels
++    who: { she: 1, img: 'sn-', alt: 'The stallholder from the morning market', voice: 's-', under: 16, lean: 1.06, head: 39, e: [129, 104, 131, 52], m: [156, 168, 78, 39], desk: 'front11.png', back: 1180 / 1688, cross: 345, tall: 233 },
+     noise: 'street',
+     scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
+     fin: ['s-bye', 's-bye'],
