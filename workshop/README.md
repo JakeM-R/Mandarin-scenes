@@ -106,6 +106,12 @@ Li Ming `zm_010`, stallholder `zf_040`, waitress `zf_086`. `voice/rec10.py` reco
 - **The shut door:** `who.shut` is the picture, shown while `behind` turns run. `who.head` is the space above a smaller person's head, so the bubble sits lower. `who.fade` softens the bottom edge of someone with nothing in front of them.
 - `test/catches.py` tests the wrong hotel, the room number, the shut door and the owner's greeting.
 
+## Lessons that show the whole picture (7 to 12)
+
+- **`view` in the lesson file:** `s` is the person's size, `w` the picture's width in screens, `ar` its shape, `fill` the colour of the counter's front, which carries on below the picture. `s` and `w` are Jake's.
+- `fit()` in `lesson.html` places everything. A lesson with a `view` gets `#app.v`; under 740 px of height it also gets `#app.sm`, with smaller tiles and gaps. A bubble too tall for the space slides the scene down, and `#pan::before` mirrors the top of the picture above it.
+- **To check a new one:** `test/faces.py`, `test/measure.py`, `test/bubbles.py`, and `test/compare_main.py` to be sure the older lessons haven't changed.
+
 ## Lessons 7 to 9: voices and background sounds
 
 - **Voices:** stallholder `zf_040`, teahouse owner `zm_025`, cook `zm_096`. The lines are in `lessons-7-9-lines.json`.
