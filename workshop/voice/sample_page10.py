@@ -1,0 +1,7 @@
+"""python3 sample_page10.py: the page for choosing the waitress's voice, from scan10/. Same look as sample_page.py. Writes waitress/index.html."""
+import os
+src=open('sample_page.py').read();head,tail=src.split('\nh=',1)
+head='''import base64
+P=[("The waitress","Lesson 12","About 30. She’s been on her feet since breakfast: quick, tired and friendly.","您好！想吃什么？饺子不辣。面条儿有点儿辣。两个大包子，是吗？好，热茶！对不起，对不起！九十八块。","Hello! What would you like to eat? The dumplings aren’t spicy. The noodles are a bit spicy. Two big buns, right? OK, hot tea! Sorry, sorry! 98 kuai.","w",[("zf_036","Low, even, quick"),("zf_094","Low, softer sound, quickest"),("zf_086","Middle, quick, clear"),("zf_090","Middle, the most ups and downs"),("zf_085","Highest, lively")])]'''
+tail=tail.replace("scan/{k}-{v}.mp3","scan10/{v}.mp3").replace("open('index.html'","open('waitress/index.html'").replace('Voices for Lessons 7 to 9','The waitress’s voice').replace('Pick one letter for each person. Tap to play, tap again to stop.','Pick one letter. Tap to play, tap again to stop. She says the same lines in each, at the speed she’ll be recorded.').replace('<meta name="viewport"','<meta name="claude:search" content="Five Mandarin voice samples, A to E, for choosing the waitress in Lesson 12 of a Mandarin scene app. Tap a letter to hear the same lines in each voice. Dark page with amber letters."><meta name="viewport"')
+os.makedirs('waitress',exist_ok=True);exec(head+'\nh='+tail)
