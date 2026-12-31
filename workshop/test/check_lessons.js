@@ -22,7 +22,7 @@ const cut=t=>{const o=[];while(t){const k=[5,4,3,2,1].map(i=>t.slice(0,i)).find(
 const OLD={'李明':1,'王兰':1,'杰克':1,'马克':1,'安娜':1,'汤姆':1,'艾玛':1,'丽莎':1};
 for(const id of ids){const L=LESSONS[id];for(const w of L.words||[])known.add(w[0]);if(id<'07')continue;
   // a word counts as taught if it's in a words list, or is made only of taught words
-  const taught=w=>/^\{/.test(w)||OLD[w]||known.has(w)||[...w].every(c=>known.has(c)),chars=(where,t)=>cut(t.replace(/[，。！？]/g,'')).forEach(w=>taught(w)||no(id,where,'not taught yet:',w));
+  const taught=w=>/[{}]/.test(w)||OLD[w]||known.has(w)||[...w].every(c=>known.has(c)),chars=(where,t)=>cut(t.replace(/[，。！？]/g,'')).forEach(w=>taught(w)||no(id,where,'not taught yet:',w));
   for(const[k,c]of Object.entries(L.clips))chars(k,c.t);
   for(const P of L.parts)for(const b of P.beats||[]){pic(id,b.tray);pic(id,b.served);(b.tiles||[]).concat(b.line||[]).forEach(w=>chars(P.t,w));if(b.k=='pay'&&L.clips[b.c].t!=zh(b.sum)+'块。'&&!L.clips[b.c].t.startsWith(zh(b.sum)+'块一个'))no(id,'wrong amount',b.c,b.sum);if(P.again&&b.c)no(id,'practice rounds use Li Ming, so no voice in From memory',b.c)}
   const saved={};for(const t of L.turns){const vs=t.v||{};

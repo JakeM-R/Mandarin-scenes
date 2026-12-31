@@ -41,7 +41,7 @@
     bg: 'bg12.jpg', bgAlt: 'A busy restaurant in the evening, lit by red lanterns', dusk: 0,
     // e, m, under, lean, back and cross are Lesson 3's, to be replaced by the waitress's from the pictures chat
     who: { she: 1, img: 'wt-', alt: 'The waitress, with a topknot and a coral hair clip', voice: 'x-', under: 16, lean: 1.06, e: [138, 75, 116, 61], m: [156, 142, 78, 44], desk: 'front12.png', back: 1180 / 1688, cross: 345 },
-    noise: 'restaurant',
+    noise: 'restaurant', bed: 'restaurant-bed',
     scene: { arrive: [], meet: [], cut: [[]] },
     fin: ['x-bye', 'x-bye'],
     txt: { met: 'Dinner’s done, and you only paid for what you ordered.', wrong: 'You paid for a dish you never ordered.', fix: 'It was on the bill, and on your table. 这个不是我的 takes it off.', silent: 'It was your turn to speak.', believes: '', still: '' },
