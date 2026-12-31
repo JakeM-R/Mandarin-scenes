@@ -7,7 +7,8 @@
   can: 'Get someone to repeat or slow down when you can’t follow, say you speak a little Chinese, and say thank you.',
   icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M5 12l12-5 14 5 12-5v29l-12 5-14-5-12 5z"/><path d="M17 7v29M31 12v29"/></svg>',
   bg: 'bg3.jpg', bgAlt: 'An airport information desk in the evening', glass: 'glass3.png', dusk: .02,
-  who: { she: 1, img: 'dw-', alt: 'The woman at the desk, in a green blazer and a mustard scarf', voice: 'd-', under: 16, lean: 1.06, e: [138, 75, 116, 61], m: [156, 142, 78, 44], desk: 'desk3.png', back: 1180 / 1688, cross: 345 },
+  view: { s: 1.05, w: 1.23, q: 1, ar: .36165, up: .09178, back: .50102, old: [0, -.04608, 1] }, // Jake's sizes, 31 December: him or her, and the picture's width in screens. The rest is explained above fit() in lesson.html
+  who: { she: 1, img: 'dw-', alt: 'The woman at the desk, in a green blazer and a mustard scarf', voice: 'd-', under: 16, lean: 1.06, e: [138, 75, 116, 61], m: [156, 142, 78, 44], desk: 'desk3.webp', back: 1180 / 1688, cross: 345 },
   scene: { arrive: [['jet', 'land']], meet: [['jet', 'climb']], cut: [[], [['jet', 'climb']], [['jet', 'land']], [['jet', 'climb']], [['jet', 'land']], [['jet', 'climb']]] },
   sky: { land: { w: 60, from: [470, 640], to: [800, 850], a: 14, ms: 9000 }, climb: { w: 46, from: [800, 800], to: [460, 560], a: 17, flip: 1, ms: 10000 } },
   fin: ['d-cando', 'd-cando'],

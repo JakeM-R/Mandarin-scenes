@@ -12,9 +12,11 @@
   can: 'Tell a taxi driver where you’re going, put him right when he picks the wrong place, check you’ve arrived, and say goodbye.',
   icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M5 33v-8l5-2 5-9h18l5 9 5 2v8z"/><path d="M10 23h28M20 14V9h8v5"/><circle cx="14" cy="34" r="4"/><circle cx="34" cy="34" r="4"/></svg>',
   bg: 'bg4.jpg', bgAlt: 'A line of green taxis outside the airport on a wet night', dusk: 0,
+  view: { s: 1.15, w: 1.35, q: 1, ar: .43097, o: .02753, back: .4006, old: [0, .02753, 1] }, // Jake's sizes, 31 December: him or her, and the picture's width in screens. The rest is explained above fit() in lesson.html
   places: { rank: 'bg4.jpg', right: 'bg4b.jpg', wrong: 'bg4c.jpg' },
+  // Jake left the backgrounds at the hotels as they were, so their view takes the taxi rank's numbers off again.
   // Outside each hotel: where the picture starts and settles (px sideways), his light, and the taxi: picture, the point it drives to, and its picture from behind
-  spots: { right: { px: [75, -60], light: .88, taxi: ['taxi4b.png', '51.4% 38.4%'] }, wrong: { px: [-75, 75], light: .88, taxi: ['taxi4c.png', '38.2% 37.9%', 'taxi4c-away.png'] } },
+  spots: { right: { view: { w: 0, ar: 0, o: 0, back: 0, old: 0 }, px: [75, -60], light: .88, taxi: ['taxi4b.png', '51.4% 38.4%'] }, wrong: { view: { w: 0, ar: 0, o: 0, back: 0, old: 0 }, px: [-75, 75], light: .88, taxi: ['taxi4c.png', '38.2% 37.9%', 'taxi4c-away.png'] } },
   rides: 'ride4.js',
   // e, m, under, lean, back and cross come from workshop/README.md, 'The driver'. Nothing is drawn over him
   who: { img: 'dr-', alt: 'The taxi driver, standing beside his taxi', voice: 't-', under: 16, lean: 1.06, e: [135, 63, 125, 55], m: [150, 116, 95, 58], back: .4, cross: 92 },

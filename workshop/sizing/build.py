@@ -23,9 +23,7 @@ for f in js:page=page.replace(f'<script src="{f}"></script>','')
 page=re.sub(r'<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>','',page)
 i=page.index('<script>');pre='<script src="app.js"></script><script>const SZ='+json.dumps(SET)+',OLD='+json.dumps(OLD)+''';for(const l in SZ){const L=LESSONS[l],n=+l,z=SZ[l],o=OLD[l];L.scene={arrive:[],meet:[],cut:L.parts.map(()=>[])};L.frames=0;
 if(o){Object.assign(L,o.set);if(o.who)Object.assign(L.who,o.who);L.view={...o.view};for(const p in o.spots||{})L.spots[p]={...L.spots[p],...o.spots[p]}}
-else{L.bg='w'+n+'.jpg';L.glass=0;L.view={s:z[1]/100,w:z[2]/100,ar:z[3]};if(z[4])Object.assign(L.who,{desk:'wf'+n+'.webp',back:z[4]})}}
-// Lesson 1's planes, moved from the old crop to the whole hall, and long enough to cross all of it
-{const L=LESSONS['01'];L.glass='g1.webp';for(const k in L.sky){const j=L.sky[k],f=([x,y])=>[x*.8207+44.75,y*.8207+.4],a=f(j.from),b=f(j.to),w=j.w*.8207,at=x=>[x,a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])];L.sky[k]={...j,w,from:at(-w-10),to:at(800),ms:j.ms*(810+w)/(b[0]-a[0])}}}
+else{if(l!='01'){L.bg='w'+n+'.jpg';L.glass=0}L.view={...L.view,s:z[1]/100,w:z[2]/100};if(l!='01')L.view.ar=z[3];if(z[4])Object.assign(L.who,{desk:'wf'+n+'.webp',back:z[4]})}}
 window.__fast=14;document.documentElement.style.setProperty('--st','59px');document.documentElement.style.setProperty('--sb','0px')</script><style>#me{padding-bottom:8px!important}</style>'''
 page=page[:i]+pre+page[i:]
 a=page.index('const read=()=>');b=page.index('\n',a)
@@ -39,7 +37,7 @@ used={f.name for f in(P/'a').iterdir() if f.suffix in('.jpg','.webp')}
 for f in used:shutil.copy(P/'a'/f,O/'a'/f)
 for b in('','dw-','dr-','ho-','wl-','st-','to-','ck-','lm-','sn-','wt-'):
     for x in('body','eyes1','eyes4','eyes5','mouth2','mouth3','mouth4','mouth5'):shutil.copy(R/'a'/f'{b}{x}.png',O/'a')
-for f in('glass2.png','glass3.png'):shutil.copy(R/'a'/f,O/'a')
+for f in('glass2.png','glass3.png','glass1.webp','bg1.jpg'):shutil.copy(R/'a'/f,O/'a')
 (O/'fonts').mkdir()
 for f in(R/'fonts').glob('*.woff2'):shutil.copy(f,O/'fonts'/f.name)
 (O/'index.html').write_text((HERE/'shell.html').read_text().replace('/*SET*/',json.dumps({l:[*z[:3],UI.get(l,{})] for l,z in SET.items()},ensure_ascii=False)))

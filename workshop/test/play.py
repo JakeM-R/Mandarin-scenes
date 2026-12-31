@@ -16,8 +16,9 @@ def solve(r,T):
         if r.startswith(x):
             q=solve(r[len(x):],T[:i]+T[i+1:])
             if q is not None:return [x]+q
-def go(p,les,seed,err=0,size=(390,844),fast=8,country='au',shots=None,limit=200,start=None,name='Jake'):
-    random.seed(seed);b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--autoplay-policy=no-user-gesture-required']);g=b.new_page(viewport=dict(width=size[0],height=size[1]),device_scale_factor=1.5);er=[]
+def go(p,les,seed,err=0,size=(390,844),fast=8,country='au',shots=None,limit=200,start=None,name='Jake',each=None,still=False):
+    # each(page) runs over and over while it plays, to measure or photograph. still turns motion off, so everything is where it ends up
+    random.seed(seed);b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--autoplay-policy=no-user-gesture-required']);g=b.new_page(viewport=dict(width=size[0],height=size[1]),device_scale_factor=1.5,reduced_motion='reduce' if still else None);er=[]
     g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:er.append(m.text) if m.type=='error' else None);g.on('response',lambda r:er.append(r.url) if r.status>=400 else None)
     g.add_init_script(f"window.__fast={fast};window.__heard=[]");g.goto(f'http://127.0.0.1:{PORT}/lesson.html?l={les}');g.fill('#name',name)
     if g.locator('#call button').count():g.locator('#call button').first.click()
@@ -31,6 +32,7 @@ def go(p,les,seed,err=0,size=(390,844),fast=8,country='au',shots=None,limit=200,
     while time.time()-t0<limit:
         g.wait_for_timeout(30);d=g.evaluate(J)
         if d['end']:break
+        if each:each(g)
         if d['bub'] and (d['bub'][0]<-1 or d['bub'][2]>size[0]+1 or d['bub'][1]<30):er.append(f"bubble off screen {d['bub']}")
         if d['wide']>size[0]:er.append('too wide')
         tall=max(tall,d['h']);key=d['note']+str(d['go'])+str(d['pair'])
