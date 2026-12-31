@@ -27,7 +27,7 @@
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M5 16h38v25H5z"/><path d="M17 16V9h14v7M5 27h38M24 25v5"/></svg>',
     bg: 'bg19.jpg', bgAlt: 'A warm restaurant room at night, with a round lattice window and a table with a white cloth', dusk: 0,
     who: { she: 1, img: 'wl-', name: 'Wang Lan', alt: 'Wang Lan, in a blue cardigan', voice: 'w-', under: 16, lean: 1.06, head: 60, e: [151, 108, 85, 46], m: [166, 152, 56, 36], desk: 'front19.png', back: .585, cross: 345, edge: '62%' },
-    noise: 'dinner',
+    noise: 'dinner', bed: 'dinner-bed',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], []] },
     fin: ['w-21-fin', 'w-21-fin'],
     txt: { met: S => S.m21 ? `You said ${TIMES.find(t => t[0] == S.m21)[1]}. She finishes at ${FIN[S.fin21][1]}, so you’ll be drinking tea by yourself.` : S.g21 ? 'Wang Lan’s a teacher. She never said so. She only said 是吗？' : S.b21 ? `Her brother ${{ doc: 'works at a hospital, and he’s a doctor', tea: 'is a teacher too', com: 'works at a company' }[S.bro21]}. All she said to you was 是吗？` : 'She never told you what she does. You worked it out.', wrong: '', fix: '', silent: 'It was your turn to speak.', believes: '', still: '' },

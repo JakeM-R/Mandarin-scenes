@@ -69,7 +69,7 @@
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M6 22L24 7l18 15v19H6z"/><path d="M19 41V29h10v12"/></svg>',
     bg: 'bg19.jpg', bgAlt: 'A warm restaurant room at night, with a round lattice window and a table with a white cloth', dusk: 0,
     who: { she: 1, img: 'wl-', name: 'Wang Lan', alt: 'Wang Lan, in a blue cardigan', voice: 'w-', under: 16, lean: 1.06, head: 60, e: [151, 108, 85, 46], m: [166, 152, 56, 36], desk: 'front19.png', back: .585, cross: 345, edge: '62%' },
-    noise: 'dinner',
+    noise: 'dinner', bed: 'dinner-bed',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], []] },
     fin: ['w-20-fin', 'w-20-fin'],
     txt: { met: S => S.recapok ? 'She’s got it right, and she’ll remember.' : S.recap[0] == 'c' ? `Wang Lan thinks there ${+S.recap.slice(1) == 1 ? 'is' : 'are'} ${say(+S.recap.slice(1))} of you. You’d told her ${say(S.fn)}.` : `Wang Lan thinks you’ve got ${/^o/.test(WHO[S.recap.slice(2)][1]) ? 'an' : 'a'} ${WHO[S.recap.slice(2)][1]}. That’s not quite what you’d told her.`, wrong: '', fix: '', silent: 'It was your turn to speak.', believes: '', still: '' },

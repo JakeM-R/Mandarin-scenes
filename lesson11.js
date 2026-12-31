@@ -19,8 +19,8 @@
     can: 'Say what you want to buy, ask for a different size, and bargain, all the way to walking off.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M17 7L6 14l4 10 5-2v20h18V22l5 2 4-10-11-7c-2 5-12 5-14 0z"/><path d="M24 11v31"/></svg>',
     bg: 'bg11.jpg', bgAlt: 'The market at night, now selling clothes', dusk: 0,
-    // e, m, under, lean, back, cross and head are Lesson 3's, to be replaced by the stallholder's from the pictures chat
-    who: { she: 1, img: 'st-', alt: 'The stallholder from the morning market', voice: 's-', under: 16, lean: 1.06, e: [138, 75, 116, 61], m: [156, 142, 78, 44], desk: 'front11.png', back: 1180 / 1688, cross: 345 },
+    // sn- is the same stallholder as Lesson 7's st-, lit by the bulb. tall: the clothes stand beside her, this high in her own pixels
+    who: { she: 1, img: 'sn-', alt: 'The stallholder from the morning market', voice: 's-', under: 16, lean: 1.06, head: 39, e: [129, 104, 131, 52], m: [156, 168, 78, 39], desk: 'front11.png', back: 1180 / 1688, cross: 345, tall: 233 },
     noise: 'street',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
     fin: ['s-bye', 's-bye'],

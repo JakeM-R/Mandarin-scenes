@@ -32,7 +32,7 @@
       wl: { name: 'Wang Lan', seat: 1, img: 'wl-', voice: 'w-', alt: 'Wang Lan, in a blue cardigan', s: .94, y: 32, e: [151, 108, 85, 46], m: [166, 152, 56, 36], head: 60 },
       dr: { name: 'The driver', seat: 2, img: 'dr-', voice: 't-', alt: 'The taxi driver, still in his green jacket', s: .82, y: 12, e: [135, 63, 125, 55], m: [150, 116, 95, 58], head: 8 }
     },
-    noise: 'dinner',
+    noise: 'dinner', bed: 'dinner-bed',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], []] },
     fin: ['l19-fin', 'l19-fin'],
     txt: { met: S => S.thinks == 'gf' ? 'The driver thinks Wang Lan is Li Ming’s girlfriend. You told him so.' : S.gfsaid && S.gfsaid != S.gf ? `The driver thinks Li Ming’s girlfriend is ${GF[S.gfsaid][1]}. She’s ${GF[S.gf][1]}.` : 'You know everyone at the table now.', wrong: '', fix: '', silent: 'It was your turn to speak.', believes: '', still: '' },
