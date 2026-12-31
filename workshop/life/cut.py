@@ -116,6 +116,8 @@ for m in M.values():al=cv2.bitwise_or(al,m)
 # the lanterns behind r4 stay still, so the fill keeps clear of them
 u,a=under(i,al,4);sheet(12,{'under':(u,a),**P})
 (H/'art.json').write_text(json.dumps(OUT))
+import shutil
+for n in OUT:shutil.copy(H/f'a/life{n}.webp',R/f'a/life{n}.webp')
 # a look at each fill, and each piece put back
 for n in(8,9,11,12):
     s=np.array(Image.open(H/f'a/life{n}.webp'));b=cv2.cvtColor(im(n),cv2.COLOR_BGR2RGB).astype(float);o=[b.copy()]

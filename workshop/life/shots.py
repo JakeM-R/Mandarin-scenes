@@ -9,7 +9,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Q);threading.Thread(target=srv.serve_forever,daemon=True).start();U=f'http://127.0.0.1:{srv.server_port}/'
 T={'04':[('rain',3,'rank'),('rain',3,'right'),('bridge',4,'rank'),('cat',.75,'right'),('cat',1.05,'right'),('cat',1.1,'right',1),('cat',2.6,'right',1)],'05':[('guest',2.3,''),('curtain',2.2,''),('clock',5,'')],'06':[('flicker',0,'shut'),('flicker',.42,'shut'),('flicker',.42,'open'),('peep',.8,'shut'),('peep',2,'shut')],
-'07':[('shoppers',2.3,''),('shoppers',6.8,''),('sparrow',1.3,''),('sparrow',3,''),('sparrow',6.9,'')],'08':[('vine',3,''),('steam',8,''),('cat',2,''),('cat',4.5,''),('cat',12.4,'')],'09':[('lamps',1.2,''),('steam',8,''),('flare',.4,'')],'10':[('bicycle',1,''),('bicycle',3.2,''),('birds',4,'')],'11':[('bulb',1,''),('clothes',1.4,''),('moths',2,'')],'12':[('lanterns',1.2,''),('waiter',1.4,''),('waiter',2.6,'')]}
+'07':[('shoppers',2.3,''),('shoppers',6.8,''),('sparrow',1.3,''),('sparrow',3,''),('sparrow',6.9,'')],'08':[('vine',3,''),('steam',8,''),('cat',2,''),('cat',4.5,''),('cat',9,'')],'09':[('lamps',1.2,''),('steam',8,''),('flare',.4,'')],'10':[('bicycle',1,''),('bicycle',3.2,''),('birds',4,'')],'11':[('bulb',1,''),('clothes',1.4,''),('moths',2,'')],'12':[('lanterns',1.2,''),('waiter',2,''),('waiter',2.6,'',1),('waiter',2.6,'',2),('waiter',2.6,'',6)]}
 er=[]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
