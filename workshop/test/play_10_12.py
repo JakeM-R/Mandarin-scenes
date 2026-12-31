@@ -40,7 +40,7 @@ def run(b,les,answers=(),pick=None,name='Jake',size=(390,844)):
         try:
             if q['tiles']:
                 tall=max(tall,q['h']);U=g.evaluate("[...document.querySelectorAll('#me .tile:not(.used)')].map(e=>(e.querySelector('b')||e).textContent)");G=[norm(x).replace('{N}',name) for x in g.evaluate('__G')]
-                i=next((i for i,(k,w) in enumerate(A) if k in q['note'] and play.solve(w,U)),None);w=A[i][1] if i is not None else (pick(G) if pick else G[0]);d=''.join(q['mine'])
+                d=''.join(q['mine']);i=next((i for i,(k,w) in enumerate(A) if k in q['note'] and play.solve(w[len(d):] if w.startswith(d) else w,U)),None);w=A[i][1] if i is not None else (pick(G) if pick else G[0])
                 if OUT:g.screenshot(path=f'{OUT}/{les}-{len(notes):02d}.png')
                 for x in play.solve(w[len(d):] if w.startswith(d) else w,U) or []:g.locator('#me .tile:not(.used)').filter(has=g.locator(f'b:text-is("{x}")')).first.click(timeout=400)
                 g.locator('#me button.go').click(timeout=400)
