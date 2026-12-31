@@ -19,7 +19,7 @@
     can: 'Say what you want to buy, ask for a different size, and bargain, all the way to walking off.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M17 7L6 14l4 10 5-2v20h18V22l5 2 4-10-11-7c-2 5-12 5-14 0z"/><path d="M24 11v31"/></svg>',
     bg: 'bg11.jpg', bgAlt: 'The market at night, now selling clothes', dusk: 0,
-    view: { s: 1.15, w: 1.08, ar: 0.5625, fill: '#14201f' }, // Jake's sizes: him or her, and the picture's width in screens. fill: the front of the counter, below the picture
+    view: { s: 1.15, w: 1.08, ar: 0.5625, fill: '#14201f', rail: 45.4 }, // Jake's sizes: him or her, and the picture's width in screens. fill: the front of the counter, below the picture. on: how far down things stand. light: the room’s, on them. rail: where clothes hang
     // sn- is the same stallholder as Lesson 7's st-, lit by the bulb. tall: the clothes stand beside her, this high in her own pixels
     who: { she: 1, img: 'sn-', alt: 'The stallholder from the morning market', voice: 's-', under: 16, lean: 1.06, head: 60, e: [143, 117, 100, 57], m: [166, 178, 64, 40], desk: 'front11.png', back: 0.6538, cross: 345, tall: 233 },
     noise: 'street',

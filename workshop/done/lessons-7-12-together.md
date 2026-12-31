@@ -2,7 +2,7 @@
 
 *31 December 2026, branch `lessons-7-12`. Not on `main`. Waiting for Jake to play the preview and say yes.*
 
-**Preview, private to Jake:** https://claude.ai/artifact/MntAxiWtpSAVgrMgXPptSF (replaces https://claude.ai/artifact/Hn5AvPQuVEcVk5oMdedVsk, which has the old faces and backgrounds). Made from e80ddb8 with `workshop/preview/build.py`.
+**Preview, private to Jake:** https://claude.ai/artifact/MntAxiWtpSAVgrMgXPptSF (replaces https://claude.ai/artifact/Hn5AvPQuVEcVk5oMdedVsk, which has the old faces and backgrounds). Updated late on 31 December, same link, after his first go. Made with `workshop/preview/build.py`.
 
 ## Done
 
@@ -40,3 +40,26 @@ New scripts in `workshop/test/`: `measure.py`, `bubbles.py`, `faces.py`, `compar
 - `check_lessons.js` reports 14 problems, all in Lessons 19 to 24. None are from this.
 - `tools/build.py` hasn't been run. Run it before anything goes to `main`, or phones keep the old version.
 - `background-life` wasn't touched. It may clash in `lesson.html` and the lesson files' `view` line.
+
+## After Jake’s first go (31 December, 11:55 pm)
+
+He said: generally good, but the waitress's teeth look weird when she talks, and the food and objects look unnatural in the settings. Fixed with `workshop/art/settle.py`, which remakes everything below. Not approved yet.
+
+- **Waitress:** her lower teeth are gone, and she has none at all while talking. A smile keeps the top row, like everyone else's. Only her own drawing was used: the tongue is stretched to meet the lip, as in her half open mouth. The pictures as they were are in `workshop/art/waitress-teeth/`.
+- **Counters in 8, 9, 10 and 12** were thin strips seen almost edge on, while the food was drawn from above, so plates looked propped up on the back edge. The tops are now nearly as deep as Lesson 7's. The back edge, the people and Jake's sizes haven't moved.
+- **Food and drink** stand in the middle of the wood, a little flatter, with a shadow where they touch, one falling away from the light, and a faint reflection. Each room tints them (`light`). Four or more are staggered front to back. The big bun is smaller, and the menu lies flat.
+- **Lesson 11's clothes** hang from the rails behind her, not on little stands on the counter (`rail`).
+- When your words reach high up the screen, things slide back on the counter to stay clear (`--lift`).
+- **Checked:** Lessons 8 to 12 from start to finish at 393 x 852 (with and without the clock and home bar) and 375 x 667, though not every lesson at every size after the last small change; `play_10_12.py`, all 37; Lesson 5 against `main`, unchanged.
+- **For Lessons 13 to 24:** the pictures of things now have 24 px below the foot for the shadow, so a lesson that shows any (19 does) needs a `view` with `on`. Without it they come out small and too high.
+- `background-life` may have its own copies of `bg8`, `bg9`, `bg10`, `bg12` and their `front`s. Run `settle.py` again after joining it; it starts from `workshop/sizing/pics/a/w*.jpg`.
+
+## After his second look (1 January 2027)
+
+He said the empty steamer (9), the steamer (10) and the menu (12) were wrong, and asked for a small piece of paper under the bao buns. Not approved yet. All in `settle.py`.
+
+- **Shadows follow each thing's own round base.** They were flat and at its lowest point, so curved things seemed to hover at the sides.
+- **Empty steamer:** the lid leaning in mid-air is gone. What it hid is the steamer's own left half, turned over.
+- **Menu:** stands up again, with a shadow along its bottom edge, and a warmer red.
+- **Paper** under `i10-bun` and `i10-bigbun`, so it shows in 10 and 12. The two buns on a plate in 12 have none.
+- **Lesson 12's light** is less strong, so dishes don't all look the same peach.
