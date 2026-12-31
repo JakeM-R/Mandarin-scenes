@@ -8,7 +8,7 @@
 |---|---|---|
 | 13 | l13-street | Waitress on her day off, new clothes and faces |
 | 14 | l14-hospital-street | Teahouse owner with his bird cage, standing and pointing |
-| 15 | l15-ticket-window | The ticket clerk. **To come from Jake: `l15-ticket-clerk`, `l15-ticket-clerk-faces` and `l15-ticket-window-close`, which replaces this window** |
+| 15 | l15-ticket-window | The ticket clerk: `l15-ticket-clerk`, `l15-ticket-clerk-faces`. **Use `l15-ticket-window-close`, not this window** |
 | 16 | l16-platform | Cook in travelling clothes, new faces |
 | 17 | l17-hotel-room | Nobody. Li Ming is only a voice |
 | 18 | l18-street-night | Two strangers under umbrellas, no faces. Li Ming is a voice |
@@ -58,3 +58,10 @@ Positions are by eye, as a percentage across and down the picture.
 ## Not drawn
 
 Anything else on tables, or held, in Lessons 13 to 24. The scripts will decide what's needed.
+
+## The ticket clerk, Lesson 15 (added 31 December)
+
+- **Faces to portrait:** make the six-face sheet 1.372 times bigger (panels 1 to 3), 1.40 (4 to 6). No turning needed. Against face 1, panels 4 to 6 are 2% small: 1.017, 1.020, 1.021.
+- **Framing, chosen after Jake asked for closer:** `bg15.jpg` is x 126 to 1026, y 100 to 2048 of `l15-ticket-window-close`. Her head is about 150 px wide on a 390 px phone, and the counter's back edge is at y 1245 of the original.
+- **`front15.png`** is the counter and everything on it: the computer, mouse, printer and papers all stand in front of her. She's cut off at the counter's back edge.
+- Her light is warm from the left, which suits the office.
