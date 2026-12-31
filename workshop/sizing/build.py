@@ -14,9 +14,9 @@ OLD={'02':dict(set=dict(bg='w2.jpg',origin=f"75% {round(49*N['02']['end'],2)}%")
  '04':dict(set=dict(bg='w4.jpg',places=dict(rank='w4.jpg',right='w4b.jpg',wrong='w4c.jpg'),rides=0,pics=dict(china=['w4b.jpg',75,420+92*780/720,230],hello=['w4c.jpg',410,200+65*780/720,300])),view=pl('w4'),
    spots=dict(rank=dict(view=pl('w4')),right=dict(view=pl('w4b'),taxi=['w-taxi4b.webp',E(51.4,38.4,'w4b')]),wrong=dict(view=pl('w4c'),taxi=['w-taxi4c.webp',E(38.2,37.9,'w4c'),'w-taxi4c-away.webp']))),
  '05':dict(set=dict(bg='w5.jpg'),who=dict(desk='wf5.webp'),view=N['05']),
- '06':dict(set=dict(bg='w6.jpg',px=N['06']['px']),who=dict(desk='wf6.webp',shut='w6s.jpg',legs='wl-legs.webp',fade=0),view=N['06'],dark=['d6.webp','df6.webp'])}
+ '06':dict(set=dict(bg='w6.jpg',px=N['06']['px']),who=dict(desk='wf6.webp',shut='w6s.jpg',full=['wl-full.webp',N['wanglan']['h'],N['wanglan']['feet']],head=62,lean=1,fade=0),view=N['06'])}
 # what the page's own controls need: the old crop's width, how much closer the live app walks up to the place, places to switch between, a door
-UI={'02':dict(q=1,z=.275),'03':dict(q=1),'04':dict(q=1,places=[['w04','rank','Taxi rank'],['w04b','right','China Hotel'],['w04c','wrong','Hello Hotel']]),'05':dict(q=N['05']['q']),'06':dict(q=N['06']['q'],door=1,max=125)}
+UI={'02':dict(q=1,z=.275),'03':dict(q=1),'04':dict(q=1,places=[['w04','rank','Taxi rank'],['w04b','right','China Hotel'],['w04c','wrong','Hello Hotel']]),'05':dict(q=N['05']['q']),'06':dict(q=N['06']['q'],door=1,min=85,max=110)}
 page=(R/'lesson.html').read_text()
 js=re.findall(r'<script src="([\w/]+\.js)"></script>\n?',page);(O/'app.js').write_text('\n;'.join((R/f).read_text() for f in js))
 for f in js:page=page.replace(f'<script src="{f}"></script>','')

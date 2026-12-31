@@ -2,8 +2,6 @@
 const wait=(f,ms=60)=>new Promise(r=>{const t=setInterval(()=>{const x=f();if(x){clearInterval(t);r(x)}},ms)}),X=OLD[ID]||{},tell=m=>parent.postMessage(m,'*');
 // null is 'as the live app has it', which depends on the phone: the old crop was always 150px wider than the screen
 const width=w=>w||(app.clientWidth+150)/app.clientWidth*(RAW.view.q||1);let at=null;
-// the dark the live app has below Wang Lan's waist, there at the old crop and gone at the whole picture
-if(X.dark){const d=(p,f,b)=>{const i=el(`<img src="a/${f}" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;opacity:var(--near)">`);p.insertBefore(i,b)};d($('pan'),X.dark[0],$('taxi'));d($('desk'),X.dark[1],$('tray'))}
 // Lesson 3: the live picture has two bands of the wall made taller. Take that out as the picture opens up. Everything under the bands moves up with the desk
 const B=X.bands;let art=null;if(B){const i=new Image();i.onload=()=>{art=i;const c=document.createElement('canvas');c.id='wall';c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%';$('bg').after(c);$('bg').style.visibility='hidden';wall();fit(1)};i.src='a/'+RAW.bg}
 const wall=()=>{if(!B)return;const W0=app.clientWidth,near=Math.max(0,Math.min(1,(RAW.view.w-1)*W0/150)),cut=Math.round((B.low+B.upw)*(1-near)),F=B.rows-cut;Object.assign(RAW.view,{ar:941/(F*B.ky),up:B.up/F,back:(B.back-cut)/F});

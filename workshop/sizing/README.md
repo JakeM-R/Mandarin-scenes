@@ -15,6 +15,6 @@ A private page where Jake sets how big each person is and how much of the backgr
 - They open exactly as the live app. In the database, nothing saved means 'as the live app has it', and so does any `w` at or over the slider's top (139 on a 393-wide phone; 110 in Lesson 5, 133 in Lesson 6).
 - Lesson 4 has `s04`, and `w04` (taxi rank), `w04b` (China Hotel), `w04c` (Hello Hotel).
 - **Lesson 3's live picture has its wall made taller** (`desk.py`), 302 of its 941-wide pixels. `inside.js` takes that out bit by bit as the slider goes down, so at 100 the desk is where it was painted. The lesson's own picture has to be made at the size he picks.
-- **Lesson 6:** 100% is her true height next to the door. She shrinks with the picture, her feet stay on the floor, and `wl-legs.webp` is the rest of her, drawn by `whole_1_6.py legs`, because the portrait stops at her hips.
+- **Lesson 6:** Wang Lan is Jake's full drawing, `art/l6-wanglan-full.webp`, made into `wl-full.webp` by `whole_1_6.py wanglan`, with her own face put back so her eyes and mouths fit. `who.full` holds the picture, its height and where her feet are. 100% makes her 84% of the doorway's height. Her feet are always at one spot on the wooden floor (`floor` in the view). **Never draw a missing part of a person in code (Jake, 31 December): ask him for a picture.**
 
 `page.html`, `screens.py` and `places-7-12.json` are the old mock-up. Don't use them.

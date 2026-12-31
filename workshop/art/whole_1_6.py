@@ -70,7 +70,7 @@ if do('5'):
     poly([(1054,1226),(1053,1205),(1053,1188),(1057,1184),(1053,1180),(1051,1176),(1058,1169),(1052,1168),(1042,1176),(1035,1177),(1034,1171),(1040,1163),(1050,1159),(1040,1154),(1038,1147),(1044,1142.5),(1056,1143),(1061,1141),(1056,1133),(1057,1125),(1063,1121.5),(1074,1124),(1073,1118),(1078,1114),(1086,1114),(1092,1118),(1100,1113.5),(1107,1115),(1108,1122),(1106,1130),(1115,1123),(1125,1122),(1128,1127),(1123,1134),(1112,1139),(1123,1140),(1125,1147),(1135,1148),(1138,1152),(1132,1158),(1125,1159),(1136,1160),(1145,1166),(1145,1171),(1135,1171),(1131,1168),(1132,1177),(1127,1181),(1116,1180),(1113,1184),(1124,1186),(1126,1190),(1124,1205),(1126,1226)])
     m[EDGE+UP:]=255;m[EDGE+UP-1]=np.maximum(m[EDGE+UP-1],150);webp(np.dstack([np.where(m[...,None]>0,full,0),m]),'wf5.webp')
     N['05']=dict(ar=w/Hh,up=UP/Hh,back=1180/K/Hh,q=620/780)
-# ---- 6: the corridor, door open and shut; everything but the doorway goes over Wang Lan; the live app's dark below her waist is a layer of its own
+# ---- 6: the corridor, door open and shut; everything but the doorway goes over Wang Lan
 if do('6'):
     import types;K,CX,LINE=.647,590,1006;w=1152;UP=round(1180/K-LINE);Hh=round(UP+TALL*w);t=(H/'lesson06.py').read_text();a,b=t.index("    im=cv2.imread(str(H/n))"),t.index("    o=cv2.remap(");plate=t[a:b]
     g={'cv2':cv2,'np':np,'Image':Image,'ImageDraw':__import__('PIL.ImageDraw',fromlist=['x']),'ImageFont':__import__('PIL.ImageFont',fromlist=['x']),'H':H,'f32':f32};g['fn']=__import__('glob').glob('/usr/share/fonts/**/NotoSerifCJK-Bold.ttc',recursive=True)[0]
@@ -80,41 +80,25 @@ if do('6'):
         a=np.clip((yy+2)/40,0,1);u=np.vstack([np.repeat(im[:1],UP,0),im[:38]]);return np.vstack([e*(1-a)+u*a,down(im[:2040],Hh-UP-2040)[38:]]).clip(0,255)
     O,Sh=place('l6-open.jpg'),place('l6-shut.jpg');jpg(O,'w6.jpg');jpg(Sh,'w6s.jpg')
     yy,xx=np.mgrid[:Hh,:w].astype(f32);Y=yy-UP;hole=np.clip(xx-379+.5,0,1)*np.clip(797-xx+.5,0,1)*np.clip(Y-385+.5,0,1)*np.clip(1470-Y+.5,0,1);A=1-hole;webp(np.dstack([np.where(A[...,None]>0,O,0),A*255]),'wf6.webp')
-    t=np.clip(((Y-LINE)*K+1180-1215)/60,0,1);t=t*t*(3-2*t);D=np.dstack([np.zeros(O.shape,f32)+f32([22,13,11])*.85/.9,t*.9*255]);webp(D,'d6.webp');D[...,3]*=A;webp(D,'df6.webp')
-    N['06']=dict(ar=w/Hh,up=UP/Hh,back=1180/K/Hh,q=1152*K/780,cx=590/1152,floor=(1470+UP)/Hh,grow=.62/(543*1152*K/780),px=-7.5)
-if do('legs'):
-    # ---- the rest of Wang Lan. Her portrait stops at the top of her trousers, and with the whole doorway showing you can see further down than that
-    t=(H/'lesson06.py').read_text();a,b=t.index('# ---- cut from her grey'),t.index('# ---- her six faces');g={'cv2':cv2,'np':np,'H':H,'f32':f32};exec(t[a:b],g);C,AL=g['C'],g['AL']
-    Y0,Y1=1700,2830;W2=1280;SS=2;L=np.zeros(((Y1-Y0)*SS,W2*SS,4),f32);BL,IN=(58,42,34),(24,21,20)
-    def crv(p,n=14):
-        p=f32(p);o=[]
-        for i in range(len(p)):
-            a,b,c,d=p[i-1],p[i],p[(i+1)%len(p)],p[(i+2)%len(p)]
-            for u in np.arange(n)/n:o.append(.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u**3))
-        return f32(o)
-    q=lambda p:np.int32(np.round((f32(p)-f32([0,Y0]))*SS*16))
-    def fill(p,c,clip=None):
-        m=np.zeros(L.shape[:2],np.uint8);cv2.fillPoly(m,[q(p)],255,cv2.LINE_AA,4);m=m.astype(f32)/255
-        if clip is not None:m=m*clip
-        L[...,:3]=L[...,:3]*(1-m[...,None])+f32(c)*m[...,None];L[...,3]=np.maximum(L[...,3],m);return m
-    def line(p,wd=6,c=IN,close=False):
-        m=np.zeros(L.shape[:2],np.uint8);cv2.polylines(m,[q(p)],close,255,int(wd*SS),cv2.LINE_AA,4);m=m.astype(f32)/255;L[...,:3]=L[...,:3]*(1-m[...,None])+f32(c)*m[...,None];L[...,3]=np.maximum(L[...,3],m)
-    flip=lambda p,on:[(1272-x if on else x,y) for x,y in p]
-    SK,SKD=(164,193,239),(124,151,191);BK,BK2=(28,30,30),(34,36,38);BLU,BLD=(139,116,90),(110,88,62)
-    for r in(0,1):                                                   # shoes, ankles, trousers
-        F=lambda p:flip(p,r)
-        ank=F([(446,2690),(530,2690),(527,2745),(450,2745)]);fill(ank,SKD);line(ank[1:3]);line([ank[0],ank[3]])
-        sh=crv(F([(441,2738),(490,2752),(534,2738),(545,2768),(541,2797),(505,2808),(455,2806),(424,2797),(426,2768)]));fill(sh,(66,56,60));line(sh,6,IN,True)
-        leg=F([(318,1980),(340,2140),(378,2350),(412,2560),(428,2712),(546,2712),(566,2560),(598,2350),(624,2140),(640,2030),(640,1900),(330,1900)]);m=fill(leg,BK2);fill(F([(560,1900),(642,1900),(640,2030),(624,2140),(598,2350),(566,2560),(546,2712),(505,2712),(522,2500),(545,2250)]),BK,m);line(leg[:9])
-        line(F([(470,2080),(462,2300),(474,2520),(482,2700)]),3,(20,21,23))
-    for r in(0,1):                                                   # cardigan down to its hem, then hands
-        F=lambda p:flip(p,r);car=F([(268,1890),(262,1960),(256,2050),(262,2076),(330,2090),(410,2092),(462,2084),(474,2070),(480,1960),(486,1890)]);m=fill(car,BLU);fill(F([(255,1880),(302,1880),(306,1960),(312,2095),(240,2095)]),BLD,m);line(car);line(F([(262,2040),(330,2054),(410,2056),(474,2040)]),3,(70,54,38));line(F([(441,1890),(434,1980),(428,2052)]),3,(70,54,38))
-        hand=crv(F([(172,1880),(165,1916),(158,1960),(154,2010),(157,2062),(168,2108),(186,2142),(203,2147),(219,2124),(232,2082),(246,2052),(260,2060),(272,2038),(272,1995),(268,1955),(264,1916),(258,1880)]));m=fill(hand,SK);fill(crv(F([(140,1890),(180,1905),(176,1980),(180,2060),(196,2130),(210,2170),(150,2160)])),SKD,m);line(hand,6,IN,True)
-        for a,b in(((186,2070),(192,2136)),((210,2066),(212,2128))):line(F([a,b]),3,(70,84,120))
-    L=cv2.resize(L,(W2,Y1-Y0),interpolation=cv2.INTER_AREA);n=1916-Y0;k=np.clip((np.arange(n)-(n-10))/10,0,1)[:,None]      # her own pixels as far as they go
-    a=AL[Y0:1916]*(1-k)+L[:n,:,3]*k;c=C[Y0:1916]*(1-k[...,None])+L[:n,:,:3]*k[...,None];L[:n]=np.dstack([c,a])
-    S=.46;OY=72;y0=900;hh=round(OY+Y1*S)-y0;M=f32([[S,0,390-640*S],[0,S,OY+Y0*S-y0]]);sm=lambda i:cv2.warpAffine(cv2.GaussianBlur(i,(0,0),.75),M,(780,hh),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
-    a=sm(L[...,3]).clip(0,1);body=np.where(a[...,None]>.004,sm(L[...,:3]*L[...,3:])/np.maximum(a,.004)[...,None],0).clip(0,255);x=np.arange(780)[None,:].astype(f32);t=np.clip((x-210)/360,0,1);t=t*t*(3-2*t)
-    body=body*(f32([.70,.83,.95])*(1-t[...,None])+f32([.66,.75,.85])*t[...,None])*.78*(1-.18*(np.arange(hh)[:,None,None]/hh));a[:2]=0;webp(np.dstack([body,a*255]),'wl-legs.webp');N['legs']=dict(top=y0/2+0,h=hh/2)
+    N['06']=dict(ar=w/Hh,up=UP/Hh,back=1180/K/Hh,q=1152*K/780,cx=590/1152,floor=(1446+UP)/Hh,grow=910/1152/(814.4-62),px=-7.5)
+if do('wanglan'):
+    # ---- all of Wang Lan, from Jake's full drawing of her (l6-wanglan-full.webp). It lines up with her portrait, so her own face goes back in and her eyes and mouths still fit
+    t=(H/'lesson06.py').read_text();a,b,c=t.index('# ---- cut from her grey'),t.index('# ---- her six faces'),t.index('# ---- to size');g={'cv2':cv2,'np':np,'H':H,'f32':f32};exec(t[a:c],g)
+    TH=3500;M=f32([[2.0081,.0058,-524.73],[-.0058,2.0081,-58.38]]);src=cv2.imread(str(H/'l6-wanglan-full.webp'));full=cv2.warpAffine(src,M,(1280,TH),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    k=t[a:b].replace("P=cv2.imread(str(H/'wanglan.png'))","P=FULL").replace('near[int(.38*h):int(.48*h),int(.40*w):int(.61*w)]=0','near[730:922,512:781]=0;near[3080:]=0').replace('near[int(.18*h):int(.33*h),int(.36*w):int(.60*w)]=0','near[345:634,460:768]=0');q={**g,'FULL':full};exec(k,q)
+    C,AL=q['C'],q['AL'];inner=np.zeros((TH,1280),np.uint8);cv2.ellipse(inner,(628,490),(150,170),0,0,360,255,-1);inner=cv2.GaussianBlur(inner.astype(f32)/255,(0,0),8)[...,None];face=np.zeros_like(C);face[:1920]=g['face'][0];C=C*(1-inner)+face*inner
+    S=.46;OY=72;HB=1690;W0=f32([[S,0,390-640*S],[0,S,OY]]);sm=lambda i:cv2.warpAffine(cv2.GaussianBlur(i,(0,0),.75),W0,(780,HB),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
+    a=sm(AL).clip(0,1);a[:8]=0;body=np.where(a[...,None]>.004,sm(C*AL[...,None])/np.maximum(a,.004)[...,None],0).clip(0,255)
+    # the same light as lesson06.py: the wall lamp on her left, and the warm room behind her round both edges
+    yy,xx=np.mgrid[:HB,:780].astype(f32);u=np.clip((xx-210)/360,0,1);u=u*u*(3-2*u);tint=(f32([.70,.83,.95])*(1-u[...,None])+f32([.66,.75,.85])*u[...,None])*(1-.22*np.clip((yy-420)/420,0,1))[...,None]
+    def rim(dx,dy,s):z=cv2.warpAffine(a,f32([[1,0,dx],[0,1,dy]]),(780,HB));return cv2.GaussianBlur(np.clip(a-z,0,1),(0,0),s)
+    R=(((rim(9,3,4)*.7+rim(4,1,1.3)*.5)*np.clip(1.1-(xx-200)/300,.0,1)+(rim(-8,3,4)*.5+rim(-4,1,1.3)*.4)*np.clip((xx-380)/160,0,1))*a)[...,None]
+    body=(body*tint+R*f32([40,112,205])*(.30+.75*body.mean(2,keepdims=True)/255)).clip(0,255)
+    at=lambda x,y:(390+(2.0081*x+.0058*y-524.73-640)*S,OY+(2.0081*y-.0058*x-58.38)*S);feet=at(575,1716)[1]
+    sh=np.zeros((HB,780),f32)                                         # a soft shadow: tight under each slipper, wide and faint under both
+    for x,y,rx,ry,al in((484,1708,80,13,.62),(662,1708,80,13,.62),(573,1706,185,24,.34)):
+        X,Y=at(x,y);d=((xx-X)/(rx*.924))**2+((yy-Y)/(ry*.924*1.35))**2;sh=1-(1-sh)*(1-al*np.exp(-d*.95))
+    oa=a+sh*(1-a);o=(body*a[...,None]+f32([12,16,30])*(sh*(1-a))[...,None])/np.maximum(oa,1e-3)[...,None];webp(np.dstack([o,oa*255]),'wl-full.webp',92)
+    N['wanglan']=dict(h=HB/2,feet=round(float(feet)/2,1))
 f=OUT/'numbers.json';o=json.loads(f.read_text()) if f.exists() else {};o.update(N);f.write_text(json.dumps(o,indent=0))
 for n in sorted(N):print(n,N[n])
