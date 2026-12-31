@@ -48,7 +48,7 @@
     can: 'Order drinks, hot or cold, say how many cups, and put it right when the wrong thing arrives.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M9 22h28c0 11-5 18-14 18S9 33 9 22z"/><path d="M37 25c7-1 7 9-2 9M18 15c-3-3 3-5 0-9M28 15c-3-3 3-5 0-9"/></svg>',
     bg: 'bg8.jpg', bgAlt: 'An old wooden teahouse in the late morning', dusk: 0,
-    view: { s: 1.2, w: 1.0, ar: 0.5574 }, // Jake's sizes: him or her, and the picture's width in screens
+    view: { s: 1.2, w: 1.0, ar: 0.5574, fill: '#573214' }, // Jake's sizes: him or her, and the picture's width in screens. fill: the front of the counter, below the picture
     who: { img: 'to-', alt: 'The teahouse owner, with silver hair and round glasses', voice: 'o-', under: 16, lean: 1.06, head: 87, e: [152, 139, 89, 53], m: [169, 199, 63, 37], desk: 'front8.png', back: 0.5625, cross: 345 },
     noise: 'teahouse',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], []] },
