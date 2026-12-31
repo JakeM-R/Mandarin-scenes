@@ -2,7 +2,7 @@
 
 *31 December 2026, branch `lessons-7-12`. Not on `main`. Waiting for Jake to play the preview and say yes.*
 
-**Preview, private to Jake:** https://claude.ai/artifact/MntAxiWtpSAVgrMgXPptSF (replaces https://claude.ai/artifact/Hn5AvPQuVEcVk5oMdedVsk, which has the old faces and backgrounds). Updated on 1 January, same link, after his first go. Made with `workshop/preview/build.py`.
+**Preview, private to Jake:** https://claude.ai/artifact/MntAxiWtpSAVgrMgXPptSF (replaces https://claude.ai/artifact/Hn5AvPQuVEcVk5oMdedVsk, which has the old faces and backgrounds). Updated late on 31 December, same link, after his first go. Made with `workshop/preview/build.py`.
 
 ## Done
 
@@ -41,7 +41,7 @@ New scripts in `workshop/test/`: `measure.py`, `bubbles.py`, `faces.py`, `compar
 - `tools/build.py` hasn't been run. Run it before anything goes to `main`, or phones keep the old version.
 - `background-life` wasn't touched. It may clash in `lesson.html` and the lesson files' `view` line.
 
-## After Jake's first go (1 January 2027)
+## After Jake’s first go (31 December, 11:55 pm)
 
 He said: generally good, but the waitress's teeth look weird when she talks, and the food and objects look unnatural in the settings. Fixed with `workshop/art/settle.py`, which remakes everything below. Not approved yet.
 
