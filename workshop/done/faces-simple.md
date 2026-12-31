@@ -1,6 +1,6 @@
 # Simpler faces: stallholder, teahouse owner, cook
 
-*31 December 2026, branch `faces-simple`, from `lessons-7-12` (77ba01f).* **Jake hasn't approved the faces yet.**
+*31 December 2026, branch `faces-simple`, from `lessons-7-12` (77ba01f).* **Jake approved all the faces on 31 December, including the points at the end.**
 
 `python3 workshop/art/faces_simple.py` makes all 32 pictures in `a/` (about 2 minutes) and prints the numbers. The lesson files, `lesson.html` and `main` weren't touched.
 
