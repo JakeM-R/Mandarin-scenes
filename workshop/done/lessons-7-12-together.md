@@ -53,3 +53,13 @@ He said: generally good, but the waitress's teeth look weird when she talks, and
 - **Checked:** Lessons 8 to 12 from start to finish at 393 x 852 (with and without the clock and home bar) and 375 x 667, though not every lesson at every size after the last small change; `play_10_12.py`, all 37; Lesson 5 against `main`, unchanged.
 - **For Lessons 13 to 24:** the pictures of things now have 24 px below the foot for the shadow, so a lesson that shows any (19 does) needs a `view` with `on`. Without it they come out small and too high.
 - `background-life` may have its own copies of `bg8`, `bg9`, `bg10`, `bg12` and their `front`s. Run `settle.py` again after joining it; it starts from `workshop/sizing/pics/a/w*.jpg`.
+
+## After his second look (1 January 2027)
+
+He said the empty steamer (9), the steamer (10) and the menu (12) were wrong, and asked for a small piece of paper under the bao buns. Not approved yet. All in `settle.py`.
+
+- **Shadows follow each thing's own round base.** They were flat and at its lowest point, so curved things seemed to hover at the sides.
+- **Empty steamer:** the lid leaning in mid-air is gone. What it hid is the steamer's own left half, turned over.
+- **Menu:** stands up again, with a shadow along its bottom edge, and a warmer red.
+- **Paper** under `i10-bun` and `i10-bigbun`, so it shows in 10 and 12. The two buns on a plate in 12 have none.
+- **Lesson 12's light** is less strong, so dishes don't all look the same peach.
