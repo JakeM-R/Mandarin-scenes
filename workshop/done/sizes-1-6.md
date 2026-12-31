@@ -34,7 +34,7 @@
 ## Checked, in simulated Chrome
 
 - All six against the sizing page at his sizes, 393 x 852 and 375 x 667: the same.
-- `play.py` 01 to 06 start to finish, right and wrong answers, no errors. `catches.py`: all good (run it alone, it misses taps on a busy machine). All six again in the preview itself.
+- `play.py` 01 to 06 start to finish, right and wrong answers, no errors. `catches.py`: all good. It used to fail now and then on the wrong hotel, on every version: it dropped its answer when a tap timed out. Fixed. All six again in the preview itself.
 - Every line of all six in a bubble at four screen setups: none leaves the screen or covers anyone's eyes.
 - Lessons 7 to 21 open with the same layout numbers as on `lessons-7-12`. Checked before the bubble change, which only touches lessons with `q` in their `view`.
 

@@ -20,10 +20,10 @@ def run(b,les,S,answers,part=None,rnd=None,name='Jake'):
         if q['end']:break
         try:
             if q['tiles']:
-                T=q['tiles'];task=next((k for k in answers if k in q['note'] and answers[k]),None);w=answers[task].pop(0) if task else norm(g.evaluate("__G[0]")).replace('{N}',name)
+                T=q['tiles'];task=next((k for k in answers if k in q['note'] and answers[k]),None);w=answers[task][0] if task else norm(g.evaluate("__G[0]")).replace('{N}',name)
                 d=''.join(q['mine']);U=g.evaluate("[...document.querySelectorAll('#me .tile:not(.used)')].map(e=>(e.querySelector('b')||e).textContent)")
                 for x in play.solve(w[len(d):] if w.startswith(d) else w,U) or []:g.locator('#me .tile:not(.used)').filter(has=g.locator(f'b:text-is("{x}")')).first.click(timeout=400)
-                g.locator('#me button.go').click(timeout=400);g.wait_for_timeout(120)
+                g.locator('#me button.go').click(timeout=400);task and answers[task].pop(0);g.wait_for_timeout(120)   # used up only once the tap has landed
             elif q['go']:g.locator('#me .go').first.click(timeout=300)
         except Exception:pass
     end=g.inner_text('#pg');V=json.loads(g.evaluate('localStorage.scene'));heard=g.evaluate('__heard');c.close();return dict(heard=heard,home=home,seen=seen,notes=notes,end=end,V=V,er=er,shut=shut,tale=tale)
