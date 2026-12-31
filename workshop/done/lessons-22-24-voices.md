@@ -16,7 +16,7 @@
 **The sung lines** (`sing22.py`)
 
 - The model says the words on level tones, then each syllable is stretched and moved to its note. The good ones are within 2 cents of the tune.
-- `w-22-songbad`: starts right, flat from the third note, down to half a tone-step and more off, and the last note cracks.
+- `w-22-songbad`: starts right, flat from the third note by about 1 to 3 semitones, and the last note cracks.
 - `w-22-songbad2`: faster, louder, some notes flat and some sharp, last note about two semitones sharp and held.
 - `w-24-songbad`: flat on every note by 90 to 450 cents, unevenly on purpose. Evenly flat only sounds like a lower key.
 - 好听吗？ is spoken.
