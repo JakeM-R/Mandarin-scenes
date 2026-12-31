@@ -63,3 +63,14 @@ He said the empty steamer (9), the steamer (10) and the menu (12) were wrong, an
 - **Menu:** stands up again, with a shadow along its bottom edge, and a warmer red.
 - **Paper** under `i10-bun` and `i10-bigbun`, so it shows in 10 and 12. The two buns on a plate in 12 have none.
 - **Lesson 12's light** is less strong, so dishes don't all look the same peach.
+
+## Background movement joined (1 January 2027)
+
+Jake: "all looks good now", except that the background movement wasn't in. `background-life` (7307eb7) is merged in f90dd08. The branch itself wasn't changed.
+
+- Every counter's back edge and everything above it is the same picture it was drawn for, so nothing needed moving. Photographed at 393 x 852 and 375 x 667: all of it stays behind the people and the counters.
+- New: Lesson 11's jacket and jumper sway a little with the clothes behind them (`hang` in `lesson.html`). Off with reduced motion.
+- `workshop/preview/build.py` now brings the moving pictures along.
+- `workshop/test/life.py`: no errors, nothing bad. Lessons 7 to 12 play from start to finish with it on.
+- It also adds movement to **Lessons 4 to 6, which are live.** They aren't in this preview, and they change on `main` when this branch goes there.
+- `sw.js` is rebuilt. Rebuild it again if anything changes before `main`.
