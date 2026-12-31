@@ -27,8 +27,9 @@
     can: 'Say good morning, say what you like and what you don’t, and send back a breakfast you never asked for.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M7 36c-3-13 6-22 17-22s20 9 17 22c-1 3-33 3-34 0z"/><path d="M24 14v8M16 17l4 6M32 17l-4 6"/></svg>',
     bg: 'bg10.jpg', bgAlt: 'A street breakfast stall in the early sun', dusk: 0,
+    view: { s: 1.0, w: 1.16, ar: 0.5574 }, // Jake's sizes: him or her, and the picture's width in screens
     // Li Ming behind a table, in early light. His eyes and mouth stay where they always are
-    who: { li: 1, img: 'lm-', alt: 'Li Ming, in a navy jacket and red scarf', under: 38, lean: 1.06, head: 2, desk: 'front10.png', back: 1180 / 1688, cross: 345 },
+    who: { li: 1, img: 'lm-', alt: 'Li Ming, in a navy jacket and red scarf', under: 38, lean: 1.06, head: 2, desk: 'front10.png', back: 0.5419, cross: 345 },
     noise: 'street',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
     fin: ['l10-bye', 'l10-bye'],

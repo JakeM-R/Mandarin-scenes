@@ -39,7 +39,8 @@
     can: 'Order, react and pay in a busy restaurant, using everything from this chapter. No new words, and no help.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M12 13h24c7 6 7 16 0 22H12c-7-6-7-16 0-22z"/><path d="M24 5v8M16 13v22M24 13v22M32 13v22M24 35v8"/></svg>',
     bg: 'bg12.jpg', bgAlt: 'A busy restaurant in the evening, lit by red lanterns', dusk: 0,
-    who: { she: 1, img: 'wt-', alt: 'The waitress, with a topknot and a coral hair clip', voice: 'x-', under: 16, lean: 1.06, head: 50, e: [138, 134, 114, 52], m: [158, 176, 75, 56], desk: 'front12.png', back: 1180 / 1688, cross: 345 },
+    view: { s: 1.25, w: 1.13, ar: 0.5574 }, // Jake's sizes: him or her, and the picture's width in screens
+    who: { she: 1, img: 'wt-', alt: 'The waitress, with a topknot and a coral hair clip', voice: 'x-', under: 16, lean: 1.06, head: 50, e: [138, 134, 114, 52], m: [158, 176, 75, 56], desk: 'front12.png', back: 0.6081, cross: 345 },
     noise: 'restaurant', bed: 'restaurant-bed',
     scene: { arrive: [], meet: [], cut: [[]] },
     fin: ['x-bye', 'x-bye'],
