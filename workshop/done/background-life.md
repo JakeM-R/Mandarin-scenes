@@ -34,7 +34,7 @@ Cut by Jake: rain at the hotels, headlights on the airport windows, the umbrella
 ## Checked
 
 - `python3 workshop/test/life.py`: each thing starts at its moment, stops when you leave, stays off with reduced motion, and isn't in other lessons.
-- `play.py` for Lessons 5 to 9 and `play_10_12.py` finish with no errors on this version. Lesson 4 was played through just before two small last changes to when things start.
+- `play.py` for Lessons 4 to 9 and `play_10_12.py` finish with no errors on this version.
 - They mention the speech bubble sitting 10 to 16 px from the top in Lesson 8, and sometimes 10. In Lesson 8 it did the same before this work.
 - `workshop/life/shots.py`: pictures of everything partway, at 393 x 852 and 375 x 667.
 
