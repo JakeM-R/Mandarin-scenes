@@ -29,7 +29,6 @@
   { "lesson": "16", "name": "z-16-hoursq", "who": "Cook", "text": "到上海要几个小时？", "speed": "natural" },
   { "lesson": "16", "name": "z-16-h2", "who": "Cook", "text": "两个小时。", "speed": "natural" },
   { "lesson": "16", "name": "z-16-h3", "who": "Cook", "text": "三个小时。", "speed": "natural" },
-  { "lesson": "16", "name": "z-16-h5", "who": "Cook", "text": "五个小时。", "speed": "natural" },
   { "lesson": "16", "name": "z-16-two", "who": "Cook", "text": "两点。", "speed": "natural" },
   { "lesson": "16", "name": "z-16-fifteen", "who": "Cook", "text": "十五分钟。", "speed": "natural" },
   { "lesson": "16", "name": "z-16-pretty", "who": "Cook", "text": "上海人都非常好看！", "speed": "natural" },
