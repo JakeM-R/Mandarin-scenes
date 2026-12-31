@@ -42,29 +42,36 @@ def under(img,m,n=4,r=6):
 # 5: the curtain only ever billows out over its own edge, so nothing behind it shows
 i=im(5);c=shape(i.shape,('p',[(562,892),(635,892),(633,960),(629,991),(625,1020),(619,1046),(609,1078),(598,1101),(588,1116),(577,1132),(566,1128),(563,1000)]))
 sheet(5,{'curtain':(i,soft(c,.7))})
-# 8: the hanging leaves
-i=im(8);h=cv2.cvtColor(i,cv2.COLOR_BGR2HSV);z=shape(i.shape,('p',[(118,18),(185,8),(200,50),(235,70),(248,180),(240,290),(236,408),(200,408),(192,262),(148,190),(140,80)]))
-b,g,r=[i[...,k].astype(int) for k in range(3)]
-leaf=((g>r*.93)&(g-b>g*.2)&(g>18)).astype(np.uint8)*255;leaf[z<127]=0;leaf=cv2.morphologyEx(leaf,cv2.MORPH_OPEN,np.ones((2,2),np.uint8))
-# the thin dark stems and outlines right beside a leaf belong to it
-dark=((cv2.GaussianBlur(i,(0,0),7).astype(int).sum(2)-i.astype(int).sum(2)>30)&(z>127)&(grow(leaf,4)>127)).astype(np.uint8)*255
-k,lab,st,_=cv2.connectedComponentsWithStats(cv2.bitwise_or(leaf,dark));v=np.zeros_like(leaf)
+# 8: the hanging leaves, and only the leaves: no wall or window frame may come with them
+i=im(8);z=shape(i.shape,('p',[(118,18),(185,8),(200,50),(235,70),(248,180),(246,196),(232,230),(231,408),(200,408),(197,262),(148,190),(140,80)]),('p',[(174,226),(198,226),(198,263),(174,263)]))
+b,g,r=[i[...,k].astype(int) for k in range(3)];lum=i.astype(int).sum(2)
+leaf=((g>r*.93)&(g-b>g*.2)&(g>18)&(z>127)).astype(np.uint8)*255
+# one leaf has turned yellow
+yel=np.zeros_like(leaf);yel[232:262,174:197]=255;leaf[(yel>0)&(g>r*.8)&(g-b>52)]=255
+k,lab,st,_=cv2.connectedComponentsWithStats(leaf);core=np.zeros_like(leaf)
 for q in range(1,k):
-    if st[q,4]>14:v[lab==q]=255
-v=cv2.morphologyEx(v,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8))
-# what's still there after filling, a stem or a yellow leaf, is hanging leaves too
-for _ in range(3):
-    f=fill(i,grow(v,3),5);med=cv2.medianBlur(f,25);d=np.abs(f.astype(int)-med).sum(2);green=f[...,1].astype(int)-f[...,2]-(med[...,1].astype(int)-med[...,2]);odd=(((d>34)|(green>9))&(z>127)&(grow(v,9)>127)).astype(np.uint8)*255
-    wall=shape(i.shape,('p',[(196,215),(228,215),(234,300),(232,408),(196,408)]),('p',[(172,228),(194,228),(194,262),(172,262)]),('p',[(158,170),(186,200),(186,232),(160,215)]));beam=(green>9).astype(np.uint8)*255
-    v=cv2.bitwise_or(v,np.where(wall>0,odd,cv2.bitwise_and(odd,beam)))
-# the lower wall runs straight up and down, so there each column is filled from what shows above and below the leaves
-u,a=under(i,v,3,5);gm=grow(v,3);t=i.astype(np.float32).copy();y0,y1=266,430
+    if st[q,4]>(12 if st[q,1]<170 else 5):core[lab==q]=255
+core=cv2.morphologyEx(core,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8))
+# their dark outline: up to 2 px round them, where it's darker than the wall behind
+wall=cv2.medianBlur(i,31).astype(int).sum(2);edge=np.where((grow(core,2)>0)&(lum<wall-45),255,0).astype(np.uint8);body=cv2.bitwise_or(core,edge)
+# the stems, traced by eye and then matched to the painted line
+hat=cv2.morphologyEx(cv2.cvtColor(i,cv2.COLOR_BGR2GRAY),cv2.MORPH_BLACKHAT,np.ones((7,7),np.uint8));near=np.zeros_like(leaf)
+for l in([(170,165),(167,190),(171,202),(176,220),(180,235)],[(203,208),(210,225),(208,243),(210,258),(208,278),(208,293),(210,315),(210,340),(211,353),(214,365),(220,385),(227,391)],[(220,385),(217,395),(214,405)]):cv2.polylines(near,[np.array(l,np.int32)],False,255,7)
+stem=np.where((hat>16)&(near>0),255,0).astype(np.uint8);pale=shape(i.shape,('p',[(166,190),(204,194),(212,214),(225,218),(225,408),(204,408),(204,264),(192,246),(166,222)]));bits=np.where((hat>13)&(pale>0)&(grow(core,8)>0),255,0).astype(np.uint8);body=cv2.bitwise_or(body,cv2.bitwise_or(stem,bits))
+# colour at the very edge comes from the leaf, not from what's behind it
+col=fill(i,np.where((grow(body,3)>0)&(body==0),255,0).astype(np.uint8),2);m=grow(body,2);u=fill(i,m,5)
+far=grow(m,3);t=i.astype(np.float32).copy();y0,y1=266,470
 for x in range(184,246):
-    ok=np.where(gm[y0:y1,x]==0)[0]
+    ok=np.where(far[y0:y1,x]==0)[0]
     if len(ok)>6:
-        for c in range(3):t[y0:y1,x,c]=np.interp(np.arange(y1-y0),ok,cv2.blur(t[y0:y1,x,c][ok].reshape(-1,1),(1,7)).ravel())
-t=np.where(gm[...,None]>0,t,i).astype(np.uint8);w=np.clip((np.arange(i.shape[0])-262)/8,0,1)[:,None,None];u=(u*(1-w)+t*w).astype(np.uint8)
-sheet(8,{'under':(u,a),'vine':(i,soft(grow(v,1),.8))})
+        for c in range(3):t[y0:y1,x,c]=np.interp(np.arange(y1-y0),ok,cv2.medianBlur(t[y0:y1,x,c][ok].astype(np.uint8).reshape(-1,1),9).ravel())
+t[y0:y1]=cv2.GaussianBlur(t[y0:y1],(0,0),sigmaX=.01,sigmaY=5)
+w=np.clip((np.arange(i.shape[0])-262)/8,0,1)[:,None,None];u=(u*(1-w)+np.where(m[...,None]>0,t,i)*w).astype(np.uint8)
+# the plaster is filled from plaster only, so the window frame can't bleed into it
+pl=shape(i.shape,('p',[(140,155),(160,168),(208,206),(228,216),(228,430),(204,430),(204,263),(150,220),(140,212)]));only_pl=cv2.erode(pl,np.ones((3,3),np.uint8));
+f=cv2.inpaint(i[140:440,130:240],np.where((only_pl[140:440,130:240]<200)|(m[140:440,130:240]>0),255,0).astype(np.uint8),9,cv2.INPAINT_TELEA)
+k=np.zeros(i.shape[:2],np.float32);k[pl>127]=1;k=cv2.GaussianBlur(k,(0,0),.8)[140:440,130:240,None];on=(m[140:440,130:240,None]>0);v0=u[140:440,130:240];u[140:440,130:240]=np.where(on,v0*(1-k)+f*k,v0).astype(np.uint8)
+sheet(8,{'under':(u,soft(m,.7)),'vine':(col,soft(body,.65))})
 # 9: two lamps on their cords
 i=im(9);L={}
 for k,x,p in(('a',239.5,(178,301)),('b',628.5,(567,691))):
