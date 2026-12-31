@@ -102,6 +102,14 @@ The desk woman is `zf_099`. `voice/rec3.py` recorded her; `voice/alt.py` made th
 - **The shut door:** `who.shut` is the picture, shown while `behind` turns run. `who.head` is the space above a smaller person's head, so the bubble sits lower. `who.fade` softens the bottom edge of someone with nothing in front of them.
 - `test/catches.py` tests the wrong hotel, the room number, the shut door and the owner's greeting.
 
+## Lessons 7 to 9: voices and background sounds
+
+- **Voices:** stallholder `zf_040`, teahouse owner `zm_025`, cook `zm_096`. The lines are in `lessons-7-9-lines.json`.
+- **To record again,** in `voice/`: `rec7.py` (every line, checked by two speech recognisers), `fix7.py` and `carry7.py` (more takes of unclear ones), then `put7.py`, which copies the clips into `a/` and fills in the mouth movements.
+- **Tones the model gets wrong by itself** are corrected in `FIX` in `rec7.py`: 有 rises in 没有饺子 and 也有米饭, and 一 stays first tone in 二十一块.
+- **A short line that comes out unclear** is better said at the end of a longer sentence, keeping the end: `carry7.py`.
+- `voice/ambience.py` makes `market.mp3`, `teahouse.mp3` and `kitchen.mp3`, 12 seconds each. They loop without a gap in the sound. The murmur is Kokoro voices that nobody in the app has.
+
 ## Rewards
 
 - `rewards.js` holds all of it: the notebook's bits of paper (`KEEPS`, `PAPER`), the hotel key, the paintings and the cat. It draws its own objects, so none of it needs the room's light worked out again.
