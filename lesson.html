@@ -37,7 +37,12 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 #cam,#dusk{position:absolute;inset:0;overflow:hidden}
 #pan{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(calc(-50% + var(--px,0px)),var(--by,0px)) scale(var(--z,1));transition:transform .7s cubic-bezier(.3,0,.2,1)}
 #pan.on{transition:transform 3s cubic-bezier(.35,0,.3,1)}
-#desk{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(-50%,var(--by,0px));transition:transform .7s cubic-bezier(.3,0,.2,1);pointer-events:none}#desk img{display:block;width:100%;height:100%}
+#desk{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(-50%,var(--by,0px));transition:transform .7s cubic-bezier(.3,0,.2,1);pointer-events:none}#desk>img{display:block;width:100%;height:100%}#tray{position:absolute;left:0;right:0;bottom:calc(100% - var(--edge,71.5%));display:flex;justify-content:center;align-items:flex-end;gap:10px}#tray img{display:block;height:74px;width:auto}#tray img.new{animation:up .35s ease-out backwards}
+/* the bill */
+#slip{position:absolute;right:16px;top:calc(var(--sa,0px) + 60px);z-index:4;min-width:138px;padding:14px 16px 16px;background:#f7f3ea;color:#2a3350;transform:rotate(1.6deg);box-shadow:0 6px 18px rgba(0,0,0,.4);animation:up .35s ease-out backwards}#slip[hidden]{display:none}#slip div{display:flex;justify-content:space-between;gap:20px;align-items:baseline;margin-top:5px;font-size:18px}#slip .w{align-items:flex-start}#slip b{font-size:21px;font-weight:400}
+@media(max-height:720px){#slip{right:10px;padding:7px 12px 9px;min-width:0}#slip div{margin-top:2px;font-size:16px;gap:14px}#slip .w{flex-direction:row;align-items:baseline;gap:6px}#slip b{font-size:18px}}
+/* money to pay with */
+.cash{display:flex;gap:8px;justify-content:center}.cash button,.pile span{min-width:62px;min-height:56px;border-radius:7px;font-size:20px;color:#1b2030;box-shadow:0 2px 0 #0a0d18;display:grid;place-items:center}.pile{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;min-height:44px;align-items:center}.pile span{min-width:46px;min-height:36px;font-size:16px}.n1{background:#c9d3a0}.n5{background:#cbb3d6}.n10{background:#a9c3dd}.n20{background:#ddbb93}
 #bg,#frm{position:absolute;left:0;top:0;width:100%;height:auto}#sky,#hall{position:absolute;inset:0}
 .wk{position:absolute;left:0;overflow:hidden;will-change:transform}.wk div{width:1200%;height:100%;background-size:100% 100%;animation:st 1.12s steps(12) infinite;will-change:transform}@keyframes st{to{transform:translateX(-100%)}}
 .wk.rf{opacity:.2}
@@ -141,8 +146,9 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 <body>
 <div id="app">
 <div id="cam"><div id="pan"><img id="bg" alt=""><img id="taxi" alt="" hidden><img id="shut" alt="" hidden><div id="sky"></div><img id="frm" alt="" hidden><div id="hall"></div></div><div id="dusk"></div>
-<div id="li" class="off" data-p><div id="br"><img src="a/body.png" alt="Li Ming, in a navy jacket and red scarf" style="left:0;top:0;width:390px;height:455px"><img class="e" id="e1" src="a/eyes1.png" alt=""><img class="e" id="e4" src="a/eyes4.png" alt=""><img class="e" id="e5" src="a/eyes5.png" alt=""><img class="m" id="m2" src="a/mouth2.png" alt=""><img class="m" id="m3" src="a/mouth3.png" alt=""><img class="m" id="m4" src="a/mouth4.png" alt=""><img class="m" id="m5" src="a/mouth5.png" alt=""></div></div><div id="desk" hidden><img alt=""></div><div id="floor"></div><div id="veil"></div></div>
+<div id="li" class="off" data-p><div id="br"><img src="a/body.png" alt="Li Ming, in a navy jacket and red scarf" style="left:0;top:0;width:390px;height:455px"><img class="e" id="e1" src="a/eyes1.png" alt=""><img class="e" id="e4" src="a/eyes4.png" alt=""><img class="e" id="e5" src="a/eyes5.png" alt=""><img class="m" id="m2" src="a/mouth2.png" alt=""><img class="m" id="m3" src="a/mouth3.png" alt=""><img class="m" id="m4" src="a/mouth4.png" alt=""><img class="m" id="m5" src="a/mouth5.png" alt=""></div></div><div id="desk" hidden><img alt=""><div id="tray" aria-live="polite"></div></div><div id="floor"></div><div id="veil"></div></div>
 <div id="ph" class="gone" aria-hidden="true"></div>
+<div id="slip" hidden></div>
 <div id="ttl"></div>
 <button id="bub" class="gone"></button>
 <div id="me"></div>
@@ -158,6 +164,12 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 <script src="lesson04.js"></script>
 <script src="lesson05.js"></script>
 <script src="lesson06.js"></script>
+<script src="lesson07.js"></script>
+<script src="lesson08.js"></script>
+<script src="lesson09.js"></script>
+<script src="lesson10.js"></script>
+<script src="lesson11.js"></script>
+<script src="lesson12.js"></script>
 <script>
 {
 const ALL=Object.keys(LESSONS).sort(),ask=new URLSearchParams(location.search).get('l'),ID=LESSONS[ask]?ask:'01',NEXT=ALL[ALL.indexOf(ID)+1],$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)');
@@ -231,7 +243,7 @@ const btn=(t,f,c='big')=>{const b=document.createElement('button');b.className=c
 const wait=f=>new Promise(r=>f(r));
 const clear=()=>{me.innerHTML=''};
 const page=h=>{clear();bub.className='gone';$('top').hidden=true;pg.hidden=false;pg.innerHTML=h;pg.scrollTop=0;fit(1)};
-const stop=()=>{run++;phone();hush();mood('wait')};
+const stop=()=>{run++;phone();$('slip').hidden=true;hush();mood('wait')};
 const move=async(x,enter)=>{const l=$('li'),id=run;if(enter){l.style.transition='none';l.classList.add('off');l.offsetWidth;l.style.transition=''}l.classList.add('walk');l.classList.remove('off');PX=x;root('--x',x+'px');fit();await sleep(enter?1750:1300,id);l.classList.remove('walk')};
 $('leave').onclick=()=>{stop();home()};
 // ---------- the hall is busy: travellers on the floor, traffic in the sky (u is one pixel of the background)
@@ -278,7 +290,7 @@ const note=(t,c='')=>{let n=me.querySelector('.note');if(!n)n=el('<p class="note
 const RIGHT=['That’s right.','Yes, that’s it.','Right.','Exactly.'];let rn=0;
 // what happens when you're right: you see it, you hear it, he answers
 const right=async(q,mine,en)=>{const id=run;me.querySelectorAll('.tiles,.go,.sm').forEach(e=>e.remove());mine&&mine.classList.add('ok');note(RIGHT[rn++%4]+(en?` <span class="mu">${esc(en)}</span>`:''),'ok');mood('happy');await chime('ok');guard(id);await sleep(160);
-  const c=q.then&&clip(q.then);if(c)await speak(c,{m:'happy',g:q.tg});if(q.tn){note(zhed(q.tn));await beat(Math.max(4200,q.tn.split(' ').length*360))}else await beat(c?1300:900)};
+  const c=q.then&&clip(q.then);if(q.served)tray(q.served);if(c)await speak(c,{m:q.tm||'happy',g:q.tg});if(q.tm)mood(q.tm);if(q.tn){note(zhed(q.tn));await beat(Math.max(4200,q.tn.split(' ').length*360))}else await beat(c?1300:900)};
 // ---------- your line
 const say1=(line,o={})=>wait(done=>{const id=run;const m=o.el||el('<div class="ws mine"></div>',me);m.innerHTML='';let i=0;const b=line.map((z,n)=>{const e=btn(word(z,{t:tones(z,line[n+1]).length?tones(z,line[n+1]):[],p:o.q&&n==line.length-1?'？':''}),()=>{if(n!=i)return;if(playing)quiet();e.className='wd said';i++;if(b[i])b[i].className='wd now';else setTimeout(()=>{if(id===run)done(m)},260)},'wd '+(n?'todo':'now'));m.append(e);return e})});
 const ASK=/什么|吗|呢|哪/;
@@ -304,14 +316,25 @@ const nudge=(n,why,good,tiles)=>{if(L.alone&&n>1)n--;const g=norm(good),f=tiles.
 // ---------- what the notebook remembers: words you got right from memory, and words you missed
 const words=t=>cutup(t).map(x=>x.z);
 const mark=(a,ok,goods)=>{const said=words(a.k);if(ok){if(a.help)PROGRESS.seen(S,WL,said);else PROGRESS.test(S,WL,said,[],a.ms)}else{const g=goods.map(x=>words(norm(x))).map(x=>[x,x.filter(z=>!said.includes(z))]).sort((p,q)=>p[1].length-q[1].length)[0];PROGRESS.test(S,WL,[],g[1])}save()};
+// ---------- things on the counter. A list of pictures; an empty list clears it
+const tray=l=>{const e=$('tray'),was=[...e.children].map(x=>x.dataset.p);if(!l||PR)l=[];if(''+l==''+was)return;e.innerHTML=l.map((p,i)=>`<img data-p="${p}" class="${was[i]==p?'':'new'}" src="a/${p}.png" alt="${p.slice(3)}">`).join('')};
+// ---------- the bill: dishes and what each costs, never the total. She says that
+const slip=l=>{const e=$('slip');e.hidden=!l;if(l)e.innerHTML=l.map(([z,n])=>`<div>${W(z,0)}<span>${n}</span></div>`).join('')};
+// ---------- paying: tap notes, then put them down. Comes back as the answer '十八块', like any other
+const NUM=['','一','二','三','四','五','六','七','八','九'],kuai=n=>(n>19?NUM[Math.floor(n/10)]:'')+(n>9?'十':'')+NUM[n%10]+'块';
+const cash=(speak)=>wait(done=>{const t0=performance.now(),pile=el('<div class="pile"></div>',me),row=el('<div class="cash"></div>',me),got=[];const sum=()=>got.reduce((a,b)=>a+b,0);
+  const go=btn('Put it down',()=>{const n=sum();me.querySelectorAll('.cash,.go,.sm').forEach(e=>e.remove());done({paid:n,k:kuai(n),l:[kuai(n)],ms:Math.round(performance.now()-t0),help:0,m:pile})},'go');
+  const p=()=>{pile.innerHTML=got.length?'':'<span style="background:none;box-shadow:none;color:var(--dim)">Tap your notes</span>';got.forEach((n,i)=>pile.append(btn(n,()=>{got.splice(i,1);p()},'')));[...pile.querySelectorAll('button')].forEach(b=>{const n=+b.textContent;b.outerHTML;b.className='n'+n;b.style.cssText='min-width:44px;min-height:44px;border-radius:6px;color:#1b2030'});go.disabled=!got.length;[...row.children].forEach(b=>b.disabled=sum()+ +b.textContent>60)};
+  for(const n of[1,5,10,20])row.append(btn(n,()=>{if(sum()+n<=60){got.push(n);p()}},'n'+n));me.append(go);if(speak)me.append(btn('Say something',()=>{me.querySelectorAll('.cash,.pile,.go,.sm').forEach(e=>e.remove());done(null)},'sm'));p()});
 // ---------- the taught beats
-async function step(q){phone(q.show);
+async function step(q){phone(q.show);tray(q.tray);
   const id=run;clear();q={...q};
   if(q.k=='ear'){q.r=mix(q.r);note(zhed(q.n));const pips=el(`<div class="pips">${q.r.map(()=>'<i></i>').join('')}</div>`,me),pair=el('<div class="pair"></div>',me);let pick;const b=q.o.map((t,i)=>btn(esc(t),()=>pick&&pick(i),''));pair.append(...b);hideBub();await sleep(500);
     for(let n=0;n<q.r.length;n++){const [c,a]=q.r[n];for(;;){const got=wait(r=>pick=r);speak(c,{hide:1}).catch(()=>{});const x=await got;pick=null;guard(id);quiet();b.forEach(e=>e.className='');
         if(x==a){b[x].className='yes';pips.children[n].className='d';note('Right.','ok');mood('happy');await chime('ok');guard(id);bubble(c);await beat(1500);b[x].className='';note(zhed(q.n));mood('wait');break}
         b[x].className='nah';note(he('No. Here’s what he said.'),'no');await chime('no');guard(id);await speak(c);await beat(1500);b[x].className='';note(zhed(q.n))}}
     return true}
+  if(q.k=='pay'){hideBub();for(let miss=0;;miss++){clear();if(!miss)note(zhed(q.n));await speak(miss&&L.clips[q.c+'-s']?q.c+'-s':q.c,{hide:miss<2});if(miss)note(q.why+' Listen again.','no');const a=await cash();guard(id);if(a.paid==q.sum){await right(q,null,'');return !miss}mood('puzzled');q.why=`That’s ${a.paid} kuai.`;await chime('no');guard(id)}}
   if(q.k=='free'){hideBub();if(q.c){note(zhed(q.n));await speak(q.c,{hide:1})}for(let miss=0;;miss++){clear();if(miss&&q.c)await speak(q.c,{hide:1});if(miss)note(nudge(miss,q.why,q.ok[0],q.tiles),'no');else note(zhed(q.n));
       const a=await free({...q,peek:!!q.c});guard(id);if(!miss)mark(a,q.ok.includes(a.k),q.ok);if(q.ok.includes(a.k)){await right(q,a.m,miss?'':EN2(a.l));return !miss}
       mood('puzzled');a.m.classList.add('no');q.why=L.why[a.k]?L.why[a.k]:L.en[a.k]?`That’s “${esc(EN2(a.l))}”`:fault(a.k,q.ok);if(!L.why[a.k]&&L.en[a.k])q.why+=/[?…!]$/.test(EN2(a.l))?'':'.';await chime('no');guard(id)}}
@@ -357,43 +380,44 @@ async function start(p0=0){
     if(PR)practised();
   }catch(e){if(!(e instanceof Gone)){console.error(e);home()}}}
 // ---------- the meeting, alone
+const saved=t=>[].concat(t.pick).map(k=>S[k]).join('.');
 const look=(t,vk,k)=>{for(const p in t.r)if(p.split('|').includes(k)){const x=t.r[p];return x.v?(x.v[vk]?{...x.v[vk]}:{...x,v:0}):{...x}}return{say:[(WHO.voice||'')+'what'],mood:'puzzled'}};
 async function meet(P){
   const id=run,log=[],w={noise:S.quiet!==0,tease:Math.random()<.5,tells:Math.random()<.3,sure:S.call&&Math.random()<.45};S.quiet=w.noise?0:1;save();
   $('li').classList.add('off');app.classList.toggle('shut',!!L.turns[0].behind);title(P.t).catch(()=>{});note(zhed(P.intro));me.append(btn(P.go||'Walk out',()=>{},'go'));await wait(r=>me.querySelector('.go').onclick=r);guard(id);clear();if(L.turns[0].behind){await play('knock');guard(id)}else{play(L.noise||'noise');scenery(L.scene.meet);await sleep(900)}await move(0,true);hush();
   const T=L.turns.filter(t=>t.id!='again'||w.noise),mp=L.parts.length-1;
-  for(const t of L.turns){if(t.id=='again'&&(w.wang||!w.noise))continue;if(t.id=='find'&&w.knows||w.left)continue;segs(mp,T.indexOf(t)/T.length);await turn(t,w,log)}
+  for(const t of L.turns){if(t.id=='again'&&(w.wang||!w.noise))continue;if(t.id=='find'&&w.knows||w.left)continue;if(t.only&&!t.v[saved(t)])continue;segs(mp,T.indexOf(t)/T.length);await turn(t,w,log)}
   segs(mp,1);clear();if(!w.left){await speak(L.fin[w.wang?1:0],{m:'happy'});mood('happy');await beat(1600);await away();guard(id)}
   S.runs.push({v:3,l:ID,at:new Date().toISOString(),kind:'meet',first:log.filter(x=>x.ok).length,of:log.length,turns:log.map(({id,ok,ms,help,tries})=>({id,ok,ms,help,tries}))});if(S.runs.length>200)S.runs.shift();if(!Q.done.includes(mp))Q.done.push(mp);Q.at=0;if(!S.finished.includes(ID))S.finished.push(ID);save();results(log,w)}
 async function turn(t,w,log){
-  const id=run;if(t.alt&&w.sure&&!w.wang)t={...t,...t.alt,ask:[['q'+S.call.slice(1)]]};let vk=t.v?(t.pick&&t.v[S[t.pick]]?S[t.pick]:t.wrong&&w.wang?t.wrong:rnd(Object.keys(t.v).filter(k=>k!=t.wrong&&!t.v[k].later))):null,v=vk&&t.v[vk],cur=rnd((v||t).ask),miss=0,why='';const rec={part:t.part,id:t.id,help:0,ms:null,ok:null,tries:0,ask:cur,good:(v||t).good[0]};log.push(rec);
-  if(t.keep){S[t.keep]=vk;save()}phone(v&&v.show||t.show);clear();hideBub();if(!t.behind&&app.classList.contains('shut')){app.classList.remove('shut');await sleep(1000)}if(L.places)await travel(v&&v.at||t.at);if(t.noise){mood('lean');note('A plane goes over.');jet(SKY.low);await play('noise');guard(id);clear()}
+  const id=run;if(t.alt&&w.sure&&!w.wang)t={...t,...t.alt,ask:[['q'+S.call.slice(1)]]};let vk=t.v?(t.pick&&t.v[saved(t)]?saved(t):t.wrong&&w.wang?t.wrong:rnd(Object.keys(t.v).filter(k=>k!=t.wrong&&!t.v[k].later))):null,v=vk&&t.v[vk],cur=rnd((v||t).ask),miss=0,why='';const rec={part:t.part,id:t.id,help:0,ms:null,ok:null,tries:0,ask:cur,good:(v||t).good[0]};log.push(rec);
+  if(t.keep){S[t.keep]=vk;save()}phone(v&&v.show||t.show);if(t.id==L.turns[0].id)tray([]);if(v&&v.tray||t.tray)tray(v&&v.tray||t.tray);slip(v&&v.slip);clear();hideBub();if(!t.behind&&app.classList.contains('shut')){app.classList.remove('shut');await sleep(1000)}if(L.places)await travel(v&&v.at||t.at);if(t.noise){mood('lean');note('A plane goes over.');jet(SKY.low);await play('noise');guard(id);clear()}
   await sleep(250);if(cur.length)await speak(cur[0],{hide:1,once:t.once,m:t.noise?'lean':'wait'});
-  for(;;){const good=window.__G=(v||t).good;clear();note(miss?why:esc(t.task),miss?'no':'');const a=await free({tiles:(v&&v.tiles)||t.tiles,peek:cur.length&&!t.once&&!L.alone});guard(id);
-    const r=look(t,vk,a.k),en=EN2(a.l);if(!rec.tries||r.ok&&miss==0)mark(a,!!r.ok,(v||t).good);rec.tries++;rec.help+=a.help;rec.ms??=a.ms;if(rec.ok==null){rec.ok=r.ok?1:0;rec.you=nice(a.k)}
+  for(;;){const good=window.__G=(v||t).good;clear();note(miss?why:esc(v&&v.task||t.task),miss?'no':'');let a=t.pay?await cash(1):0;guard(id);if(!a){if(t.pay)note('What do you say?');a=await free({tiles:(v&&v.tiles)||t.tiles,peek:cur.length&&!t.once&&!L.alone});guard(id)}
+    const r=look(t,vk,a.k),en=EN2(a.l);if(!a.paid&&(!rec.tries||r.ok&&miss==0))mark(a,!!r.ok,(v||t).good);if(r.set)Object.assign(S,r.set);rec.tries++;rec.help+=a.help;rec.ms??=a.ms;if(rec.ok==null){rec.ok=r.ok?1:0;rec.you=nice(a.k)}
     if(r.knows)w.knows=1;if(r.wang)w.wang=1;else if(r.ok&&t.id=='check')w.wang=0;
-    let heard=r.any?rnd(r.any):(r.say||[]).slice(0,r.asked&&r.say.length>1?-1:9);if(r.slow||r.end||r.ok&&r.noise&&w.noise)heard=[];if(r.tease&&w.tease)heard=['tease1','tease2'];if(r.ok&&t.id=='hello'&&w.tells){heard=['iam'];w.knows=1}
+    let heard=r.any?rnd(r.any):(r.say||[]).slice(0,r.asked?-1:9);if(r.slow||r.end||r.ok&&r.noise&&w.noise)heard=[];if(r.tease&&w.tease)heard=['tease1','tease2'];if(r.ok&&t.id=='hello'&&w.tells){heard=['iam'];w.knows=1}
     me.querySelectorAll('.tiles,.go,.sm').forEach(e=>e.remove());
     if(r.ok){a.m.classList.add('ok');note(RIGHT[rn++%4],'ok');mood('happy');await chime('ok');guard(id);await beat(350);
-      for(const c of heard){await speak(c,{hide:1,m:c=='tease1'?'puzzled':'happy'});await sleep(c=='tease1'?1000:300)}if(heard.length)await beat(900);if(r.ride){await travel(r.ride,{drive:1});for(const c of r.after||[])await speak(c,{m:'happy'});await beat(900)}
-      if(!r.then)return;vk=r.then;v=t.v[vk];cur=rnd(v.ask);miss=0;clear();await speak(cur[0],{hide:1,once:t.once});continue}
-    a.m.classList.add('no');const what=L.why[a.k]||(L.en[a.k]?`You said “${esc(en)}”`+(/[?…!]$/.test(en)?'':'.'):fault(a.k,good));if(rec.tries==1&&!L.en[a.k])rec.why=what;
+      for(const c of heard){await speak(c,{hide:1,m:c=='tease1'?'puzzled':r.mood||'happy'});await sleep(c=='tease1'?1000:300)}if(heard.length)await beat(900);if(r.ride){await travel(r.ride,{drive:1});for(const c of r.after||[])await speak(c,{m:'happy'});await beat(900)}
+      if(r.tray)tray(r.tray);if(!r.then)return;vk=r.then;v=t.v[vk];if(v.tray)tray(v.tray);slip(v.slip);cur=rnd(v.ask);miss=0;clear();await speak(cur[0],{hide:1,once:t.once});continue}
+    a.m.classList.add('no');const what=r.why?r.why:a.paid?`That’s ${a.paid} kuai.`:L.why[a.k]||(L.en[a.k]?`You said “${esc(en)}”`+(/[?…!]$/.test(en)?'':'.'):fault(a.k,good));if(rec.tries==1&&!L.en[a.k])rec.why=what;
     // he believes you and says nothing about it: you find out when you get there
-    if(r.next&&r.wang&&L.places&&!r.end){me.querySelectorAll('.note').forEach(e=>e.remove());mood('happy');for(const c of heard)await speak(c,{hide:1,m:'happy'});await beat(900);return}
+    if(r.quiet||r.next&&r.wang&&L.places&&!r.end){me.querySelectorAll('.note').forEach(e=>e.remove());mood('happy');for(const c of heard)await speak(c,{hide:1,m:'happy'});await beat(900);return}
     if(r.next){mood(r.mood||'happy');if(r.end&&spot().taxi){w.left=1;await away();guard(id)}note(r.wang?(r.end?L.txt.still:L.txt.believes):`${what} ${he('He')}’s told you anyway.`,'no');await chime('no');guard(id);for(const c of heard)await speak(c,{m:'happy'});me.append(btn('Carry on',()=>{},'go'));await wait(z=>me.querySelector('.go').onclick=z);guard(id);return}
     miss++;mood('puzzled');note(what,'no');await chime('no');guard(id);for(const c of heard){await speak(c,{hide:1,m:r.mood||'wait'});await sleep(500)}
-    if(r.then){vk=r.then;v=t.v[vk]}if(r.asked)cur=[r.say[r.say.length-1]];
-    const g=(v||t).good[0];why=miss<2+(L.alone||0)&&(v||t).good.some(x=>norm(x).startsWith(a.k)&&norm(x)!=a.k)?what+' That’s a start. Now say the rest too.':nudge(miss,what,g,(v&&v.tiles)||t.tiles);if(cur.length)await speak(cur[0],{slow:r.slow,once:t.once,hide:miss<3||L.alone})}}
+    if(r.then){vk=r.then;v=t.v[vk];if(v.tray)tray(v.tray)}if(r.asked)cur=[r.say[r.say.length-1]];
+    const g=(v||t).good[0];why=t.pay?what+' Listen again.':r.why&&miss<2?what:miss<2+(L.alone||0)&&(v||t).good.some(x=>norm(x).startsWith(a.k)&&norm(x)!=a.k)?what+' That’s a start. Now say the rest too.':nudge(miss,what,g,(v&&v.tiles)||t.tiles);if(cur.length)await speak(cur[0],{slow:r.slow,once:t.once,hide:miss<3||L.alone})}}
 const pace=()=>{const a=S.runs.filter(x=>x.v==3&&x.kind!='practice'&&(x.l||'01')==ID).map(x=>x.turns.map(t=>t.ms).filter(x=>x)).filter(x=>x.length).map(x=>x.reduce((p,q)=>p+q,0)/x.length/1000);if(!a.length)return'';const n=a[a.length-1].toFixed(1);return`<p class="mu">You took ${n} seconds to answer, on average${a.length>1?`. Your first time it was ${a[0].toFixed(1)}`:''}.</p>`};
 const results=(log,w)=>{const n=log.filter(x=>x.ok).length;
-page(`<h1>${w.wang?L.txt.wrong:L.txt.met}</h1><p>${n==log.length?'Every answer right first time.':`${n} of ${log.length} answers right first time.`} ${w.wang?L.txt.fix:''}</p>${pace()}<div id="go"></div><h2>What you said</h2><div id="rows"></div>`);
+page(`<h1>${w.wang?L.txt.wrong:L.txt.met.by?L.txt.met[S[L.txt.met.by]]:L.txt.met}</h1><p>${n==log.length?'Every answer right first time.':`${n} of ${log.length} answers right first time.`} ${w.wang?L.txt.fix:''}</p>${pace()}<div id="go"></div><h2>What you said</h2><div id="rows"></div>`);
 const g=$('go'),m=L.parts.length-1,on=NEXT&&S.finished.includes(ID)&&!w.wang;if(on)g.append(btn(`On to Lesson ${NEXT}`,()=>location.href='lesson.html?l='+NEXT,'big go'));g.append(btn(he('Meet him again'),()=>start(m),on?'big':'big go'),...[...new Set(log.filter(x=>!x.ok).map(x=>x.part))].slice(0,2).map(p=>btn(`Practise: ${L.parts[p].t}`,()=>start(p))),btn('Back to your room',()=>{stop();location.href='./?done='+ID}));
 log.forEach(x=>{const r=el('<div class="row"></div>',$('rows'));if(x.ask.length)el(line(he('He said'),x.ask.map(c=>L.clips[c].t).join(''),x.ask.map(said).join(' ')),r);else el(`<p class="mu">${esc(L.txt.silent)}</p>`,r);
 el(line('You said',x.you,Nm(L.en[norm(x.you)]||x.why||'')),r);if(!x.ok)el(line('Better',x.good,Nm(L.en[norm(x.good)]||'')),r)})};
 // ---------- practice: short sentences from finished lessons, picked for the words you're least sure of
 const PR1={first:0,of:0,was:{}};
 const pool=()=>{const o=[];for(const i of MINE){const X=LESSONS[i],mine=!X.who;for(const P of X.parts)if(P.again)for(const b of P.beats)o.push({...b,n:mine?b.n:b.n.replace(/\bher\b/g,'him'),then:mine?b.then:undefined,tn:undefined});
-  if(mine)for(const t of X.turns){const V=t.v?Object.entries(t.v):[[null,t]];for(const[k,v]of V){const c=v.ask[0]&&v.ask[0][0];if(!c||t.noise||v.later||t.alt)continue;const ok=v.good.map(norm);for(const s in t.r){const r=t.r[s];if((r.v&&r.v[k]?r.v[k]:r).ok)ok.push(...s.split('|'))}o.push({k:'free',c,n:'Listen, then answer him.',ok:[...new Set(ok)],tiles:v.tiles||t.tiles})}}}return o};
+  if(mine)for(const t of X.turns){const V=t.v?Object.entries(t.v):[[null,t]];for(const[k,v]of V){const c=v.ask[0]&&v.ask[0][0];if(!c||t.noise||v.later||t.alt||t.here)continue;const ok=v.good.map(norm);for(const s in t.r){const r=t.r[s];if((r.v&&r.v[k]?r.v[k]:r).ok)ok.push(...s.split('|'))}o.push({k:'free',c,n:'Listen, then answer him.',ok:[...new Set(ok)],tiles:v.tiles||t.tiles})}}}return o};
 const weak=()=>PROGRESS.weak(S,WL).filter(k=>MINE.includes(k.id));
 const set=()=>{Object.assign(PR1,{first:0,of:0,was:Object.fromEntries(Object.entries(S.w).map(([z,o])=>[z,o.n]))});const w=Object.fromEntries(weak().map(k=>[k.z,k.s]));let p=pool().map(b=>({b,l:words(b.ok[0]),r:Math.random()})),pick=[];const left={...w};
   while(pick.length<8&&p.length){p.forEach(x=>x.s=x.l.reduce((a,z)=>a+(left[z]||0),0)/Math.sqrt(x.l.length)+x.r*.8-(pick.some(y=>y.ok[0]==x.b.ok[0])?9:0));p.sort((a,b)=>b.s-a.s);const x=p.shift();if(x.s<-4)break;pick.push(x.b);x.l.forEach(z=>left[z]=(left[z]||0)*.35)}
@@ -407,7 +431,7 @@ const plane='<svg width="42" height="42" viewBox="0 0 48 48" fill="#ffd0a0" aria
 let beep=0,touched=false,offline=false;
 const home=()=>{if(PR)return corner();hush();const id=++run;clearInterval(beep);if(Q.at>=L.parts.length)Q.at=0;
 // the desk card in your room holds your name and country. Only ask here for what's still missing
-let key='';const pk=L.turns.find(t=>t.pick);if(pk&&!(S.hotel in pk.v)){S.hotel=rnd(Object.keys(pk.v).filter(k=>!pk.v[k].later));save();key=`<p>You’re in room ${S.hotel.slice(1)}. Remember it.</p>`}
+let key='';const pk=L.turns.find(t=>t.pick=='hotel');if(pk&&!(S.hotel in pk.v)){S.hotel=rnd(Object.keys(pk.v).filter(k=>!pk.v[k].later));save();key=`<p>You’re in room ${S.hotel.slice(1)}. Remember it.</p>`}
 const askN=!S.name,askC=!!L.country&&!S.country,ch=COURSE.chapters[Math.floor((+ID-1)/6)],been=Q.at||Q.done.length,wh=askN?null:`You’re ${esc(S.name)}${L.country&&!askC?`, from ${esc(nation(S.country).e)}`:''}.`;
 page(`<div><div class="hd">${L.icon||plane}<a class="back" href="./">Your room</a></div><p class="mu" style="margin-top:14px">${esc(ch.name)}, lesson ${+ID} of 24</p><h1>${esc(ID=='01'&&!been?'You’ve just landed in China.':L.title)}</h1></div><p>${esc(L.can)}</p>${key}
 ${askN||askC?`<div class="card" id="card">${askN?'<label for="name">Name</label><input id="name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Write your name">':''}${askC?`<label for="land">Country</label><select id="land"><option value="">Choose your country</option>${COUNTRIES.map(c=>`<option value="${c[0]}">${esc(c[1])}</option>`).join('')}</select>`:''}</div>`:''}<div id="call"></div><div id="go"></div>${wh?`<p class="mu">${wh} That’s on the card on your desk if you want to change it.</p>`:''}
