@@ -11,11 +11,11 @@ const wall=()=>{if(!B)return;const W0=app.clientWidth,near=Math.max(0,Math.min(1
  g.drawImage(art,0,B.desk,941,B.rows-B.desk,0,B.desk-cut,941,B.rows-B.desk)};
 // planes keep coming, so you can see they stay behind the window frames
 let n=0,later=0;const plane=()=>{const k=['land','climb'][n++%2];if(SKY&&SKY[k]&&!document.hidden){$('sky').innerHTML='';jet(SKY[k])}},planes=ms=>{clearTimeout(later);if(ID<'04')later=setTimeout(()=>{plane();planes(12500)},ms)};
-const set=()=>{if(!at)return;RAW.view.s=at.s;RAW.view.w=width(at.w);for(const p in at.places||{})RAW.spots[p].view.w=width(at.places[p]);wall()};
+const set=()=>{if(!at)return;RAW.view.s=at.s;RAW.view.w=width(at.w);if('shut'in at)RAW.view.shut={w:width(at.shut)};for(const p in at.places||{})RAW.spots[p].view.w=width(at.places[p]);wall()};
 const still2=()=>{const s=document.createElement('style');s.textContent='#pan,#desk,.li,#bub{transition:none!important}';document.head.append(s);set();fit(1);requestAnimationFrame(()=>requestAnimationFrame(()=>s.remove()))};
 at={s:1,w:RAW.view.w||null};set();
 (async()=>{const l=document.querySelectorAll('#list button');(l[l.length-1]||document.querySelector('#go .go')).click();(await wait(()=>document.querySelector('#me .go'))).click();
  await wait(()=>!$('li').classList.contains('off')&&!$('li').classList.contains('walk')&&document.querySelector('#me button'));window.__fast=1;fit(1);tell({ready:ID});planes(1500);
  const seen=()=>tell({now:ID,place,open:!app.classList.contains('shut')});new MutationObserver(seen).observe(app,{attributeFilter:['class']});new MutationObserver(seen).observe($('bg'),{attributeFilter:['src']});seen()})();
-addEventListener('message',e=>{const d=e.data;if(!d)return;if(d.view){at=d.view;still2();if($('sky').innerHTML){$('sky').innerHTML='';planes(500)}}if(d.place&&d.place!=place){show(d.place);still2()}if('open'in d)app.classList.toggle('shut',!d.open)});
+addEventListener('message',e=>{const d=e.data;if(!d)return;if(d.view){at=d.view;still2();if($('sky').innerHTML){$('sky').innerHTML='';planes(500)}}if(d.place&&d.place!=place){show(d.place);still2()}if('open'in d)door(!d.open)});
 addEventListener('resize',still2)}
