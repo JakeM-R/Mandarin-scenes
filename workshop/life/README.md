@@ -9,3 +9,5 @@ A mock-up for Jake to choose from. The app itself isn't changed yet: `lesson.htm
 - His answers are in the database under `life/answers`: `a07cat` is `keep`, `less` or `cut`, `n07cat` is his note. No answer means he hasn't chosen.
 
 **Next, once he's chosen:** put only what he kept in the app: `life.js` in the root, the `a/life<N>.webp` it needs, the canvas after `#shut`, and `LIFE.play` where `scenery(L.scene.cut[p])` runs between parts. Lessons 6 and 12 have one part, so theirs need their own moment. Then `tools/build.py`, and notes in `workshop/done/background-life.md`.
+
+Jake's page: https://claude.ai/artifact/2zgvmC3HiYVBhan4VM2jgi (private to him).
