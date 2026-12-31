@@ -8,22 +8,22 @@
 
 | | 07 stallholder `st-` | 10 Li Ming `lm-` | 11 stallholder `sn-` |
 |---|---|---|---|
-| `under`, `lean` | 16, 1.06 | 30, 1.06 | 16, 1.06 |
-| `head` | 39 | 14 | 39 (new) |
+| `under`, `lean` | 16, 1.06 | 38, 1.06 | 16, 1.06 |
+| `head` | 39 | 2 | 39 (new) |
 | `e` | 129, 104, 131, 52 | leave out | as Lesson 7 |
 | `m` | 156, 168, 78, 39 | leave out | as Lesson 7 |
 | `desk` | `front7.png` | `front10.png` | `front11.png` |
 | New | | `li: 1` | `tall: 233` |
 
 - **Lesson 11 uses `sn-`, not `st-`.** It's the same cut-out and faces, lit by the bulb. `light` on its own only dims her; this keeps her face warm and her sides blue.
-- **Lesson 10 needs a `who` now**, for the table. `lm-` is Li Ming in early light. Keep `under` at 30: at 16, a long bubble went off the top of a 375 x 667 phone.
+- **Lesson 10 needs a `who` now**, for the table. `lm-` is Li Ming in early light. Keep `under` at 38: any higher and a long bubble goes off the top of a 375 x 667 phone.
 
 ## Two small changes to the player
 
 1. **Clothes beside her, `tall` (Lesson 11).** The tray draws everything 74px tall, which makes a jacket doll-sized. With `tall`, things are that high in her own pixels and stand at the sides: the first on the left, a second on the right. Neither touches her face. One CSS rule after `#tray img`, one line in `dress()`. `dress()` runs before `root()` exists, so it sets the property itself.
 2. **`li: 1`.** Practice rounds take any lesson with a `who` to be someone else's and drop his replies. `mine=!X.who||X.who.li` keeps Lesson 10's.
 
-The first touches CSS near `lessons-19-21-player.patch`. If one of them won't apply, add it by hand.
+**It clashes with `lessons-19-21-player.patch` in one place:** both change `dress()`. Whichever goes in second, add that line by hand: `$('tray').classList.toggle('tall',!!WHO.tall);$('app').style.setProperty('--tall',WHO.tall||0);` after `$('desk').hidden=!WHO.desk;`.
 
 ## Files, all in `a/`
 
