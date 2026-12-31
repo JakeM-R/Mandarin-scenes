@@ -14,7 +14,7 @@
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M12 43V6h24v37z"/><path d="M6 43h36M30 25h.1"/></svg>',
     bg: 'bg6.jpg', bgAlt: 'A hotel corridor late at night', dusk: 0,
     px: -7.5,
-    view: { s: .9, w: 1.24, q: .95557, ar: .32999, up: .23432, back: .52243, cx: .51215, floor: .64852, grow: .00104988, old: [-.0111, 0, 1.0465] }, // Jake's sizes, 31 December: her, and the picture's width in screens. The rest is explained above fit() in lesson.html
+    view: { s: .9, w: 1.24, shut: { w: 1.14 }, q: .95557, ar: .32999, up: .23432, back: .52243, cx: .51215, floor: .64852, grow: .00104988, old: [-.0111, 0, 1.0465] }, // Jake's sizes, 1 January: her, and the picture's width in screens, with the door open and shut. The rest is explained above fit() in lesson.html
     // e, m, under, lean, back and cross are the desk woman's, to be replaced by Wang Lan's from the pictures chat
     who: { she: 1, img: 'wl-', alt: 'A woman in the open doorway', voice: 'w-', under: 16, lean: 1, head: 62, full: ['wl-full.webp', 845, 814.4], shut: 'bg6s.jpg', e: [151, 108, 85, 46], m: [166, 152, 56, 36], desk: 'front6.webp', back: 1180 / 1688, cross: 345 },
     noise: 'corridor',

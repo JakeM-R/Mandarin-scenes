@@ -1,13 +1,13 @@
 # Lessons 1 to 6: whole pictures at Jake's sizes
 
-*31 December 2026, branch `sizes-1-6`, with the newest `lessons-7-12` (46be22e) merged in. Not on `main`. Waiting for Jake to set Lesson 6's two doors.*
+*31 December 2026, branch `sizes-1-6`, with the newest `lessons-7-12` (46be22e) merged in. Not on `main`. Finished. Waiting for Jake to play the preview and say yes.*
 
-**1 January, 00:05:** he wants a different background for the shut and the open door. The page now saves them separately (`w06s` shut, `w06` open) and the player can do it (`shut: { w }` in Lesson 6's `view`). Once he's said "done": put both in `lesson06.js`, play it, and update the preview. Wang Lan also fades in with the opening door now, instead of showing in front of it. `lessons-7-12` has moved on (2cdcaeb) and isn't merged here.
+**1 January:** Lesson 6's shut and open doors have their own backgrounds, as he asked: `shut: { w }` in the `view`. The picture moves from one to the other as the door opens, and Wang Lan fades in with it instead of showing in front of the shut door.
 
 - **Preview, private to Jake:** https://claude.ai/artifact/3XzcFd7DrWG6CBDGLhZjdb
 - **Sizing page, Lessons 1 to 12:** https://claude.ai/artifact/DomqK8pqpLn7nkHqMUBxMn. How it works: `workshop/sizing/README.md`.
 
-## His sizes, 31 December, 22:47
+## His sizes, 1 January, 07:01
 
 | Lesson | Person | Background | |
 |---|---|---|---|
@@ -16,7 +16,7 @@
 | 3 | 105 | 123 | |
 | 4 | 115 | 135 at the taxi rank | He didn't touch either hotel's background, so they're as the live app has them |
 | 5 | 100 | 106 | |
-| 6 | 90 | 124 | To be set again for each door |
+| 6 | 90 | 124 door open, 114 door shut | |
 
 **For the hub: he changed Lesson 7.** Person **110** (was 115), background **111** (was 100). `lesson07.js` isn't edited: it needs `s: 1.1, w: 1.11`. The preview of 7 to 12 has the old numbers. He changed nothing in 8 to 12.
 
