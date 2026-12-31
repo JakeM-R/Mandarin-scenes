@@ -1,32 +1,39 @@
-# Sizes for Lessons 1 to 6 (branch `sizes-1-6`, from `lessons-7-12` at a37452b)
+# Lessons 1 to 6: whole pictures at Jake's sizes
 
-**Now (31 December, 22:30):** Lessons 1 to 5 are in the lesson files at Jake's sizes, and this branch has the newest `lessons-7-12` (e80ddb8) merged in. Lesson 6 has a new Wang Lan on the sizing page, from Jake's full drawing. Waiting for him to look at Lesson 6 and say "done" again. Then: read `s06` and `w06`, put Lesson 6 in, play all six, make the preview.
+*31 December 2026, branch `sizes-1-6`, with the newest `lessons-7-12` (46be22e) merged in. Not on `main`. Waiting for Jake to play the preview and say yes.*
 
-His sizes at 22:02, person then background: Lesson 1 125, 121. Lesson 2 105, 122. Lesson 3 105, 123. Lesson 4 115, and 135 at the taxi rank; he left both hotels' backgrounds as the live app has them. Lesson 5 100, 106. Lesson 6 95, 133 (as live). **He changed none of 7 to 12.**
+- **Preview, private to Jake:** https://claude.ai/artifact/3XzcFd7DrWG6CBDGLhZjdb
+- **Sizing page, Lessons 1 to 12:** https://claude.ai/artifact/DomqK8pqpLn7nkHqMUBxMn. How it works: `workshop/sizing/README.md`.
 
-`lesson06.js` has `s: .95` with the old half-length Wang Lan for now. `bg.jpg` and `frames.png` stay for Lesson 24, and `bg4b.jpg`, `bg4c.jpg` and the taxis for the ride. `test/deskwoman.html` no longer lines up.
+## His sizes, 31 December, 22:47
 
-- Page: https://claude.ai/artifact/DomqK8pqpLn7nkHqMUBxMn, Lessons 1 to 12, made by `workshop/sizing/build.py`. His sizes are in its database under `sizes/real`. How it works: `workshop/sizing/README.md`.
-- Whole pictures: `workshop/art/whole_1_6.py`, into `workshop/sizing/pics/a/`.
+| Lesson | Person | Background | |
+|---|---|---|---|
+| 1 | 125 | 121 | |
+| 2 | 105 | 122 | |
+| 3 | 105 | 123 | |
+| 4 | 115 | 135 at the taxi rank | He didn't touch either hotel's background, so they're as the live app has them |
+| 5 | 100 | 106 | |
+| 6 | 90 | 124 | One background for the shut and the open door |
 
-## Changed in `lesson.html`
+**For the hub: he changed Lesson 7.** Person **110** (was 115), background **111** (was 100). `lesson07.js` isn't edited: it needs `s: 1.1, w: 1.11`. The preview of 7 to 12 has the old numbers. He changed nothing in 8 to 12.
 
-All in how the scene is laid out. Lessons without the new `view` fields get exactly the numbers they got before: checked for Lessons 1 to 21 against `lessons-7-12`.
+## What's new
 
-- `view` can also have `q`, `up`, `o`, `back`, `mid`, `end`, `cx`, `floor`, `grow` (explained above `fit()`), and each place in `spots` can have its own `view`.
-- Sideways shifts (`px`) and Lesson 2's walking closer shrink as more of the picture shows.
-- `who.full`: someone drawn head to toe, standing on the picture's floor.
-- `old`: where the old crop sits on the new picture. Travellers, planes and `#life` (from `background-life`) are placed on it, so what moves in Lessons 4 and 5 should land in the right spots when the branches join. Not tried yet.
+- **Pictures:** `art/whole_1_6.py` makes them whole, `art/final_1_6.py` puts them in `a/` and prints the numbers for each `view`. New or changed: `bg1.jpg`, `glass1.webp`, `bg2`, `bg3`, `desk3.webp`, `bg4`, `bg5`, `front5.webp`, `bg6`, `bg6s`, `front6.webp`, `wl-full.webp`. Gone: `desk3.png`, `front5.png`, `front6.png`. Still used elsewhere: `bg.jpg` and `frames.png` (Lesson 24), `bg4b`, `bg4c` and the taxis (Lesson 4 and its ride).
+- **Wang Lan in Lesson 6** is Jake's full drawing, `art/l6-wanglan-full.webp`, with her own face put back. Her feet stay on the wooden floor. **Never draw a missing part of a person in code: ask him for a picture.**
+- **`lesson.html`:** the extra `view` fields are explained above `fit()`. Sideways shifts and Lesson 2's walking closer shrink as more of the picture shows. `who.full` is someone drawn head to toe. Someone with no counter slides down for a tall bubble, which fixes the driver's covered eyes in Lesson 4 (the live app has that fault).
 
-## Checked
+## Joining
 
-- Opening view of 2 to 6, and all three places in 4 and both doors in 6, against the live app at 393 x 852 and 375 x 667: same positions to the pixel. What's left is slightly sharper edges, because the new pictures are bigger.
-- Both ends of the background slider at both sizes, with and without the answers showing.
+- **`background-life`:** tried in a throwaway copy. Two clashes: `sw.js` (rebuild it), and the line in `start()` in `lesson.html`: take theirs, and change `root('--px',(RAW.px||0)+'px')` to `aside(RAW.px||0)`. Nothing else is needed. The bridge lights, rain, clock, guest, wall light and peephole land where they should, because `old` in each `view` says where the old picture sits on the new one.
+- Run `python3 tools/build.py` last.
 
-## Can't work, or worth knowing
+## Checked, in simulated Chrome
 
-- 375 x 667, Lesson 4: with three rows of answers the driver's bubble covers his face. The live app does this too.
-- Lesson 6: her slider goes from 85 to 110. Smaller looks like a child, bigger fills the doorway.
-- Lesson 2 walks closer to the doors as the lesson goes on. At the whole picture there's nothing to walk into, so that goes.
-- Li Ming's drawing (`body.png`) stops 58px short of the bottom. In Lesson 2 he now moves down as he grows, so the edge never shows. In Lesson 1 at 125% the edge is just behind the top of the answers.
-- Lessons 7 to 12 (for the hub): the pictures at or near 100 end about 147px above the bottom of a 393 x 852 screen. The answers cover that, but there's nothing behind when no answers are showing. Not changed here.
+- All six against the sizing page at his sizes, 393 x 852 and 375 x 667: the same.
+- `play.py` 01 to 06 start to finish, right and wrong answers, no errors. `catches.py`: all good (run it alone, it misses taps on a busy machine). All six again in the preview itself.
+- Every line of all six in a bubble at four screen setups: none leaves the screen or covers anyone's eyes.
+- Lessons 7 to 21 open with the same layout numbers as on `lessons-7-12`. Checked before the bubble change, which only touches lessons with `q` in their `view`.
+
+**Not checked:** a real iPhone, Safari, or the sound by ear. `test/deskwoman.html` no longer lines up with the new desk.
