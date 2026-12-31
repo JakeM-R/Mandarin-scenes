@@ -5,7 +5,7 @@ Jake had these three redrawn more simply. Their bodies are cut out. Their eyes a
 | | Lessons | Letters | Portrait, in `workshop/art/` | Six faces | Body, already cut out |
 |---|---|---|---|---|---|
 | Stallholder, day | 7 | `st-` | `l7-stallholder-simple` | `l7-stallholder-simple-faces` | `workshop/sizing/pics/a/st-body.png` |
-| Stallholder, night | 11 | `sn-` | No hat. Jake is still making it: `l11-stallholder-nohat` | `l11-stallholder-nohat-faces` | None yet. `sn-body.png` there has the hat on: use it only for position and light |
+| Stallholder, night | 11 | `sn-` | No hat: `l11-stallholder-nohat` | `l11-stallholder-nohat-faces` | None yet. `sn-body.png` there has the hat on: use it only for position and light |
 | Teahouse owner | 8 | `to-` | `l8-teahouse-owner-simple` | `l8-teahouse-owner-simple-faces` | `workshop/sizing/pics/a/to-body.png` |
 | Cook | 9 | `ck-` | `l9-cook-simple` | `l9-cook-simple-faces` | `workshop/sizing/pics/a/ck-body.png` |
 
@@ -23,7 +23,7 @@ The six faces run: top row 0 calm, 1 blink, 2 slightly open; bottom row 3 wide o
 - Roughly, the owner's sheet needs to be 1.94 to 1.97 times bigger to match his portrait, and the cook's 1.70 to 1.72. Almost no turning.
 - Eyes and mouths must have the same light and colour as the body, with no visible edge.
 - The cook: no line between his eyebrows, in the body or the eyes.
-- Night stallholder: same head size and place as the day one, measured on her face, and the light from `night()` in `stallholder.py`.
+- Night stallholder: she's drawn bigger in her no-hat portrait than in the hat one, so don't reuse the scale. Match her eyes, chin and shoulders to `sn-body.png`, so she's the same size and in the same place as by day. Light her with `night()` from `stallholder.py`, without the bright hat rim.
 - Only touch `a/` pictures, `workshop/art/` and your notes. The hub chat edits the lesson files and the player.
 - Don't push to `main`.
 
