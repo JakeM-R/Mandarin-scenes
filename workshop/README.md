@@ -93,6 +93,10 @@ Same files and rules as Li Ming. In the player's CSS pixels:
 
 The desk woman is `zf_099`. `voice/rec3.py` recorded her; `voice/alt.py` made the better take of 没关系. Clips ending `-f` are 1.55 times normal speed, on purpose.
 
+## Voices for Lessons 10 to 12
+
+Li Ming `zm_010`, stallholder `zf_040`, waitress `zf_086`. `voice/rec10.py` records one person at a time: it makes each line several ways, checks each with speech recognition and keeps the first that's understood. `FIX` in it corrects tones the model's dictionary gets wrong, such as 早上. `put10.py` copies the clips into `a/` and fills in the mouth movements. `restaurant.py` makes `a/restaurant.mp3`. These run from a copy of `voice/` kept outside the repo.
+
 ## Lessons 4 to 6 in the player
 
 - **Voices:** driver `zm_053`, hotel owner `zf_019`, Wang Lan `zf_083`. The lines are in `lessons-4-6-lines.json`. A few unclear ones were re-made, some from two halves.
@@ -101,10 +105,6 @@ The desk woman is `zf_099`. `voice/rec3.py` recorded her; `voice/alt.py` made th
 - **The taxi drives off** at the end of the final conversation, or when you don't notice the wrong hotel (`away()`).
 - **The shut door:** `who.shut` is the picture, shown while `behind` turns run. `who.head` is the space above a smaller person's head, so the bubble sits lower. `who.fade` softens the bottom edge of someone with nothing in front of them.
 - `test/catches.py` tests the wrong hotel, the room number, the shut door and the owner's greeting.
-
-## Voices for Lessons 10 to 12
-
-Li Ming `zm_010`, stallholder `zf_040`, waitress `zf_086`. `voice/rec10.py` records one person at a time: it makes each line several ways, checks each with speech recognition and keeps the first that's understood. `FIX` in it corrects tones the model's dictionary gets wrong, such as 早上. `put10.py` copies the clips into `a/` and fills in the mouth movements. `restaurant.py` makes `a/restaurant.mp3`. These run from a copy of `voice/` kept outside the repo.
 
 ## Rewards
 
