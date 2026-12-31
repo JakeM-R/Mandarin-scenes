@@ -1,0 +1,134 @@
+--- a/lesson.html
++++ b/lesson.html
+@@ -39,6 +39,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
+ #pan.on{transition:transform 3s cubic-bezier(.35,0,.3,1)}
+ #desk{position:absolute;left:50%;top:0;width:calc(100% + 150px);aspect-ratio:780/1688;transform:translate(-50%,var(--by,0px));transition:transform .7s cubic-bezier(.3,0,.2,1);pointer-events:none}#desk>img{display:block;width:100%;height:100%}#tray{position:absolute;left:0;right:0;bottom:calc(100% - var(--edge,71.5%));display:flex;justify-content:center;align-items:flex-end;gap:10px}#tray{padding:0 84px}#tray img{display:block;height:74px;width:auto;flex:0 1 auto;object-fit:contain;object-position:50% 100%}#tray img.new{animation:up .35s ease-out backwards}
+ /* the bill */
++#ck{position:absolute;left:23%;top:24.5%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%)}#ck2{position:absolute;left:14px;top:calc(var(--sa,0px) + 58px);z-index:3;width:82px;height:82px;border-radius:50%;background:#f4f5f8;box-shadow:0 0 0 4px #aeb6c6,0 6px 16px rgba(20,25,50,.35)}#ck[hidden],#ck2[hidden],#li[hidden]{display:none}#ck svg,#ck2 svg{display:block;width:100%;height:100%}#li.plain .e,#li.plain .m{display:none}
+ #slip{position:absolute;right:16px;top:calc(var(--sa,0px) + 60px);z-index:4;min-width:138px;padding:14px 16px 16px;background:#f7f3ea;color:#2a3350;transform:rotate(1.6deg);box-shadow:0 6px 18px rgba(0,0,0,.4);animation:up .35s ease-out backwards}#slip[hidden]{display:none}#slip div{display:flex;justify-content:space-between;gap:20px;align-items:baseline;margin-top:5px;font-size:18px}#slip .w{align-items:flex-start}#slip b{font-size:21px;font-weight:400}
+ @media(max-height:720px){#slip{right:10px;padding:7px 12px 9px;min-width:0}#slip div{margin-top:2px;font-size:16px;gap:14px}#slip .w{flex-direction:row;align-items:baseline;gap:6px}#slip b{font-size:18px}}
+ /* money to pay with */
+@@ -146,10 +147,11 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
+ </head>
+ <body>
+ <div id="app">
+-<div id="cam"><div id="pan"><img id="bg" alt=""><img id="taxi" alt="" hidden><img id="shut" alt="" hidden><div id="sky"></div><img id="frm" alt="" hidden><div id="hall"></div></div><div id="dusk"></div>
++<div id="cam"><div id="pan"><img id="bg" alt=""><img id="taxi" alt="" hidden><img id="shut" alt="" hidden><div id="sky"></div><img id="frm" alt="" hidden><div id="hall"></div><div id="ck" hidden></div></div><div id="dusk"></div>
+ <div id="li" class="off" data-p><div id="br"><img src="a/body.png" alt="Li Ming, in a navy jacket and red scarf" style="left:0;top:0;width:390px;height:455px"><img class="e" id="e1" src="a/eyes1.png" alt=""><img class="e" id="e4" src="a/eyes4.png" alt=""><img class="e" id="e5" src="a/eyes5.png" alt=""><img class="m" id="m2" src="a/mouth2.png" alt=""><img class="m" id="m3" src="a/mouth3.png" alt=""><img class="m" id="m4" src="a/mouth4.png" alt=""><img class="m" id="m5" src="a/mouth5.png" alt=""></div></div><div id="desk" hidden><img alt=""><div id="tray" aria-live="polite"></div></div><div id="floor"></div><div id="veil"></div></div>
+ <div id="ph" class="gone" aria-hidden="true"></div>
+ <div id="slip" hidden></div>
++<div id="ck2" hidden></div>
+ <div id="ttl"></div>
+ <button id="bub" class="gone"></button>
+ <div id="me"></div>
+@@ -171,6 +173,9 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
+ <script src="lesson10.js"></script>
+ <script src="lesson11.js"></script>
+ <script src="lesson12.js"></script>
++<script src="lesson16.js"></script>
++<script src="lesson17.js"></script>
++<script src="lesson18.js"></script>
+ <script>
+ {
+ const ALL=Object.keys(LESSONS).sort(),ask=new URLSearchParams(location.search).get('l'),ID=LESSONS[ask]?ask:'01',NEXT=ALL[ALL.indexOf(ID)+1],$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)');
+@@ -195,8 +200,12 @@ const bind=()=>{if(!RAW.country)return RAW;const c=nation(S.country),[g,h]=['us'
+   for(const[k,v]of[['C',c],['G',g],['H',h]])t=t.replaceAll(`{${k}}`,v.z).replaceAll(`{${k.toLowerCase()}}`,v.id).replaceAll(`{${k}E}`,v.e).replaceAll(`{${k}S}`,v.s);return JSON.parse(t)};
+ let L=RAW;
+ // who's in front of you: Li Ming, unless the lesson says someone else
+-const WHO={under:46,...RAW.who},he=WHO.she?t=>t.replace(/\bhis\b/g,'her').replace(/\bhim\b/g,'her').replace(/\bHe\b/g,'She').replace(/\bhe\b/g,'she'):t=>t;
+-if(RAW.who){const l=$('li'),px=(e,[x,y,w,h])=>Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});l.style.bottom=-WHO.under+'px';l.querySelectorAll('img').forEach(e=>{e.src=e.getAttribute('src').replace('a/','a/'+WHO.img);if(e.className=='e')px(e,WHO.e);if(e.className=='m')px(e,WHO.m)});l.querySelector('img').alt=WHO.alt;$('app').style.setProperty('--lean',WHO.lean);if(WHO.shut){$('shut').hidden=false;$('shut').src='a/'+WHO.shut}if(WHO.desk){$('desk').hidden=false;$('desk').firstChild.src='a/'+WHO.desk}if(!WHO.desk||WHO.fade){const i=l.querySelector('img');i.style.webkitMaskImage=i.style.maskImage=`linear-gradient(#000 ${WHO.fade?93:76}%,transparent ${WHO.fade?99.5:97}%)`}$('floor').style.height='650px'}
++const WHO={under:46,...RAW.who},he=WHO.they?t=>t.replace(/\b[Hh]is\b/g,'their').replace(/\bhim\b/g,'them').replace(/\bHe\b/g,'They').replace(/\bhe\b/g,'they'):WHO.she?t=>t.replace(/\bhis\b/g,'her').replace(/\bhim\b/g,'her').replace(/\bHe\b/g,'She').replace(/\bhe\b/g,'she'):t=>t;
++const HOME=[...$('li').querySelectorAll('img')].map(e=>[e,e.getAttribute('src'),e.getAttribute('style')||'']);
++const dress=()=>{const l=$('li'),px=(e,[x,y,w,h])=>Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});l.hidden=!!WHO.none;if(WHO.none)return;l.style.bottom=-WHO.under+'px';l.style.filter=WHO.light?`brightness(${WHO.light})`:'';l.classList.toggle('plain',!!WHO.plain);
++  for(const[e,src,css]of HOME){e.style.cssText=css;if(e.className&&WHO.plain)continue;e.src=src.replace('a/','a/'+(WHO.img||''));if(e.className=='e'&&WHO.e)px(e,WHO.e);if(e.className=='m'&&WHO.m)px(e,WHO.m)}
++  l.querySelector('img').alt=WHO.alt;$('app').style.setProperty('--lean',WHO.lean||1.08);if(WHO.shut){$('shut').hidden=false;$('shut').src='a/'+WHO.shut}$('desk').hidden=!WHO.desk;if(WHO.desk)$('desk').firstChild.src='a/'+WHO.desk;if((!WHO.desk||WHO.fade)&&WHO.back){const i=l.querySelector('img');i.style.webkitMaskImage=i.style.maskImage=`linear-gradient(#000 ${WHO.fade?93:76}%,transparent ${WHO.fade?99.5:97}%)`}$('floor').style.height='650px'};
++if(RAW.who)dress();
+ document.title=PR?'Practise':RAW.title;$('bg').src='a/'+RAW.bg;$('bg').alt=RAW.bgAlt;if(RAW.frames){$('frm').src='a/'+RAW.frames;$('frm').hidden=false}
+ if(RAW.glass){const m=`url(a/${RAW.glass}) 0 0/100% auto no-repeat`;$('sky').style.webkitMask=m;$('sky').style.mask=m}if(RAW.origin)$('pan').style.transformOrigin=RAW.origin;
+ const rnd=a=>a[Math.floor(Math.random()*a.length)],mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+@@ -209,7 +218,7 @@ const W=(t,c)=>{const h=esc(t.replace(/\{N\}/g,' '+S.name+' ').replace(/ ([，
+ const EN=k=>esc((L.en[k]||'').replace('{N}',S.name));
+ // ---------- sound
+ const A=new Audio(),url={};let playing=0;
+-const files=[...Object.keys(LESSONS[ID].clips),...(RAW.uses||[]),RAW.noise||'noise',...(RAW.rides?['cs-hello','cs-back','cs-china','cs-pull-big','cs-pull-little']:[]),...(RAW.alone?['knock']:[]),'beep','ok','no'];
++const files=[...Object.keys(LESSONS[ID].clips),...(RAW.uses||[]),RAW.noise||'noise',...(RAW.rides?['cs-hello','cs-back','cs-china','cs-pull-big','cs-pull-little']:[]),...(RAW.alone?['knock']:[]),...(RAW.ring?[RAW.ring]:[]),'beep','ok','no'];
+ const load=async f=>{try{const r=await fetch('a/'+f+'.mp3');if(r.ok)url[f]=URL.createObjectURL(await r.blob())}catch(e){}};
+ const ready=Promise.all(files.map(load));
+ const face={mood:'wait',mouth:0,blink:false};
+@@ -233,8 +242,8 @@ const root=(k,v)=>app.style.setProperty(k,v);
+ const sa=()=>(parseFloat(getComputedStyle($('top')).paddingTop)||4)-4;
+ const fit=(force)=>{const W0=app.clientWidth,H=app.clientHeight,h=pg.hidden&&me.childElementCount?me.offsetHeight:0,k=Math.min(.66,Math.max(.47,(H-440-sa())/455));
+   const want=h?Math.floor(h/24)*24:0;if(force||want<tilt&&tilt-want>56||want>tilt||h<tilt)tilt=want;
+-  const bh=(W0+150)*1688/780,by=WHO.back?Math.min(0,H-tilt-((455-WHO.cross)*k-WHO.under)-bh*WHO.back):Math.min(0,Math.max(H-bh,H-tilt-k*455*.44-bh*.525));$('floor').style.transitionDelay=h?'0s':'0s,.45s';$('floor').style.opacity=h?1:0;root('--k',k);root('--t',tilt+'px');root('--by',by+'px');
+-  const head=tilt-WHO.under+k*(455-(WHO.head||0))+6;root('--bb',Math.min(head,H-50-sa()-bub.offsetHeight)+'px');const room=Math.max(0,(W0-28-bub.offsetWidth)/2),bx=Math.max(-room,Math.min(room,PX));root('--bx',bx+'px');root('--tx',Math.max(-bub.offsetWidth/2+24,Math.min(bub.offsetWidth/2-24,PX-bx))+'px')};
++  const bh=(W0+150)*1688/780,by=WHO.none?Math.min(0,Math.max(H-bh,(H-tilt)*.55-bh*WHO.at[1]/100)):WHO.back?Math.min(0,H-tilt-((455-WHO.cross)*k-WHO.under)-bh*WHO.back):Math.min(0,Math.max(H-bh,H-tilt-k*455*.44-bh*.525));$('floor').style.transitionDelay=h?'0s':'0s,.45s';$('floor').style.opacity=h?1:0;root('--k',k);root('--t',tilt+'px');root('--by',by+'px');
++  if(WHO.none)root('--px',-(W0+150)*(WHO.at[0]/100-.5)+'px');const head=WHO.none?Math.max(tilt+50,H-by-bh*(WHO.at[1]-4)/100):tilt-WHO.under+k*(455-(WHO.head||0))+6;root('--bb',Math.min(head,H-50-sa()-bub.offsetHeight)+'px');const room=Math.max(0,(W0-28-bub.offsetWidth)/2),bx=Math.max(-room,Math.min(room,PX));root('--bx',bx+'px');root('--tx',Math.max(-bub.offsetWidth/2+24,Math.min(bub.offsetWidth/2-24,PX-bx))+'px')};
+ // A Home Screen app on iPhone is told the screen is shorter than it is by the height of the status bar. Fill that strip, but keep the buttons out of it
+ const strip=()=>{const p=innerHeight>innerWidth,f=p?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width),g=f-innerHeight;document.documentElement.style.setProperty('--gap',(navigator.standalone&&g>0&&g<100?g:0)+'px')};strip();
+ addEventListener('resize',()=>{strip();fit(1)});
+@@ -245,7 +254,7 @@ const wait=f=>new Promise(r=>f(r));
+ const clear=()=>{me.innerHTML=''};
+ const page=h=>{clear();bub.className='gone';$('top').hidden=true;pg.hidden=false;pg.innerHTML=h;pg.scrollTop=0;fit(1)};
+ const stop=()=>{run++;phone();$('slip').hidden=true;hush();mood('wait')};
+-const move=async(x,enter)=>{const l=$('li'),id=run;if(enter){l.style.transition='none';l.classList.add('off');l.offsetWidth;l.style.transition=''}l.classList.add('walk');l.classList.remove('off');PX=x;root('--x',x+'px');fit();await sleep(enter?1750:1300,id);l.classList.remove('walk')};
++const move=async(x,enter)=>{const l=$('li'),id=run;if(enter){l.style.transition='none';l.classList.add('off');l.offsetWidth;l.style.transition=''}l.classList.add('walk');l.classList.remove('off');PX=x;root('--x',x+'px');fit();await sleep(WHO.none?0:enter?1750:1300,id);l.classList.remove('walk')};
+ $('leave').onclick=()=>{stop();home()};
+ // ---------- the hall is busy: travellers on the floor, traffic in the sky (u is one pixel of the background)
+ const rate=()=>window.__fast||1;
+@@ -319,6 +328,10 @@ const words=t=>cutup(t).map(x=>x.z);
+ const mark=(a,ok,goods)=>{const said=words(a.k);if(ok){if(a.help)PROGRESS.seen(S,WL,said);else PROGRESS.test(S,WL,said,[],a.ms)}else{const g=goods.map(x=>words(norm(x))).map(x=>[x,x.filter(z=>!said.includes(z))]).sort((p,q)=>p[1].length-q[1].length)[0];PROGRESS.test(S,WL,[],g[1])}save()};
+ // ---------- things on the counter. A list of pictures; an empty list clears it
+ const tray=l=>{const e=$('tray'),was=[...e.children].map(x=>x.dataset.p);if(!l||PR)l=[];if(''+l==''+was)return;e.innerHTML=l.map((p,i)=>`<img data-p="${p}" class="${was[i]==p?'':'new'}" src="a/${p}.png" alt="${p.slice(3)}">`).join('')};
++// ---------- the station clock. It runs for real, but waits at the end of the minute while there's a question about it. 'go' lets it run on
++let ck=null;const setClock=v=>{const on=v||ck&&RAW.bg=='bg16.jpg';if(!on||PR){ck=null;for(const e of[$('ck'),$('ck2')])e.hidden=true;return}if(v=='go'){if(ck)ck.go=1}else if(v){const[h,m]=v.split(':').map(Number);if(!ck||ck.v!=v)ck={v,s:h*3600+m*60+4,at:performance.now()}}$('ck').hidden=false;hands()};
++const hands=()=>{if(!ck)return;let t=(performance.now()-ck.at)/1000;const s=ck.go?ck.s+t:ck.s+Math.min(t,50),sec=(ck.s+t)%60,a=[s/120,s/10,Math.floor(sec)*6],svg=`<svg viewBox="-50 -50 100 100" aria-hidden="true">${Array.from({length:12},(x,i)=>`<path d="M0 -${i%3?41:38}V-45" transform="rotate(${i*30})" stroke="#2a3350" stroke-width="${i%3?2:3.6}"/>`).join('')}<path d="M0 6V-24" transform="rotate(${a[0]})" stroke="#2a3350" stroke-width="5.5" stroke-linecap="round"/><path d="M0 8V-36" transform="rotate(${a[1]})" stroke="#2a3350" stroke-width="3.6" stroke-linecap="round"/><path d="M0 11V-37" transform="rotate(${a[2]})" stroke="#c8452f" stroke-width="1.4" stroke-linecap="round"/><circle r="3.2" fill="#c8452f"/></svg>`;$('ck').innerHTML=$('ck2').innerHTML=svg;
++  const c=$('ck').getBoundingClientRect(),b=bub.className=='gone'?null:bub.getBoundingClientRect(),top=sa()+54;$('ck2').hidden=!(c.top<top||c.left<-14||b&&b.top<c.bottom-8&&b.left<c.right-8)};setInterval(hands,500);
+ // ---------- the bill: dishes and what each costs, never the total. She says that
+ const slip=l=>{const e=$('slip');e.hidden=!l;if(l)e.innerHTML=l.map(([z,n])=>`<div>${W(z,0)}<span>${n}</span></div>`).join('')};
+ // ---------- paying: tap notes, then put them down. Comes back as the answer '十八块', like any other
+@@ -333,7 +346,7 @@ const cash=speak=>wait(done=>{const t0=performance.now(),pile=el('<div class="pi
+   for(const n of[1,5,10,20]){const b=btn(bill(n),()=>{if(sum()+n<=60)add(n)},'nt n'+n);b.dataset.n=n;b.setAttribute('aria-label',`${n} kuai`);row.append(b)}
+   me.append(go);if(speak)me.append(btn('Say something',()=>{me.querySelectorAll('.cash,.pile,.go,.sm').forEach(e=>e.remove());done(null)},'sm'));draw()});
+ // ---------- the taught beats
+-async function step(q){phone(q.show);tray(q.tray);
++async function step(q){phone(q.show);tray(q.tray);setClock(q.clock);
+   const id=run;clear();q={...q};
+   if(q.k=='ear'){q.r=mix(q.r);note(zhed(q.n));const pips=el(`<div class="pips">${q.r.map(()=>'<i></i>').join('')}</div>`,me),pair=el('<div class="pair"></div>',me);let pick;const b=q.o.map((t,i)=>btn(esc(t),()=>pick&&pick(i),''));pair.append(...b);hideBub();await sleep(500);
+     for(let n=0;n<q.r.length;n++){const [c,a]=q.r[n];for(;;){const got=wait(r=>pick=r);speak(c,{hide:1}).catch(()=>{});const x=await got;pick=null;guard(id);quiet();b.forEach(e=>e.className='');
+@@ -374,7 +387,7 @@ const tale=async(t,ms)=>{const e=$('ttl');e.className='tale';e.textContent=t;e.o
+ const arrive=async()=>{scenery(L.scene.arrive);for(const [i,[t,ms,see]] of L.arrive.entries()){const was=place;if(see){$('veil').classList.add('on');await sleep(500);show(see,0);jump();fit(1);$('veil').classList.remove('on')}else if(!L.alone&&!L.places&&i==(L.scene.enter??L.arrive.length-1))move(0,true).catch(()=>{});await tale(t,ms);if(see){$('veil').classList.add('on');await sleep(500);show(was);$('veil').classList.remove('on')}}if(L.places)await move(0,true)};
+ const title=async(t)=>{$('ttl').textContent=t;$('ttl').classList.add('on');await sleep(1500);$('ttl').classList.remove('on')};
+ async function start(p0=0){
+-  stop();if(PR)set();L=window.__L=bind();const id=run;pg.hidden=true;$('top').hidden=false;clear();hideBub();$('li').classList.add('off');segs(p0,0);$('dusk').style.opacity=p0*L.dusk;walkOn(p0);$('hall').innerHTML=$('sky').innerHTML='';$('veil').className='';$('veil').innerHTML='';root('--px','0px');$('taxi').hidden=true;$('li').style.filter='';app.classList.remove('shut');if(L.places){for(const k in L.places)new Image().src='a/'+L.places[k];if(L.rides)rider().catch(()=>{taxi4=0});show(L.parts[p0].at)}fit(1);
++  stop();if(PR)set();L=window.__L=bind();const id=run;pg.hidden=true;$('top').hidden=false;clear();hideBub();$('li').classList.add('off');segs(p0,0);$('dusk').style.opacity=p0*L.dusk;walkOn(p0);person='';if(RAW.people){for(const x in WHO)delete WHO[x];Object.assign(WHO,{under:46},RAW.who);dress()}setClock();$('hall').innerHTML=$('sky').innerHTML='';$('veil').className='';$('veil').innerHTML='';root('--px',(RAW.px||0)+'px');$('taxi').hidden=true;$('li').style.filter='';app.classList.remove('shut');if(L.places){for(const k in L.places)new Image().src='a/'+L.places[k];if(L.rides)rider().catch(()=>{taxi4=0});show(L.parts[p0].at)}fit(1);
+   try{play(L.noise||'noise');await ready;if(L.country)await Promise.all([...'cgh'].flatMap(k=>L[k]||[]).map(load));let first=true;
+     for(let p=p0;p<L.parts.length;p++){const P=L.parts[p];Q.at=p;save();segs(p,0);
+       if(!first){clear();hideBub();mood('wait');scenery(L.scene.cut[p]);$('dusk').style.opacity=p*L.dusk;walkOn(p,1);if(P.meet){$('li').classList.add('walk','off');await sleep(1500);$('li').classList.remove('walk')}else await sleep(1100);if(!P.meet)await travel(P.at)}
+@@ -390,14 +403,15 @@ const saved=t=>[].concat(t.pick).map(k=>S[k]).join('.');
+ const look=(t,vk,k)=>{for(const p in t.r)if(p.split('|').includes(k)){const x=t.r[p];return x.v?(x.v[vk]?{...x.v[vk]}:{...x,v:0}):{...x}}return{say:[(WHO.voice||'')+'what'],mood:'puzzled'}};
+ async function meet(P){
+   const id=run,log=[],w={noise:S.quiet!==0,tease:Math.random()<.5,tells:Math.random()<.3,sure:S.call&&Math.random()<.45};S.quiet=w.noise?0:1;save();
+-  $('li').classList.add('off');app.classList.toggle('shut',!!L.turns[0].behind);title(P.t).catch(()=>{});note(zhed(P.intro));me.append(btn(P.go||'Walk out',()=>{},'go'));await wait(r=>me.querySelector('.go').onclick=r);guard(id);clear();if(L.turns[0].behind){await play('knock');guard(id)}else{play(L.noise||'noise');scenery(L.scene.meet);await sleep(900)}await move(0,true);hush();
++  $('li').classList.add('off');app.classList.toggle('shut',!!L.turns[0].behind);title(P.t).catch(()=>{});note(zhed(P.intro));me.append(btn(P.go||'Walk out',()=>{},'go'));await wait(r=>me.querySelector('.go').onclick=r);guard(id);clear();if(L.turns[0].behind){await play('knock');guard(id)}else if(WHO.none&&L.ring){await play(L.ring);guard(id)}else{play(L.noise||'noise');scenery(L.scene.meet);await sleep(900)}await move(0,true);hush();
+   const T=L.turns.filter(t=>t.id!='again'||w.noise),mp=L.parts.length-1;
+   for(const t of L.turns){if(t.id=='again'&&(w.wang||!w.noise))continue;if(t.id=='find'&&w.knows||w.left)continue;if(t.only&&!t.v[saved(t)])continue;segs(mp,T.indexOf(t)/T.length);await turn(t,w,log)}
+   segs(mp,1);clear();if(!w.left){await speak(L.fin[w.wang?1:0],{m:'happy'});mood('happy');await beat(1600);await away();guard(id)}
+   S.runs.push({v:3,l:ID,at:new Date().toISOString(),kind:'meet',first:log.filter(x=>x.ok).length,of:log.length,turns:log.map(({id,ok,ms,help,tries})=>({id,ok,ms,help,tries}))});if(S.runs.length>200)S.runs.shift();if(!Q.done.includes(mp))Q.done.push(mp);Q.at=0;if(!S.finished.includes(ID))S.finished.push(ID);save();results(log,w)}
++let person='';const enter=async k=>{const l=$('li').classList;if(!RAW.people||!k||k==person)return;person=k;clear();hideBub();mood('wait');if(!WHO.none&&!l.contains('off')){l.add('walk','off');await sleep(1200);l.remove('walk')}for(const x in WHO)delete WHO[x];Object.assign(WHO,{under:46},RAW.people[k]);dress();fit(1)};
+ async function turn(t,w,log){
+-  const id=run;if(t.alt&&w.sure&&!w.wang)t={...t,...t.alt,ask:[['q'+S.call.slice(1)]]};let vk=t.v?(t.pick&&t.v[saved(t)]?saved(t):t.wrong&&w.wang?t.wrong:rnd(Object.keys(t.v).filter(k=>k!=t.wrong&&!t.v[k].later))):null,v=vk&&t.v[vk],cur=rnd((v||t).ask),miss=0,why='';const rec={part:t.part,id:t.id,help:0,ms:null,ok:null,tries:0,ask:cur,good:(v||t).good[0]};log.push(rec);
+-  if(t.keep){S[t.keep]=vk;save()}phone(v&&v.show||t.show);if(t.id==L.turns[0].id)tray([]);if(v&&v.tray||t.tray)tray(v&&v.tray||t.tray);slip(v&&v.slip);clear();hideBub();if(!t.behind&&app.classList.contains('shut')){app.classList.remove('shut');await sleep(1000)}if(L.places)await travel(v&&v.at||t.at);if(t.noise){mood('lean');note('A plane goes over.');jet(SKY.low);await play('noise');guard(id);clear()}
++  const id=run;if(t.alt&&w.sure&&!w.wang)t={...t,...t.alt,ask:[['q'+S.call.slice(1)]]};let vk=t.v?(t.pick&&t.v[saved(t)]?saved(t):t.wrong&&w.wang?t.wrong:rnd(Object.keys(t.v).filter(k=>k!=t.wrong&&!t.v[k].later))):null,v=vk&&t.v[vk],cur=rnd((v||t).ask),miss=0,why='';const rec={part:t.part,id:t.id,who:t.who,help:0,ms:null,ok:null,tries:0,ask:cur,good:(v||t).good[0]};log.push(rec);
++  if(t.keep){S[t.keep]=vk;save()}phone(v&&v.show||t.show);if(t.id==L.turns[0].id)tray([]);if(v&&v.tray||t.tray)tray(v&&v.tray||t.tray);slip(v&&v.slip);clear();hideBub();setClock(v&&v.clock||t.clock);await enter(t.who);guard(id);if(!t.behind&&app.classList.contains('shut')){app.classList.remove('shut');await sleep(1000)}if(L.places)await travel(v&&v.at||t.at);if(t.who&&!WHO.none&&$('li').classList.contains('off'))await move(0,true);guard(id);if(t.noise){mood('lean');note('A plane goes over.');jet(SKY.low);await play('noise');guard(id);clear()}
+   await sleep(250);if(cur.length)await speak(cur[0],{hide:1,once:t.once,m:t.noise?'lean':'wait'});
+   for(;;){const good=window.__G=(v||t).good;clear();note(miss?why:esc(v&&v.task||t.task),miss?'no':'');let a=t.pay?await cash(1):0;guard(id);if(!a){if(t.pay)note('What do you say?');a=await free({tiles:(v&&v.tiles)||t.tiles,peek:cur.length&&!t.once&&!L.alone});guard(id)}
+     const r=look(t,vk,a.k),en=EN2(a.l);if(!a.paid&&(!rec.tries||r.ok&&miss==0))mark(a,!!r.ok,(v||t).good);if(r.set)Object.assign(S,r.set);rec.tries++;rec.help+=a.help;rec.ms??=a.ms;if(rec.ok==null){rec.ok=r.ok?1:0;rec.you=nice(a.k)}
+@@ -418,7 +432,7 @@ const pace=()=>{const a=S.runs.filter(x=>x.v==3&&x.kind!='practice'&&(x.l||'01')
+ const results=(log,w)=>{const n=log.filter(x=>x.ok).length;
+ page(`<h1>${w.wang?L.txt.wrong:L.txt.met.by?L.txt.met[S[L.txt.met.by]]:L.txt.met}</h1><p>${n==log.length?'Every answer right first time.':`${n} of ${log.length} answers right first time.`} ${w.wang?L.txt.fix:''}</p>${pace()}<div id="go"></div><h2>What you said</h2><div id="rows"></div>`);
+ const g=$('go'),m=L.parts.length-1,on=NEXT&&S.finished.includes(ID)&&!w.wang;if(on)g.append(btn(`On to Lesson ${NEXT}`,()=>location.href='lesson.html?l='+NEXT,'big go'));g.append(btn(he('Meet him again'),()=>start(m),on?'big':'big go'),...[...new Set(log.filter(x=>!x.ok).map(x=>x.part))].slice(0,2).map(p=>btn(`Practise: ${L.parts[p].t}`,()=>start(p))),btn('Back to your room',()=>{stop();location.href='./?done='+ID}));
+-log.forEach(x=>{const r=el('<div class="row"></div>',$('rows'));if(x.ask.length)el(line(he('He said'),x.ask.map(c=>L.clips[c].t).join(''),x.ask.map(said).join(' ')),r);else el(`<p class="mu">${esc(L.txt.silent)}</p>`,r);
++log.forEach(x=>{const r=el('<div class="row"></div>',$('rows'));if(x.ask.length)el(line(x.who?({sa:'She said',sb:'He said'}[x.who]||'Li Ming said'):he('He said'),x.ask.map(c=>L.clips[c].t).join(''),x.ask.map(said).join(' ')),r);else el(`<p class="mu">${esc(L.txt.silent)}</p>`,r);
+ el(line('You said',x.you,Nm(L.en[norm(x.you)]||x.why||'')),r);if(!x.ok)el(line('Better',x.good,Nm(L.en[norm(x.good)]||'')),r)})};
+ // ---------- practice: short sentences from finished lessons, picked for the words you're least sure of
+ const PR1={first:0,of:0,was:{}};
