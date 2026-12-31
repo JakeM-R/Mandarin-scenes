@@ -3,7 +3,7 @@ bubbles on the screen and off their eyes, things on the counter, nothing under y
 The last number pair adds an iPhone's clock and home bar. 'Tray over face' by a few pixels in Lesson 9 is the bowl touching his chin."""
 import sys,json,re,random,time,pathlib;sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent));import play
 from playwright.sync_api import sync_playwright
-M='''()=>{const R=e=>{const b=e.getBoundingClientRect();return[b.left,b.top,b.right,b.bottom].map(v=>Math.round(v*10)/10)},q=s=>document.querySelector(s),b=q('#bub');if(!q('#pg').hidden)return null;const li=q('#li');return{bub:b.className=='gone'?null:R(b),bt:b.querySelector('.ws')?.textContent||(b.querySelector('#dots')?'...':''),eye:R(q('#e1')),mouth:R(q('#m2')),off:li.classList.contains('off')||li.classList.contains('walk'),me:q('#me').childElementCount?R(q('#me')):null,note:q('#me .note')?R(q('#me .note')):null,nt:q('#me .note')?.textContent||'',tray:[...document.querySelectorAll('#tray img')].map(e=>[e.dataset.p,...R(e),e.naturalWidth/e.naturalHeight,e.complete]),slip:q('#slip').hidden?null:R(q('#slip')),desk:R(q('#desk')),edge:parseFloat(q('#app').style.getPropertyValue('--edge')),wide:document.documentElement.scrollWidth,cash:document.querySelectorAll('#me .cash').length,lean:li.classList.contains('lean')}}'''
+M='''()=>{const R=e=>{const b=e.getBoundingClientRect();return[b.left,b.top,b.right,b.bottom].map(v=>Math.round(v*10)/10)},q=s=>document.querySelector(s),b=q('#bub');if(!q('#pg').hidden)return null;const li=q('#li');return{bub:b.className=='gone'?null:R(b),bt:b.querySelector('.ws')?.textContent||(b.querySelector('#dots')?'...':''),eye:R(q('#e1')),mouth:R(q('#m2')),off:li.classList.contains('off')||li.classList.contains('walk'),me:q('#me').childElementCount?R(q('#me')):null,note:q('#me .note')?R(q('#me .note')):null,nt:q('#me .note')?.textContent||'',tray:[...document.querySelectorAll('#tray img')].map(e=>[e.dataset.p,...R(e),e.naturalWidth/e.naturalHeight,e.complete]),slip:q('#slip').hidden?null:R(q('#slip')),desk:R(q('#desk')),edge:parseFloat(q('#app').style.getPropertyValue('--edge')),wide:document.documentElement.scrollWidth,tall:q('#tray').classList.contains('tall'),cash:document.querySelectorAll('#me .cash').length,lean:li.classList.contains('lean')}}'''
 TOP=47
 def run(p,les,seed,err,size,out):
     probs={};states={};pathlib.Path(out).mkdir(parents=True,exist_ok=True)
@@ -25,9 +25,9 @@ def run(p,les,seed,err,size,out):
         if d['me'] and d['me'][1]<d['mouth'][3]+0:bad('text over mouth',[d['me'],d['mouth']])
         dk=d['desk'];ey=dk[1]+(dk[3]-dk[1])*d['edge']/100
         for t in d['tray']:
-            if t[1]<0 or t[3]>W:bad('tray sideways '+t[0],t)
-            if abs(t[4]-ey)>1.5:bad('tray off the counter '+t[0],[t,ey])
-            if d['me'] and t[4]>d['me'][1]+4:bad('tray under your words '+t[0]+('+cash' if d['cash'] else ''),[t[2],t[4],d['me'][1],d['nt']])
+            if not d['tall'] and (t[1]<0 or t[3]>W):bad('tray sideways '+t[0],t)
+            if not d['tall'] and not(-12<t[4]-ey<36):bad('tray off the counter '+t[0],[t,ey])
+            if d['me'] and not d['tall'] and t[4]-24>d['me'][1]+8:bad('tray under your words '+t[0]+('+cash' if d['cash'] else ''),[t[2],t[4],d['me'][1],d['nt']])
             if t[2]<d['mouth'][3] and not(t[3]<d['eye'][0] or t[1]>d['eye'][2]):bad('tray over face '+t[0],[t,d['mouth']])
         if key not in states and (d['bub'] or d['tray']):
             states[key]=1

@@ -109,6 +109,7 @@ Li Ming `zm_010`, stallholder `zf_040`, waitress `zf_086`. `voice/rec10.py` reco
 ## Lessons that show the whole picture (7 to 12)
 
 - **`view` in the lesson file:** `s` is the person's size, `w` the picture's width in screens, `ar` its shape, `fill` the colour of the counter's front, which carries on below the picture. `s` and `w` are Jake's.
+- **Things on the counter:** `on` is how far down from the counter's back edge they stand (in % of the picture), `light` the room's tint on them, `rail` where clothes hang instead. `art/settle.py` makes the counters and things; the things it starts from are in `art/things/`.
 - `fit()` in `lesson.html` places everything. A lesson with a `view` gets `#app.v`; under 740 px of height it also gets `#app.sm`, with smaller tiles and gaps. A bubble too tall for the space slides the scene down, and `#pan::before` mirrors the top of the picture above it.
 - **To check a new one:** `test/faces.py`, `test/measure.py`, `test/bubbles.py`, and `test/compare_main.py` to be sure the older lessons haven't changed.
 
