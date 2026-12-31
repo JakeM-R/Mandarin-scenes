@@ -1,5 +1,7 @@
 # What Lessons 13 to 15 need from the player
 
+> **Changed 31 December: the clerk in Lesson 15 is drawn now** (Jake). `who.none` and `who.at` stay in the player for the phone in Lesson 17. New pictures: `tk-*` (the usual eight), a closer `bg15.jpg` with no grille, chair or screen where she sits, and `front15.png`, the counter and lower window frame drawn over her. Give the main chat her numbers for `who`.
+
 Written with the lessons on branch `lessons-13-15-writing`, from `lessons-7-12`. `tray`, `slip`, `set`, `keep`, `pick`, `quiet` and `then` all mean what they already mean.
 
 **`lessons-13-15-player.patch` is a working version of everything under "Must have"**, for `lesson.html` and `lessons.html` as they are at 9ef7543 (`git apply workshop/lessons-13-15-player.patch`). With it, the painted places, rough cut-outs and stand-in sound, all three lessons ran from start to finish, right and wrong. The player in the repo wasn't edited. Take it or rewrite it.

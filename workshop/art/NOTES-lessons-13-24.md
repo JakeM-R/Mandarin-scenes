@@ -8,7 +8,7 @@
 |---|---|---|
 | 13 | l13-street | Waitress on her day off, new clothes and faces |
 | 14 | l14-hospital-street | Teahouse owner with his bird cage, standing and pointing |
-| 15 | l15-ticket-window | Nobody. The clerk is only a voice |
+| 15 | l15-ticket-window | The ticket clerk. **To come from Jake: `l15-ticket-clerk`, `l15-ticket-clerk-faces` and `l15-ticket-window-close`, which replaces this window** |
 | 16 | l16-platform | Cook in travelling clothes, new faces |
 | 17 | l17-hotel-room | Nobody. Li Ming is only a voice |
 | 18 | l18-street-night | Two strangers under umbrellas, no faces. Li Ming is a voice |

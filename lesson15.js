@@ -1,4 +1,4 @@
-// Lesson 15: The train station. The clerk is a voice behind the glass: no face, so 'who' has 'none' and 'at', the spot her words come from.
+// Lesson 15: The train station. The clerk sits behind the glass (Jake, 31 December: she was only a voice before).
 // You want one thing: Shanghai tomorrow morning, back tomorrow afternoon. She reads it back with one mistake in it, or none ('err'):
 //   city, day, half (morning or afternoon), back (coming back in the morning), oneway (not coming back at all).
 // Agree and that's the ticket you get. It's drawn with 'slip', in Chinese, and stays there while you chat. Nothing in English says it's wrong until the end.
@@ -37,14 +37,14 @@
     id: '15', title: 'The train station',
     can: 'Buy a train ticket, say when you’re going and coming back, and catch the mistake before you pay for it.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M13 7h22c3 0 4 2 4 5v20c0 3-2 5-5 5H14c-3 0-5-2-5-5V12c0-3 1-5 4-5z"/><path d="M9 23h30M24 7v16M15 37l-4 6M33 37l4 6M16 30h.1M32 30h.1"/></svg>',
-    bg: 'bg15.jpg', bgAlt: 'A ticket window at a train station, with a warm light behind the glass and nobody in sight', dusk: 0,
-    // nobody's drawn. Her words come out of the round grille in the glass, 55% across and 42% down bg15.jpg
-    who: { she: 1, none: 1, at: [55, 42], voice: 'tk-' },
+    bg: 'bg15.jpg', bgAlt: 'A ticket window at a train station, with a warm light behind the glass', dusk: 0,
+    // stand-in numbers until her pictures are cut out. front15.png is the counter and window frame, drawn over her
+    who: { she: 1, img: 'tk-', alt: 'The ticket clerk behind the glass, in a navy uniform and a dark red tie', voice: 'tk-', under: 16, lean: 1.06, e: [138, 75, 116, 61], m: [156, 142, 78, 44], desk: 'front15.png', back: 1180 / 1688, cross: 345 },
     noise: 'station',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
     fin: ['tk-bye', 'tk-bye'],
     txt: { met: 'Shanghai tomorrow morning, and back in the afternoon. You’ve got the right ticket.', wrong: 'You’ve got a ticket. It isn’t the one you asked for.', fix: 'It was in what she read back, and on the ticket. Next time, stop her: 不是…，是….', silent: 'It was your turn to speak.', believes: '', still: '' },
-    arrive: [['Eight in the morning, at the station.', 2400], ['You’re going to Shanghai tomorrow morning, and coming back in the afternoon.', 3600], ['There’s a voice behind the glass, and nobody to look at.', 3000]],
+    arrive: [['Eight in the morning, at the station.', 2400], ['You’re going to Shanghai tomorrow morning, and coming back in the afternoon.', 3600], ['One window’s open. She doesn’t look up.', 3000]],
     parts: [
       { t: 'A train to Shanghai', beats: [
         { k: 'tap', c: 'tk-hi-s', g: ['hello', 'go', 'where'], n: '火车 is train, and 坐 is sit: you “sit” a train. 上海 is Shanghai. Say you’d like to take the train to Shanghai.', line: ['我', '想', '坐', '火车', '去', '上海'], then: 'tk-when', tg: ['what', 'time', 'go'], tn: '什么时候 is when: “what time”.' },
@@ -106,7 +106,7 @@
           '不是': { v: V(o => o.e == 'ok' ? { say: ['tk-isnt'], mood: 'puzzled', why: 'It was all right. Listen again.' } : { say: ['tk-isnt'], mood: 'happy', why: 'So which part’s wrong? Tell her what it should be.' }) },
           ...fixes, '谢谢': { mood: 'happy' } }).map(([k, r]) => [k, both(r)]).concat([[STOP, { v: from([...KEYS, { k: 'fixed' }], o => [[o.k, { ok: 1, then: o.k + 's' }], [o.k + 's', { ok: 1, then: o.k + 's' }]]) }]])) },
 
-      // the ticket's in your hand. She's still only a voice, but there's a person in there
+      // the ticket's in your hand. For a moment she isn't a clerk any more
       { id: 'dream', part: 2, pick: 'ticket', task: 'She sounds as if she means it. Say something kind, or ask her along.', tiles: ['你', '也', '来', '吧', '去', '我们', '想', '吗', '明天', '好', '很', '上海', '可以', '是'], v: from(E, e => [[e, { slip: ticket(e), ask: [['tk-metoo']], good: ['你也来吧！', '你来吧！', '我们去吧！'] }]]),
         r: { '你也来吧|你来吧|来吧|我们去吧|你去吧|你也去吧|好你也来吧|好你来吧|好来吧|好我们去吧|你明天也来吧|你明天来吧|明天你也来吧|明天来吧|明天我们去吧|我们明天去吧|你也来|你来吗|你也来吗|你也去吗|你去吗|你明天来吗|你明天也去吗|你想去吗|你想来吗|你也想来吗|你也可以来|你可以来|你可以去|你也可以去|去吧|你明天去吧|你明天也去吧': { ok: 1, say: ['tk-cant'] }, '好|很好|是|上海很好|是上海很好|好吧|是很好|上海也很好': { ok: 1, say: ['tk-cant'] }, '你好|我去|我去上海|我想去|我想去上海': { say: ['tk-what'], mood: 'puzzled' } } },
 

@@ -18,7 +18,7 @@ for i,n in ('13','l13-street'),('14','l14-hospital-street'),('15','l15-ticket-wi
     p=art(n)
     if not p:shutil.copy(T/'a/bg4.jpg',T/f'a/bg{i}.jpg');continue
     h=780*p.height//p.width;p=p.resize((780,h));b=Image.new('RGB',(780,1688));b.paste(p,(0,0));b.paste(p.crop((0,h-(1688-h),780,h)).transpose(Image.FLIP_TOP_BOTTOM),(0,h));b.save(T/f'a/bg{i}.jpg',quality=88)
-for k,n in ('wd','l13-waitress-day-off'),('tc','l14-teahouse-owner-cage'),('tcp','l14-teahouse-owner-pointing'):
+for k,n in ('wd','l13-waitress-day-off'),('tc','l14-teahouse-owner-cage'),('tcp','l14-teahouse-owner-pointing'),('tk','l15-ticket-clerk'):
     for e in ('body','eyes1','eyes4','eyes5','mouth2','mouth3','mouth4','mouth5') if k!='tcp' else ('body',):
         f=T/('a/tc-point.png' if k=='tcp' else f'a/{k}-{e}.png')
         if f.exists():continue
@@ -28,6 +28,7 @@ for k,n in ('wd','l13-waitress-day-off'),('tc','l14-teahouse-owner-cage'),('tcp'
         w=p.width;p=p.crop((0,0,w,min(p.height,w*7//6)));q=p.copy();
         for c in ((2,2),(w-3,2),(2,p.height//2),(w-3,p.height//2)):ImageDraw.floodfill(q,c,(255,0,255),thresh=26)
         o=p.convert('RGBA');n=Image.frombytes('L',q.size,bytes(0 if t==(255,0,255) else 255 for t in zip(*[iter(q.tobytes())]*3)));o.putalpha(n);o=o.resize((780,780*o.height//w));c=Image.new('RGBA',(780,910));c.paste(o,(0,910-o.height));c.save(f)
+if not (T/'a/front15.png').exists():Image.new('RGBA',(780,1688),(0,0,0,0)).save(T/'a/front15.png')
 import play;play.ROOT=str(T)
 from playwright.sync_api import sync_playwright
 norm=lambda x:re.sub('[，。！？]','',x);bad=0;OUT=next((a for a in sys.argv[1:] if '/' in a),None);ONLY=[a for a in sys.argv[1:] if '/' not in a] or ['13','14','15'];shot=0
