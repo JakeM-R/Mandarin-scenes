@@ -13,3 +13,5 @@ Jake sets how big each person is, and how close the background is, on a page tha
 - **Answers** are saved in the page's database at `sizes/jake`: `p07` is the person in Lesson 7, `b07` the background. 100 is the whole picture's width.
 
 How it lays things out, which the player has to match: the background starts at the top of the screen and fills the width. Bringing it closer lowers the counter. The scene moves up for the word tiles, but never so far that the speech bubble leaves the top.
+
+**What Jake wants to see (31 December):** the whole phone screen at once, with no scrolling, and the answer sitting on the picture just under the counter's edge. The sliders fold away behind "Sizes". Tapping the picture switches between speaking and word tiles. The page scales the phone screen down to fit when the browser's own bars take up room, so proportions are always right.
