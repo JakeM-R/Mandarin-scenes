@@ -66,7 +66,7 @@
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M5 25h38c0 9-6 14-11 16H16C11 39 5 34 5 25z"/><path d="M27 25L40 5M33 25L45 9M13 25c0-6 5-6 5-11M20 25c0-5 4-5 4-9"/></svg>',
     bg: 'bg9.jpg', bgAlt: 'A small steamy noodle shop at lunchtime', dusk: 0,
     view: { s: 1.1, w: 1.08, ar: 0.5574 }, // Jake's sizes: him or her, and the picture's width in screens
-    who: { img: 'ck-', alt: 'The cook, in a white cap and a dark blue apron', voice: 'z-', under: 16, lean: 1.06, head: 85, e: [144, 131, 102, 57], m: [161, 175, 68, 50], desk: 'front9.png', back: 0.5389, cross: 345 },
+    who: { img: 'ck-', alt: 'The cook, in a white cap and a dark blue apron', voice: 'z-', under: 16, lean: 1.06, head: 88, e: [145, 137, 95, 48], m: [165, 194, 62, 42], desk: 'front9.png', back: 0.5389, cross: 345 },
     noise: 'kitchen',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], []] },
     fin: ['z-bye', 'z-bye'],

@@ -21,7 +21,7 @@
     bg: 'bg11.jpg', bgAlt: 'The market at night, now selling clothes', dusk: 0,
     view: { s: 1.15, w: 1.08, ar: 0.5625 }, // Jake's sizes: him or her, and the picture's width in screens
     // sn- is the same stallholder as Lesson 7's st-, lit by the bulb. tall: the clothes stand beside her, this high in her own pixels
-    who: { she: 1, img: 'sn-', alt: 'The stallholder from the morning market', voice: 's-', under: 16, lean: 1.06, head: 40, e: [129, 104, 131, 52], m: [156, 168, 78, 39], desk: 'front11.png', back: 0.6538, cross: 345, tall: 233 },
+    who: { she: 1, img: 'sn-', alt: 'The stallholder from the morning market', voice: 's-', under: 16, lean: 1.06, head: 60, e: [143, 117, 100, 57], m: [166, 178, 64, 40], desk: 'front11.png', back: 0.6538, cross: 345, tall: 233 },
     noise: 'street',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
     fin: ['s-bye', 's-bye'],
