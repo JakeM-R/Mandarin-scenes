@@ -1,10 +1,8 @@
 # What Lessons 19 to 21 need from the player
 
-Written with the lessons on branch `lessons-19-21-writing`, from `lessons-7-12` (73401bc). The player in the repo wasn't edited.
+Written with the lessons on branch `lessons-19-21-writing`, from `lessons-7-12`, and brought up to date with a0eda8f, which has the player for Lessons 13 to 18. The player in the repo wasn't edited.
 
-**`lessons-19-21-player.patch` is a working draft of everything under "Must have".** It goes on `lesson.html` and `lessons.html` as they are at 73401bc: `git apply workshop/lessons-19-21-player.patch`. With it, Jake's pictures roughly cut out and stand-in sound, all three lessons ran from start to finish, right and wrong, at 390 × 844 and on small phones. Lessons 1, 2, 4 and 6 still ran too. Not on a real phone.
-
-**It doesn't include what Lessons 16 to 18 need.** It only loads their files, for their words. That patch no longer applies to 73401bc by itself, because Lessons 13 to 15 changed the same lines. Both touch the `WHO` line, `turn()` and the results page.
+**`lessons-19-21-player.patch` is a working draft of everything under "Must have".** It goes on `lesson.html` and `lessons.html` as they are at a0eda8f: `git apply workshop/lessons-19-21-player.patch`. With it, Jake's pictures roughly cut out and stand-in sound, all three lessons ran from start to finish, right and wrong, at 390 × 844 and on small phones. Lessons 1, 2, 4, 6, 12, 16, 17 and 18 still ran too. Not on a real phone.
 
 **Don't merge the lesson files into `main` before the recordings and pictures are in,** or before Lessons 7 to 18.
 
@@ -12,7 +10,7 @@ Written with the lessons on branch `lessons-19-21-writing`, from `lessons-7-12` 
 
 **1. Load the files.** `lesson19.js` to `lesson21.js`, in `lesson.html` and `lessons.html`.
 
-**2. Several people at one table (Lesson 19).** `people` and a turn's `who` are Lesson 18's. New here:
+**2. Several people at one table (Lesson 19).** `people` and a turn's `who` are the ones built for Lesson 18, which still works as it did. New here:
 - **`seat` on a person** means they sit together instead of taking turns to walk on. It's their place, left to right. `s` is their size next to the others and `y` how far down they sit, because each portrait is drawn at a different scale.
 - **`table` on a part or a turn** says who's there. Anyone new walks in, anyone missing walks off, and the rest move up.
 - **Who's speaking comes from the recording's name:** `w-` Wang Lan, `t-` the driver, anything else Li Ming. They're lit, the others are dimmer, and the bubble sits over them. So one line can be answered by somebody else, as when all three react.
@@ -53,7 +51,6 @@ Written with the lessons on branch `lessons-19-21-writing`, from `lessons-7-12` 
 | `i19-fish`, `i19-duck`, `i19-greens`, `i19-soup` | `l19-sharing-dishes` | The empty rice bowl isn't used here |
 
 - **Wang Lan and the driver are the files already in `a/`.** Nothing new.
-- **Tea in Lesson 21** uses `i12-pot` and `i8-tea`.
 - `e` and `m` for Li Ming are his Lesson 1 numbers, as stand-ins. `s` and `y` for all three are by eye.
 
 **What's on the table, and when**
@@ -64,9 +61,8 @@ Written with the lessons on branch `lessons-19-21-writing`, from `lessons-7-12` 
 | 19 | `who19` | Fish, duck |
 | 19 | `glad19` | Fish, duck, greens, soup |
 | 20 | Throughout | Empty |
-| 21 | Teaching, part 1 | Teapot, cup |
 
-It would be nice to keep the teapot and cup through all of Lesson 21. The player clears the table for each new step, so that needs a default for a whole lesson.
+**Should have:** a teapot and cup (`i12-pot`, `i8-tea`) on the table all through Lesson 21. The player clears the table at every step, so it needs a default for a whole lesson. The lesson works without it.
 
 ## Sound
 

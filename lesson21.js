@@ -33,7 +33,7 @@
     txt: { met: S => S.m21 ? `You said ${TIMES.find(t => t[0] == S.m21)[1]}. She finishes at ${FIN[S.fin21][1]}, so you’ll be drinking tea by yourself.` : S.g21 ? 'Wang Lan’s a teacher. She never said so. She only said 是吗？' : S.b21 ? `Her brother ${{ doc: 'works at a hospital, and he’s a doctor', tea: 'is a teacher too', com: 'works at a company' }[S.bro21]}. All she said to you was 是吗？` : 'She never told you what she does. You worked it out.', wrong: '', fix: '', silent: 'It was your turn to speak.', believes: '', still: '' },
     arrive: [['The tea’s come.', 2000], ['The bill still hasn’t been paid.', 2500], ['Li Ming has his hand on the driver’s wallet.', 2800]],
     parts: [
-      { t: 'What do you do?', tray: ['i12-pot', 'i8-tea'], beats: [
+      { t: 'What do you do?', beats: [
         { k: 'tap', c: 'w-21-jobq-s', g: ['you', 'do', 'what', 'work'], n: '工作 is work, and 公司 is a company. Say “I work at a company”.', line: ['我', '在', '公司', '工作'], then: 'w-21-busyq', tn: 'Where comes before what: “I, at a company, work”.' },
         { k: 'swap', n: 'Now you work at a hospital. Tap 公司.', line: ['我', '在', '公司', '工作'], to: { 2: '医院' }, say: 'I work at a hospital. Say it.', then: 'w-21-docq', tg: ['you', 'are', 'doctor', '?'], tn: '医生 is doctor.' },
         { k: 'fill', c: 'w-21-docq', n: '老师 is teacher. Tell her you’re not a doctor, you’re a teacher.', ok: ['我', '不是', '医生', '我', '是', '老师'], tiles: ['老师', '是', '我', '医生', '不是', '我'], then: 'w-21-teach' },

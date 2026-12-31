@@ -25,8 +25,6 @@ for n,b in {'fish':(20,300,660,640),'duck':(670,300,1220,640),'greens':(1235,300
     p=T/f'a/i19-{n}.png'
     if not p.exists():
         im=food.crop(b);im.thumbnail((360,360));im=clear(im,[(1,1),(im.width-2,1),(1,im.height-2),(im.width-2,im.height-2)],20);im.crop(im.getbbox()).save(p)
-for n in ('i12-pot','i8-tea'):
-    if not (T/f'a/{n}.png').exists():Image.new('RGBA',(90,80),(240,240,235,255)).save(T/f'a/{n}.png')
 for i in '19','20','21':
     names=json.loads(subprocess.run(['node','-e',f"global.window=global;require('{T}/lesson{i}.js');const L=LESSONS['{i}'];console.log(JSON.stringify([...Object.keys(L.clips),...(L.uses||[]),L.noise].filter(Boolean)))"],capture_output=True,text=True,check=True).stdout)
     for n in names:
