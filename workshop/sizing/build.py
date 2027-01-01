@@ -31,24 +31,24 @@ NEW={'13':dict(set=dict(bg='w13.jpg',map=rects('w13',S13)),view=view('w13'),who=
  '14':dict(set=dict(bg='w14.jpg',map=rects('w14',S14)),view=view('w14'),who=who('p14',back=M['w14']['back'],point='p14p.webp'),modes=dict(stand=['tea14'],point=['side',dict(way='left')],tap=['walk',dict(li='left')])),
  '15':dict(set=dict(bg='w15.jpg'),view=view('w15'),who=who('p15',330,back=M['w15']['back'],desk='wf15.webp'),modes=dict(_=['where15'])),
  '16':dict(set=dict(bg='w16.jpg'),view=view('w16'),who=who('p16',back=M['w16']['back']),modes=dict(_=['time']),clock=24.5*M['w16']['part']),
- '17':dict(set=dict(bg='w17.jpg'),view=view('w17'),who=dict(at=[63,49.3]),modes=dict(_=['trip'])),
+ '17':dict(set=dict(bg='w17.jpg'),view=view('w17'),who=dict(at=[50,M['w17']['back']*100+4]),modes=dict(_=['trip']),screen=dict(pic='pln.webp',x=205/1088,y=915/1952*M['w17']['part'],w=680/1088,h=452/1952*M['w17']['part'],ratio=680/452,nat=[1520/1600,761/1520,323.6/1600,32/1600,546/1600])),
  '18':dict(set=dict(bg='w18.jpg',places=dict(street='w18.jpg',super='w18.jpg',shop='w18.jpg',hosp='w18.jpg')),view=view('w18'),who=who('p18a',back=M['w18']['back']),people=dict(sa=who('p18a',back=M['w18']['back']),sb=who('p18b',back=M['w18']['back'])),modes=dict(sa=['help'],sb=['time18'])),
  '19':dict(set=dict(bg='w19.jpg'),view=view('w19'),who=dict(desk='wf19.webp',back=B19,cross=330),people=dict(lm={k:v for k,v in who('pln').items() if k!='cross'},wl=WL,dr=dict(pic='dr-body.png',img='',plain=1,head=8)),modes=dict(lm=['also19',{},T3],wl=['tease19',{},T3],dr=['taxi19',{},T3])),
  '20':dict(set=dict(bg='w19.jpg'),view=view('w19'),who=dict(WL,desk='wf19.webp',back=B19),modes=dict(_=['howmany20'])),
  '21':dict(set=dict(bg='w19.jpg'),view=view('w19'),who=dict(WL,desk='wf19.webp',back=B19),modes=dict(_=['job21'])),
  '22':dict(set=dict(bg='w22.jpg'),view=view('w22'),who=dict(WL,back=M['w22']['back'],cross=138,fade=0),modes=dict(_=['like']),sign=['电影院',34,round(28*M['w22']['part'],2),33,round(7*M['w22']['part'],2)]),
- '23':dict(set=dict(bg='w23.jpg'),view=view('w23'),who=who('pln',345,back=.6,desk='wf23.webp'),modes=dict(_=['wrong'])),
+ '23':dict(set=dict(bg='w23.jpg'),view=view('w23'),who=who('pln',230,back=M['w23']['back'],shut='w23s.jpg',desk='wf23.webp'),modes=dict(open=['wrong'],shut=['wrong']),door=1),
  '24':dict(hall=1,who=dict(pic='body.png',plain=1,soft='74%,transparent 88%'),people=dict(lm=dict(pic='body.png',plain=1,soft='74%,transparent 88%'),wl=dict(WL,fade=0),nc=who('pnc')),modes=dict(lm=['well'],wl=['study'],nc=['areyou']))}
-SET.update({'13':('The waitress on her day off',125,100),'14':('The teahouse owner',120,100),'15':('The ticket clerk',100,100),'16':('The cook, travelling',110,100),'17':('Your hotel room',0,100),'18':('Two strangers at night',0,100),'19':('Dinner for four',0,100),
- '20':('Wang Lan at dinner',115,100),'21':('Wang Lan at dinner',115,100),'22':('Wang Lan at the cinema',115,100),'23':('Li Ming in your room',115,100),'24':('The last night',0,121)})
+SET.update({'13':('The waitress on her day off',125,100),'14':('The teahouse owner',120,100),'15':('The ticket clerk',100,100),'16':('The cook, travelling',110,100),'17':('Li Ming calls you in the library',100,100),'18':('Two strangers at night',0,100),'19':('Dinner for four',0,100),
+ '20':('Wang Lan at dinner',115,100),'21':('Wang Lan at dinner',115,100),'22':('Wang Lan at the cinema',115,100),'23':('Li Ming at your door',105,100),'24':('The last night',0,121)})
 # pick: [mode, button, its size in the database, what it starts at]. sk, wk: where a size is saved, if it isn't s<lesson> or w<lesson>. see: places that can go off the sides, [name, left %, width %].
 # reach: how far a hand, cage or umbrella goes from the middle of the person, in the player's box
 see=lambda m,t:[[t[k],v[0],v[2]] for k,v in m.items()]
 UI.update({'13':dict(pick=[['talk','Talking'],['tap','Tapping']],see=see(S13,{'去超市':'Supermarket','去商店':'Small shop','去饭店':'Restaurant','去饭店后边':'Park gate'})),
  '14':dict(pick=[['stand','Standing'],['point','Pointing'],['tap','Tapping']],see=see(S14,{'去医院':'Hospital','去书店':'Bookshop','去商店':'Shop'}),reach=dict(stand=['The cage',179],point=['His hand',228],tap=['His hand',228])),
- '17':dict(nobody=1),'18':dict(pick=[['sa','Woman','s18a',115],['sb','Man','s18b',115]],reach=dict(sa=['Her umbrella',179],sb=['His umbrella',178])),
+ '18':dict(pick=[['sa','Woman','s18a',115],['sb','Man','s18b',115]],reach=dict(sa=['Her umbrella',179],sb=['His umbrella',178])),
  '19':dict(pick=[['lm','Li Ming','s19l',100],['wl','Wang Lan','s19w',100],['dr','Driver','s19d',100]]),'20':dict(sk='s20',wk='w20',also='Same sizes as Lesson 21'),'21':dict(sk='s20',wk='w20',also='Same sizes as Lesson 20'),
- '22':dict(see=[['Moon poster',12.5,13],['Boat poster',75.5,13.5]]),'24':dict(pick=[['lm','Li Ming','s24l',125],['wl','Wang Lan','s24w',115],['nc','Newcomer','s24n',115]])})
+ '23':dict(pick=[['open','Door open'],['shut','Door shut']],sk='s23b',wk='w23b'),'22':dict(see=[['Moon poster',12.5,13],['Boat poster',75.5,13.5]]),'24':dict(pick=[['lm','Li Ming','s24l',125],['wl','Wang Lan','s24w',115],['nc','Newcomer','s24n',115]])})
 page=(R/'lesson.html').read_text()
 for n in(22,23,24):                     # the player doesn't load these yet
     if f'lesson{n}.js' not in page:page=page.replace(f'<script src="lesson{n-1}.js"></script>',f'<script src="lesson{n-1}.js"></script>\n<script src="lesson{n}.js"></script>')
@@ -64,6 +64,9 @@ swap("...((RAW.spots||{})[place]||{}).view}","...((RAW.spots||{})[place]||{}).vi
 # tapping places, and a voice with no face, worked out from the whole picture instead of the old crop
 swap("bw=W0+150,bh=bw*1688/780;","V=NEW[ID]?RAW.view:0,bw=V?W0*V.w:W0+150,bh=V?bw/V.ar:bw*1688/780;")
 swap("if(WHO.none)root('--px',-pw*(WHO.at[0]/100-.5)+'px');","if(WHO.none){const d=pw*(WHO.at[0]/100-.5),c=NEW[ID]?Math.max((W0-pw)/2,Math.min((pw-W0)/2,-d)):-d;root('--px',c+'px');if(NEW[ID])PX=c+d}")
+# a tall bubble mustn't cover a face on a laptop
+swap("WHO.none?Math.min(0,Math.max(H-bh,(H-tilt)*.55-bh*WHO.at[1]/100))","WHO.none?Math.min(0,Math.max(H-bh,(H-tilt)*.55-bh*WHO.at[1]/100,NEW[ID]&&NEW[ID].screen?sa()+62+bub.offsetHeight-bh*(WHO.at[1]-4)/100:-1e4))")
+swap("else if(V.q){const Y=","else if(WHO.none&&NEW[ID])by=Math.min(0,Math.max(H-bh,by));else if(V.q){const Y=")
 js=re.findall(r'<script src="([\w/]+\.js)"></script>\n?',page);(O/'app.js').write_text('\n;'.join((R/f).read_text() for f in js))
 for f in js:page=page.replace(f'<script src="{f}"></script>','')
 page=re.sub(r'<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>','',page)

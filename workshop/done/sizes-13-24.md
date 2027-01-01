@@ -14,7 +14,7 @@
 | 14 | Teahouse owner, both poses | `s14` | **125** | `w14` | 100, left |
 | 15 | Ticket clerk | `s15` | **75** | `w15` | **100** |
 | 16 | Cook, travelling | `s16` | **140** | `w16` | 100, left |
-| 17 | Nobody | none | | `w17` | 100, left |
+| 17 | Li Ming on the laptop | `s17` | Not set. Starts at 100: his head is 62% of the screen's height | `w17` | Not set |
 | 18 | Woman | `s18a` | **130** | `w18` | 100, left |
 | 18 | Man | `s18b` | 115, left. **Ask him:** he may not have opened it | | |
 | 19 | Li Ming | `s19l` | **100** (`s: .86`) | `w19` | 100, left |
@@ -22,7 +22,7 @@
 | 19 | Driver | `s19d` | 100, left (`s: .82`) | | |
 | 20 and 21 | Wang Lan | `s20` | 115, left | `w20` | 100, left |
 | 22 | Wang Lan | `s22` | **120** | `w22` | 100, left |
-| 23 | Li Ming, indoors | `s23` | **105** | `w23` | **100** |
+| 23 | Li Ming, indoors | `s23b` | Not set. The old scene's `s23` was 105 | `w23b` | Not set. Ignore `w23` |
 | 24 | Li Ming | `s24l` | **125** | `w24` | **119** |
 | 24 | Wang Lan | `s24w` | 115, left. **Ask him** | | |
 | 24 | Newcomer | `s24n` | **Not set.** He didn't find her: she's behind a button over the sliders | | |
@@ -39,24 +39,30 @@
 
 **Jake's:**
 
-- **17:** no bedside phone and no empty room. You're at a desk in the library, and Li Ming rings you on your laptop, like FaceTime.
-- **23:** Li Ming isn't in your room. He's in the corridor: you open the door, look out and see him. No bed and no blanket.
+- **The room in the menu is your hotel room.** No lesson may show a different room as yours. So `l17-hotel-room`, `l23-hotel-room-grey` and the two `l23-door-` pictures aren't used.
+- **17:** you're at a desk in the library, and Li Ming rings you on your laptop, like FaceTime.
+- **23:** he isn't in your room. You open the door, look out and see him.
 
-**How to do it (Claude's suggestion).** Every Chinese line and recording stays. Only English text, pictures and `who` change:
+**How 23 works now (Claude's answer to Jake's point about the room; he hasn't seen it yet).** It's the real door of the menu's room, the one you tap for the lessons, photographed by `workshop/sizing/room_door.py` on a rainy day, shut and open. Beyond it is Lesson 6's corridor, taken from `l6-shut.jpg`. If the room's door changes, run that again, then `art_13_24.py`.
 
-| | 17, video call in the library | 23, at the door |
+Every Chinese line and recording stays. Only English text, pictures and `who` change:
+
+| | 17, video call in the library | 23, at your door |
 |---|---|---|
-| Pictures | `l17-library`. Li Ming indoors (`ln-`) inside the screen, cut off at its edges | `l23-door-shut`, then `l23-door-open`, with Li Ming indoors in the doorway. Lesson 6's `shut` already does this |
+| Pictures | `l17-library`. Li Ming indoors (`ln-`) inside the screen, cut off at its edges | `w23s.jpg` shut, `w23.jpg` open, `wf23.webp` the frame, drawn over him. `who.shut` already does this |
 | Opening | "The phone by the bed is ringing." becomes "You're in the library, and your laptop's ringing." | "Li Ming has come to see why you aren't at breakfast." becomes "Someone's knocking." |
-| Other English | The note "No face to help you this time. Only his voice." goes. "It's a bad line" becomes a bad connection: his picture freezes when he mishears you, which keeps the catch. "Pick it up" becomes "Answer" | "In bed" and "Sit up" become "At the door" and "Open it" |
-| Things | The notebook paper, a pad by the hotel phone, becomes a pad by the laptop | The flask and dumplings aren't shown. There's nothing to stand them on, and he says what they are. The note he left by the bed is pushed under the door |
+| Other English | The note "No face to help you this time. Only his voice." goes. "It's a bad line" becomes a bad connection: his picture freezes when he mishears you, which keeps the catch. "Pick it up" becomes "Answer" | "In bed" and "Sit up" become "At the door" and "Open the door" |
+| Things | The notebook paper, a pad by the hotel phone, becomes a pad by the laptop | The flask and dumplings aren't shown: he says what they are. The note he left by the bed is pushed under the door |
 
-- **17, where you are:** he asks 你在哪儿？ and you say 我在饭店, which isn't true in a library, and 图书馆 isn't taught. Chinese has no tense, so keep both lines and change the English: "Where will you be?" and "I'll be at the hotel." The task becomes "You'll be back at the hotel by seven. Tell him." The intro's "You're at the hotel" changes the same way. He can still mishear it as 书店 or 商店, and Lesson 18 still works. Check `says`, `en` and the results text for the rest.
+- **17, where you are:** he asks 你在哪儿？ and you say 我在饭店, which isn't true in a library, and 图书馆 isn't taught. Chinese has no tense, so keep both lines and change the English: "Where will you be?" and "I'll be at the hotel." The task becomes "You'll be back at the hotel by seven. Tell him." The intro's "You're at the hotel" changes the same way. Check `says`, `en` and the results text for the rest.
 - **17, sound:** `hotelroom` is playing now. Listen to whether it passes for a library.
-- The player needs one new thing: a person inside a rectangle (17).
+- **17, the player** needs one new thing: a person inside a rectangle. What's behind him on the screen is a plain warm wall for now.
+- **23, the player:** Li Ming is only drawn to the hips, and he's fixed to the doorway. With no buttons up, his lower edge can show for a moment. Keep the dark strip at the bottom on in this lesson.
 - Lesson 18's call stays voice only. You're out in the rain, on your phone.
-- **`w17`, `w23` and `s23` no longer count.** Both lessons need new sizes once the three new pictures exist.
-- **The prompt for all the redraws and these three places:** `workshop/art/PROMPT-redraws-13-24.md`.
+
+## The redraws, 1 January, 4 pm
+
+Jake made all of them from `workshop/art/PROMPT-redraws-13-24.md`: clerk, cook, teahouse owner (both poses) and newcomer, as `-simple`, with `-simple-faces`. They're on the page at the same head size as before, so **his sizes still hold**. All match Li Ming now. The clerk's `s15` of 75 was set against the old drawing and looks small: ask him.
 
 - All in `sizes/real`, beside Lessons 1 to 12. 
 - People start at the same person's size in Lessons 8, 9 and 12, or at about his average. Lesson 24's hall and Li Ming start at his Lesson 1 sizes.
@@ -70,19 +76,17 @@
 | Waitress | .27 | 163.5 |
 | Teahouse owner | .305 | 172.6 |
 | Clerk | .30 | 125 |
-| Cook | .278 | 167 |
+| Cook | .2575 | 167 |
 | Woman, man | .28, .29 | hidden |
 | Li Ming, indoors | .3725 | 123.3 |
 | Newcomer | .26 | 130 |
 
 ## Who is too detailed beside Li Ming
 
-Picture: `workshop/sizing/everyone-beside-li-ming.png`. Claude's view. Jake agrees about the clerk and the cook; he hasn't said about the newcomer:
+Picture: `workshop/sizing/everyone-beside-li-ming.png`. The clerk, cook, teahouse owner and newcomer were. All four are redrawn.
 
-- **Redraw:** the teahouse owner (both poses) and the cook still have the old wrinkled faces, and don't match the simple ones he approved for Lessons 8 and 9. The ticket clerk, as he already said. The newcomer: shaded grey eyes with lashes, full lips, many folds in her shirt.
 - **Borderline:** the waitress has small eyes, shaded lips and bunched sleeves, but he kept her as she is in Lesson 12 and this matches. The driver has small eyes and lines round his eyes and mouth. He's live in Lesson 4, and sits next to Li Ming in 19.
-- **Fine:** Wang Lan and both strangers.
-- Each redraw needs its six faces redrawn too.
+- **Fine:** everyone else.
 
 ## Worked around on the page only
 
@@ -92,12 +96,12 @@ Picture: `workshop/sizing/everyone-beside-li-ming.png`. Claude's view. Jake agre
 2. **`sign` (22):** the page writes 电影院 on the board. On the whole picture it's at 34% across, 22.1% down, 33% wide, 5.5% high, with the picture 2.25 times as tall as it's wide.
 3. **`rain` (22) and `close` (24)** aren't shown. They don't affect size.
 4. **Tapping places (13 and 14):** `whole()` in the player still works from the old cropped picture (`W0 + 150`, 780 x 1688). With whole pictures it must use the `view`'s `w` and `ar`. The page does. The `map` numbers need scaling to the new picture too: down and height times .9618.
-5. **A voice with no face (17, and the phone in 18):** the player shifts the picture to centre the phone, which would leave a gap at the side of a whole picture. The page stops at the picture's edge and points the bubble at the phone instead.
+5. **A voice with no face (the phone in 18):** the player shifts the picture to centre the phone, which would leave a gap at the side of a whole picture. The page stops at the picture's edge and points the bubble at the phone instead.
 6. **Different sizes for different people (18, 24):** the player has one `s` for the whole lesson. Each of `people` needs its own, and it has to apply when they walk on.
 7. **The clock (16):** its height on the picture is set for the longer picture.
 8. **The close-up places in 18** show the whole street. They aren't made yet.
 9. **Food in 19 and the flask in 23** are left out, because they aren't cut out yet.
-10. **Lesson 23's blanket** was a stand-in. Not needed any more.
+10. **Lesson 23's blanket** isn't needed any more.
 11. **Everyone in the open** (13, 14, 16, 18, 22) has `q: 1` in the `view`, so a tall bubble doesn't cover their eyes, and stands with their eyes near the horizon.
 
 ## Checked, in simulated Chrome

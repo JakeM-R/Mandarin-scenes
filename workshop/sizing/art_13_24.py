@@ -9,14 +9,14 @@ def save(n,im,q):cv2.imwrite(str(O/n),im,[cv2.IMWRITE_WEBP_QUALITY if n.endswith
 # so 100% means the same as in their other lesson. ex, ey: the eyes in the portrait. top: the top of their head or umbrella. holes: where grey shows through that isn't joined to the outside
 # keep: pale things that look like the grey (shirts)
 P={'p13':dict(src='l13-waitress-day-off',s=.27,eye=163.5,ex=644,ey=463,top=43,holes=[(260,1480,360,1920),(950,1750,1020,1920),(615,1870,640,1920),(235,1900,250,1920)]),
- 'p14':dict(src='l14-teahouse-owner-cage',s=.305,eye=172.6,ex=757,ey=364,top=107,holes=[(1130,635,1180,745),(465,1520,495,1600)]),
- 'p14p':dict(src='l14-teahouse-owner-pointing',s=.305,eye=172.6,ex=757,ey=364,top=107,holes=[(1130,635,1180,745)]),
- 'p15':dict(src='l15-ticket-clerk',s=.30,eye=125,ex=761,ey=320,top=36,holes=[(1000,1150,1032,1345),(480,1155,515,1345)]),
- 'p16':dict(src='l16-cook-travelling',s=.278,eye=167,ex=638,ey=416,top=132,holes=[(930,1300,1000,1920),(260,1310,345,1920)]),
+ 'p14':dict(src='l14-teahouse-owner-cage-simple',s=.305,eye=172.6,ex=760,ey=365,top=107,holes=[(1100,690,1230,800),(465,1510,497,1600)]),
+ 'p14p':dict(src='l14-teahouse-owner-pointing-simple',s=.305,eye=172.6,ex=760,ey=365,top=107,holes=[(1100,690,1230,800)]),
+ 'p15':dict(src='l15-ticket-clerk-simple',s=.30,eye=125,ex=760,ey=328,top=36,holes=[(470,1120,525,1385),(990,1120,1045,1385)]),
+ 'p16':dict(src='l16-cook-travelling-simple',s=.2575,eye=167,ex=638,ey=430,top=112,holes=[(262,1340,345,1920),(930,1340,1012,1920)]),
  'p18a':dict(src='l18-stranger-1',s=.28,eye=150,ex=640,ey=619,top=96,holes=[]),
  'p18b':dict(src='l18-stranger-2',s=.29,eye=140,ex=640,ey=533,top=60,holes=[(420,670,470,715),(612,1875,640,1920)]),
  'pln':dict(src='l19-liming-indoors',s=.3725,eye=123.3,ex=761,ey=323.6,top=32,holes=[(1010,1160,1070,1600),(440,1190,500,1600)]),
- 'pnc':dict(src='l24-newcomer',s=.26,eye=130,ex=631,ey=444,top=111,holes=[(395,705,430,770),(850,710,875,758),(250,1775,290,1900),(995,1780,1032,1890)],glow=1)}
+ 'pnc':dict(src='l24-newcomer-simple',s=.26,eye=130,ex=631,ey=445,top=110,holes=[(240,1640,300,1920),(985,1640,1045,1920)])}
 for n,q in P.items():
     I=cv2.imread(str(A/f"{q['src']}.webp"));h,w=I.shape[:2];p=I.astype(f32);S=blur(p,.8);g=np.median(S[:40].reshape(-1,3),0)
     near=np.abs(S-g).max(2)<15
@@ -48,7 +48,16 @@ def place(n,src,keep,tall,end=None,back=None,vp=None,**k):
 # back: where the ground meets the sky (their eyes go there), or the back edge of the counter
 place('w13','l13-street',1480,2.25,back=1040,vp=(503,1088));place('w18','l18-street-night',1480,2.25,back=1040,vp=(503,1088))
 place('w14','l14-hospital-street',1560,2.25,back=1235,vp=(610,1240));place('w16','l16-platform',1480,2.25,back=1120,vp=(539,1114));place('w22','l22-cinema',1560,2.25,back=1300,vp=(576,1235))
-place('w17','l17-hotel-room',1755,2.19,back=1400,vp=(-1100,870));place('w23','l23-hotel-room-grey',1755,2.19,back=1400,vp=(-1100,870))
+place('w17','l17-library',1620,2.5,back=900)       # back: the top of the laptop, where the bubble points
+# Lesson 23: the door of the menu's own room (room_door.py), with Lesson 6's hotel corridor beyond it. Two parts of Jake's painting: the wall with the lamp, and plain wall to fill the width
+I=cv2.imread(str(A/'l23-room-open.png'));C=cv2.imread(str(A/'l6-shut.jpg'));X0,X1,Y0,Y1=136,1047,335,2545;z=1.17;rail=1415
+yy,xx=np.meshgrid(np.arange(Y0,Y1,dtype=f32),np.arange(X0,X1,dtype=f32),indexing='ij');sx=(xx-X0)/z;plain=262;sx=np.where(sx<plain,sx,plain+(sx-plain)*.09)
+K=cv2.remap(C,sx.astype(f32),(1050+(yy-rail)/z).astype(f32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(f32)
+K=blur(K,1.2)*np.clip(1-.5*np.exp(-np.minimum(xx-X0,X1-xx)/26),0,1)[...,None]*(.96-.86*np.clip((yy-1750)/480,0,1)**1.3)[...,None];I[Y0:Y1,X0:X1]=K.clip(0,255)
+h,w=I.shape[:2]
+def longer(I):return grow(I,2200,2.45,2500)[0]
+J=longer(I);save('w23.jpg',J,86);save('w23s.jpg',longer(cv2.imread(str(A/'l23-room-shut.png'))),86);m=np.full((h,w),255,np.uint8);m[Y0:Y1,X0:X1]=0;save('wf23.webp',np.dstack([J,longer(np.dstack([m]*3))[...,0]]),88)
+N['w23']=dict(ar=round(w/J.shape[0],5),part=1,back=round(1500/J.shape[0],5))          # back: level with his chest, which stays put as he grows
 I,J=place('w15','l15-ticket-window-close',1480,2.25,1900,back=1245)
 # the clerk sits inside the window: everything but the opening goes in front of her, and so do the things on the counter
 m=np.full(J.shape[:2],255,np.uint8);cv2.fillPoly(m,[np.array([(170,590),(1000,590),(1000,1245),(170,1245)])],0);ON=[[(206,1043),(410,1044),(417,1229),(212,1226)],[(280,1166),(320,1166),(318,1228),(423,1243),(423,1252),(242,1250),(242,1240),(280,1238)],[(806,1170),(814,1154),(893,1152),(901,1190),(901,1238),(884,1247),(804,1247)],[(914,1202),(968,1200),(984,1238),(984,1247),(914,1247)]]
@@ -57,9 +66,3 @@ save('wf15.webp',np.dstack([J,blur(m,1)]),88)
 I,J=place('w19','l19-dinner-table',1240,2.25,1900,back=1118)
 m=np.zeros(J.shape[:2],np.uint8);m[1118:]=255;save('wf19.webp',np.dstack([J,m]),88)
 (O/'numbers-13-24.json').write_text(json.dumps(N,indent=1));print(json.dumps(N))
-# ---------- Lesson 23's blanket isn't drawn yet: a plain stand-in in the painted bed's colours, and it says so
-from PIL import Image,ImageDraw,ImageFont
-w,h=1088,round(1088*2.19);e=round(h*.6);im=Image.new('RGBA',(w*2,h*2));d=ImageDraw.Draw(im);top=lambda dy:[(x*2,2*(e+dy+9*np.sin(x/150)+5*np.sin(x/61+1))) for x in range(0,w+8,8)]
-for dy,c in((0,(226,222,216,255)),(104,(122,38,36,255))):d.polygon(top(dy)+[(w*2,h*2),(0,h*2)],fill=c);d.line(top(dy),fill=(40,32,40,255),width=7)
-d.line(top(128),fill=(176,124,70,255),width=7);d.text((w,2*(e+58)),'Stand-in blanket',font=ImageFont.truetype('DejaVuSans.ttf',76),fill=(70,62,66,255),anchor='mm')
-im.resize((w,h),Image.LANCZOS).save(O/'wf23.webp',quality=88)

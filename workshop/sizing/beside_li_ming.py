@@ -2,7 +2,7 @@
 import cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 R=str(__import__('pathlib').Path(__file__).resolve().parents[2])+'/';N=__import__('json').load(open(R+'workshop/sizing/pics/a/numbers-13-24.json'))
-L=[('Li Ming','pln',428*1.7778,182*1.7778,307*1.7778,1520),('Waitress, day off','p13',644,463,710,1280),('Teahouse owner','p14',757,364,578,1600),('Ticket clerk','p15',761,320,551,1520),('Cook, travelling','p16',638,416,683,1280),('Newcomer','pnc',631,444,693,1280),('Wang Lan','wl-body',388,276,386,900),('Driver','dr-body',390,190,345,900),('Woman','p18a',640,500,760,1280),('Man','p18b',640,460,720,1280)]
+L=[('Li Ming','pln',428*1.7778,182*1.7778,307*1.7778,1520),('Waitress, day off','p13',644,463,710,1280),('Teahouse owner','p14',760,365,576,1600),('Ticket clerk','p15',760,328,553,1520),('Cook, travelling','p16',638,430,707,1280),('Newcomer','pnc',631,445,692,1280),('Wang Lan','wl-body',388,276,386,900),('Driver','dr-body',390,190,345,900),('Woman','p18a',640,500,760,1280),('Man','p18b',640,460,720,1280)]
 S={'pln':'l19-liming-indoors','p13':'l13-waitress-day-off','p14':'l14-teahouse-owner-cage','p15':'l15-ticket-clerk','p16':'l16-cook-travelling','pnc':'l24-newcomer','p18a':'l18-stranger-1','p18b':'l18-stranger-2'}
 W,H1,H2=400,470,560;f=lambda s:ImageFont.truetype('DejaVuSans.ttf',s);O=Image.new('RGB',(W*10,H1+H2+70),'#dfe2e6');d=ImageDraw.Draw(O)
 for i,(t,n,ex,ey,ch,w) in enumerate(L):
