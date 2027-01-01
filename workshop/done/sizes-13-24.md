@@ -1,0 +1,82 @@
+# Sizing page for Lessons 13 to 24
+
+*1 January 2027, branch `sizes-13-24`, started from `sizes-1-6` (ad4361b). Not on `main`. Nobody is cut out or animated.*
+
+**The page, private to Jake:** https://claude.ai/artifact/DomqK8pqpLn7nkHqMUBxMn. The same one as for Lessons 1 to 12, and it opens on Lesson 13. How it's made: `workshop/sizing/README.md`.
+
+## His sizes
+
+Waiting for him to say he's finished.
+
+| Lesson | Who | Saved as | Starts at | Background | Starts at |
+|---|---|---|---|---|---|
+| 13 | Waitress, day off | `s13` | 125 | `w13` | 100 |
+| 14 | Teahouse owner, both poses | `s14` | 120 | `w14` | 100 |
+| 15 | Ticket clerk | `s15` | 100 | `w15` | 100 |
+| 16 | Cook, travelling | `s16` | 110 | `w16` | 100 |
+| 17 | Nobody | none | | `w17` | 100 |
+| 18 | Woman, man | `s18a`, `s18b` | 115 | `w18` | 100 |
+| 19 | Li Ming, Wang Lan, driver | `s19l`, `s19w`, `s19d` | 100 | `w19` | 100 |
+| 20 and 21 | Wang Lan | `s20`, for both | 115 | `w20`, for both | 100 |
+| 22 | Wang Lan | `s22` | 115 | `w22` | 100 |
+| 23 | Li Ming, indoors | `s23` | 115 | `w23` | 100 |
+| 24 | Li Ming, Wang Lan, newcomer | `s24l`, `s24w`, `s24n` | 125, 115, 115 | `w24` | 121 |
+
+- All in `sizes/real`, beside Lessons 1 to 12. **A name that isn't there means he left it where it starts.**
+- People start at the same person's size in Lessons 8, 9 and 12, or at about his average. Lesson 24's hall and Li Ming start at his Lesson 1 sizes.
+- **What 100 means for a person:** the player's own size, with the portrait at the scale below. In Lesson 19, 100 is the `s` already in `lesson19.js` (.86, .94, .82), so multiply: 110 for Wang Lan is `s: 1.034`.
+- **What 100 means for a background:** the whole painting's width is the screen's width.
+
+**Scales.** `box` in `pics/a/numbers-13-24.json` is where the portrait sits in the player's 390 x 455 box. Cut each person out at the same scale, or his sizes won't mean the same thing. The waitress, teahouse owner, cook and Li Ming were matched to their finished bodies by their faces. The clerk, strangers and newcomer are by eye.
+
+| Portrait | Scale, in that box | Eyes at |
+|---|---|---|
+| Waitress | .27 | 163.5 |
+| Teahouse owner | .305 | 172.6 |
+| Clerk | .30 | 125 |
+| Cook | .278 | 167 |
+| Woman, man | .28, .29 | hidden |
+| Li Ming, indoors | .3725 | 123.3 |
+| Newcomer | .26 | 130 |
+
+## Who is too detailed beside Li Ming
+
+Picture: `workshop/sizing/everyone-beside-li-ming.png`. Claude's view, for Jake to decide:
+
+- **Redraw:** the teahouse owner (both poses) and the cook still have the old wrinkled faces, and don't match the simple ones he approved for Lessons 8 and 9. The ticket clerk, as he already said. The newcomer: shaded grey eyes with lashes, full lips, many folds in her shirt.
+- **Borderline:** the waitress has small eyes, shaded lips and bunched sleeves, but he kept her as she is in Lesson 12 and this matches. The driver has small eyes and lines round his eyes and mouth. He's live in Lesson 4, and sits next to Li Ming in 19.
+- **Fine:** Wang Lan and both strangers.
+- Each redraw needs its six faces redrawn too.
+
+## Worked around on the page only
+
+`lesson.html` and the lesson files aren't changed. For the main chat, when it refits the player:
+
+1. **Lessons 22 to 24 aren't loaded by `lesson.html` yet.** The page loads them itself.
+2. **`sign` (22):** the page writes 电影院 on the board. On the whole picture it's at 34% across, 22.1% down, 33% wide, 5.5% high, with the picture 2.25 times as tall as it's wide.
+3. **`rain` (22) and `close` (24)** aren't shown. They don't affect size.
+4. **Tapping places (13 and 14):** `whole()` in the player still works from the old cropped picture (`W0 + 150`, 780 x 1688). With whole pictures it must use the `view`'s `w` and `ar`. The page does. The `map` numbers need scaling to the new picture too: down and height times .9618.
+5. **A voice with no face (17, and the phone in 18):** the player shifts the picture to centre the phone, which would leave a gap at the side of a whole picture. The page stops at the picture's edge and points the bubble at the phone instead.
+6. **Different sizes for different people (18, 24):** the player has one `s` for the whole lesson. Each of `people` needs its own, and it has to apply when they walk on.
+7. **The clock (16):** its height on the picture is set for the longer picture.
+8. **The close-up places in 18** show the whole street. They aren't made yet.
+9. **Food in 19 and the flask in 23** are left out, because they aren't cut out yet.
+10. **Lesson 23's blanket is a stand-in,** and says so on it. Its back edge is at 60% of the page's picture.
+11. **Everyone in the open** (13, 14, 16, 18, 22) has `q: 1` in the `view`, so a tall bubble doesn't cover their eyes, and stands with their eyes near the horizon.
+
+## Checked, in simulated Chrome
+
+- Every lesson and every button at 393 x 852 and 375 x 667, with the word tiles up and with the words showing, and at very large and small sizes. I looked at the pictures.
+- The sliders save, only the one that moved is written, and the sizes come back when the page is opened again. This was with a copy of his database, not the real one.
+- Lessons 1 to 12: the same starting sizes, and the person, picture, counter, bubble and buttons are in the same places as on the page before this.
+
+**Not checked:** a real iPhone or Safari.
+
+## Unsure, or not right yet
+
+- **On a short phone (375 x 667), in 21 and 22:** with four rows of tiles and Wang Lan's words showing, the task's text lands on her face. There's no room left. It's fine at 393 x 852. Fewer tiles or a shorter task would fix it.
+- **Lesson 16:** the small copy of the clock overlaps the painted one, and on a short phone it covers the start of a long bubble. The needs file already mentions the first.
+- **Lesson 19:** if he makes one person much smaller than the others, that person's bubble can cover a neighbour's eyes.
+- **Lesson 13 and 14, while tapping:** the player always shows the picture's whole width, so nothing is cut off then, whatever size he picks. The page warns about the size the rest of the time.
+- **The clerk** sits inside the window, so above about 115 her hair goes behind the top of it at background 100.
+- The waitress keeps her loose strands of hair here. `NOTES-lessons-13-24.md` says to remove them in the real cut-out.
