@@ -39,18 +39,20 @@
 
 **Jake's:**
 
-- **17:** no bedside phone and no empty room. You see a desk with a laptop on it, and Li Ming rings you there, like FaceTime.
+- **17:** no bedside phone and no empty room. You're at a desk in the library, and Li Ming rings you on your laptop, like FaceTime.
 - **23:** Li Ming isn't in your room. He's in the corridor: you open the door, look out and see him. No bed and no blanket.
 
 **How to do it (Claude's suggestion).** Every Chinese line and recording stays. Only English text, pictures and `who` change:
 
-| | 17, video call | 23, at the door |
+| | 17, video call in the library | 23, at the door |
 |---|---|---|
-| Pictures | `l17-laptop`. Li Ming indoors (`ln-`) inside the screen, cut off at its edges | `l23-door-shut`, then `l23-door-open`, with Li Ming indoors in the doorway. Lesson 6's `shut` already does this |
-| Opening | "The phone by the bed is ringing." becomes "Your laptop's ringing. It's Li Ming." | "Li Ming has come to see why you aren't at breakfast." becomes "Someone's knocking." |
+| Pictures | `l17-library`. Li Ming indoors (`ln-`) inside the screen, cut off at its edges | `l23-door-shut`, then `l23-door-open`, with Li Ming indoors in the doorway. Lesson 6's `shut` already does this |
+| Opening | "The phone by the bed is ringing." becomes "You're in the library, and your laptop's ringing." | "Li Ming has come to see why you aren't at breakfast." becomes "Someone's knocking." |
 | Other English | The note "No face to help you this time. Only his voice." goes. "It's a bad line" becomes a bad connection: his picture freezes when he mishears you, which keeps the catch. "Pick it up" becomes "Answer" | "In bed" and "Sit up" become "At the door" and "Open it" |
 | Things | The notebook paper, a pad by the hotel phone, becomes a pad by the laptop | The flask and dumplings aren't shown. There's nothing to stand them on, and he says what they are. The note he left by the bed is pushed under the door |
 
+- **17, where you are:** he asks 你在哪儿？ and you say 我在饭店, which isn't true in a library, and 图书馆 isn't taught. Chinese has no tense, so keep both lines and change the English: "Where will you be?" and "I'll be at the hotel." The task becomes "You'll be back at the hotel by seven. Tell him." The intro's "You're at the hotel" changes the same way. He can still mishear it as 书店 or 商店, and Lesson 18 still works. Check `says`, `en` and the results text for the rest.
+- **17, sound:** `hotelroom` is playing now. Listen to whether it passes for a library.
 - The player needs one new thing: a person inside a rectangle (17).
 - Lesson 18's call stays voice only. You're out in the rain, on your phone.
 - **`w17`, `w23` and `s23` no longer count.** Both lessons need new sizes once the three new pictures exist.
