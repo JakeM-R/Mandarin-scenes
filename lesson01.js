@@ -8,11 +8,12 @@
   // Beats. tap: say it, tapping each word. swap: change a sentence into a new one, then say it.
   // fill: put your answer together, corrected word by word. ear: quick listening. free: from memory.
   // c: what he says. g: meaning of each of his words. hide: he speaks, but you only hear it.
-  bg: 'bg.jpg', bgAlt: 'An airport arrivals hall at sunset', frames: 'frames.png', dusk: .09,
+  bg: 'bg1.jpg', bgAlt: 'An airport arrivals hall at sunset', glass: 'glass1.webp', dusk: .09,
+  view: { s: 1.25, w: 1.21, q: 1, ar: .43094, mid: .40202, end: .76575, old: [.05737, .00022, .8207] }, // Jake's sizes, 31 December: him or her, and the picture's width in screens. The rest is explained above fit() in lesson.html
   scene: {
     arrive: [['jet', 'land'], ['case', 1040, 900], ['coat', 1000, 2600], ['pack', 1100, 5200]], meet: [['pack', 1000], ['jet', 'climb']],
     cut: [[], [['coat', 1010], ['pack', 1080, 700]], [['jet', 'climb'], ['pack', 1030], ['case', 1095, 1100]], [['coat', 1090], ['case', 1000, 500]], [['jet', 'land'], ['case', 1060], ['coat', 1015, 900]], [['pack', 1000], ['coat', 1050, 500], ['jet', 'climb']]] },
-  sky: { land: { w: 120, from: [120, 470], to: [760, 770], a: 7, ms: 9500 }, climb: { w: 84, from: [100, 700], to: [800, 330], a: -13, ms: 12000 }, low: { w: 330, from: [-260, 520], to: [900, 300], a: -7, ms: 4400, c: '#1a1c34' } },
+  sky: { land: { w: 98, from: [-108, 268], to: [800, 694], a: 7, ms: 16400 }, climb: { w: 69, from: [-79, 684], to: [800, 219], a: -13, ms: 18400 }, low: { w: 271, from: [-281, 448], to: [800, 243], a: -7, ms: 5000, c: '#1a1c34' } },
   fin: ['end!', 'endwang'],
   txt: { met: 'You met Li Ming.', wrong: 'He still thinks you’re Wang Lan.', fix: 'Tell him 不是 next time.', silent: 'You had to find out who he was.', believes: 'He believes you. He’ll call you Wang Lan until you correct him.', still: 'He believes you. You’re Wang Lan now.' },
   arrive: [['You’ve just landed in China.', 2600], ['It’s evening, and someone has come to meet you.', 3000], ['His name is Li Ming. He’ll give you your first words.', 3600]],

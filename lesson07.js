@@ -19,7 +19,7 @@
     can: 'Ask what something costs, catch the price, say how many you want, and pay the right money.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M24 16c-5-5-17-3-17 9 0 10 9 17 17 17s17-7 17-17c0-12-12-14-17-9z"/><path d="M24 16c0-5 3-9 9-10-1 6-4 9-9 10zM24 16c-3 5-3 10 0 15"/></svg>',
     bg: 'bg7.jpg', bgAlt: 'A fruit stall in a morning market', dusk: 0,
-    view: { s: 1.15, w: 1.0, ar: 0.5574, fill: '#323d30' }, // Jake's sizes: him or her, and the picture's width in screens. fill: the front of the counter, below the picture
+    view: { s: 1.1, w: 1.11, ar: 0.5574, fill: '#323d30' }, // Jake's sizes: him or her, and the picture's width in screens. fill: the front of the counter, below the picture
     who: { she: 1, img: 'st-', alt: 'The stallholder, in a straw hat and a green apron', voice: 's-', under: 16, lean: 1.06, head: 42, e: [143, 118, 100, 56], m: [166, 178, 64, 40], desk: 'front7.png', back: 0.605, cross: 345 },
     noise: 'market',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
