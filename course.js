@@ -9,7 +9,7 @@ window.COURSE = {
     { name: 'People', titles: ['Li Ming’s friends', 'Family', 'Work', 'What you like', 'Feeling ill', 'The last night'] }
   ],
   // what a finished lesson brings back. All of it ends up in the notebook; see rewards.js and papers.js
-  gifts: { '01': 'a luggage tag', '02': 'a postcard', '03': 'a folded map', '04': 'a taxi receipt', '05': 'a key card', '06': 'a note from Wang Lan', '07': 'a fruit bag', '08': 'a tea bill', '09': 'an order slip', '10': 'a napkin', '11': 'a price tag', '12': 'the dinner bill' }
+  gifts: { '01': 'a luggage tag', '02': 'a postcard', '03': 'a folded map', '04': 'a taxi receipt', '05': 'a key card', '06': 'a note from Wang Lan', '07': 'a fruit bag', '08': 'a tea bill', '09': 'an order slip', '10': 'a napkin', '11': 'a price tag', '12': 'the dinner bill', '13': 'a shopping list', '14': 'a map he drew', '15': 'a train ticket', '16': 'a punched ticket', '17': 'a phone pad', '18': 'a wet street map', '19': 'a photo', '20': 'a drawing', '21': 'a crumpled bill', '22': 'a cinema ticket', '23': 'a note', '24': 'your boarding pass' }
 };
 COURSE.titles = COURSE.chapters.flatMap(c => c.titles);
 COURSE.id = n => String(n + 1).padStart(2, '0');

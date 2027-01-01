@@ -132,6 +132,11 @@ Li Ming `zm_010`, stallholder `zf_040`, waitress `zf_086`. `voice/rec10.py` reco
 - Days practised (`days` plus the dates of `runs`): a painting on days 3, 21 and 45. Each picture on the wall has three of its own (`WALL`): by the window, over the records, then over the bed. Once one is open you can swap between its three; the cat on 7 (outside), 14 (windowsill) and 30 (stays, gets a name, sleeps on the bed at night and in the rain).
 - `room/build/cat.py` makes the cat, `room/build/paintings.py` the paintings. `test/rewards.py` checks everything.
 
+- **Lessons 7 on:** `papers.js` adds to the same `KEEPS` and `PAPER` lists. A paper shows only if its lesson is finished and open (`COURSE.live`), so 13 to 24 stay hidden until `live` goes up. Their recordings don't count as used in `tools/build.py` until then. `p` and `hear` can depend on the saved data: the train ticket (`ticket`) and Wang Lan's drawing (`fam`) do. Every character must be in `fonts/lxgw-wenkai.woff2`.
+- **Chapter 2:** the red paper lantern, in `rewards.js`. It's lit at dusk, at night and in rain (`dusk`), and its light on the walls and ceiling is worked out as it's drawn (`pool`), so the stored light is untouched. Anyone who finished chapter 2 before it existed is shown it once (`treat`).
+- **Chapters 3 and 4:** ideas to choose from in `room/ideas/`. `ideas.js` builds them, `shoot.py OUT` photographs them in the real room. None of it is in the app.
+- **Tests and preview:** `test/papers.py` checks every paper, the lantern, older saved copies and playing offline. `preview/rewards.py OUT IDEAS` makes Jake's private page.
+
 ## The room
 
 - `room/style/`: the "Painted film" samples Jake chose, still pictures of one corner.
