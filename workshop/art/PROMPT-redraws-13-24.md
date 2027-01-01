@@ -1,5 +1,7 @@
 # The prompt for the redraws and the three new places (1 January 2027)
 
+**Done, 1 January.** All of these are drawn and saved. The two hotel doors (pictures 10 and 11) aren't used: Lesson 23 uses the door of the menu's own room instead. See `workshop/done/sizes-13-24.md`.
+
 Attach ten pictures, in this order: `liming-faces`, `l15-ticket-clerk`, `l9-cook-simple`, `l16-cook-travelling`, `l8-teahouse-owner-simple`, `l14-teahouse-owner-cage`, `l14-teahouse-owner-pointing`, `l24-newcomer`, `l17-hotel-room`, `l6-open`.
 
 ```
