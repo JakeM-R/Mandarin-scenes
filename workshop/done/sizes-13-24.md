@@ -6,23 +6,36 @@
 
 ## His sizes
 
-Waiting for him to say he's finished.
+**He finished on 1 January, 3 pm.** Read from `sizes/real`, version 249. Lessons 1 to 12 are unchanged. *Left* means nothing was saved, so it stays where it started.
 
-| Lesson | Who | Saved as | Starts at | Background | Starts at |
+| Lesson | Who | Saved as | Person | Saved as | Background |
 |---|---|---|---|---|---|
-| 13 | Waitress, day off | `s13` | 125 | `w13` | 100 |
-| 14 | Teahouse owner, both poses | `s14` | 120 | `w14` | 100 |
-| 15 | Ticket clerk | `s15` | 100 | `w15` | 100 |
-| 16 | Cook, travelling | `s16` | 110 | `w16` | 100 |
-| 17 | Nobody | none | | `w17` | 100 |
-| 18 | Woman, man | `s18a`, `s18b` | 115 | `w18` | 100 |
-| 19 | Li Ming, Wang Lan, driver | `s19l`, `s19w`, `s19d` | 100 | `w19` | 100 |
-| 20 and 21 | Wang Lan | `s20`, for both | 115 | `w20`, for both | 100 |
-| 22 | Wang Lan | `s22` | 115 | `w22` | 100 |
-| 23 | Li Ming, indoors | `s23` | 115 | `w23` | 100 |
-| 24 | Li Ming, Wang Lan, newcomer | `s24l`, `s24w`, `s24n` | 125, 115, 115 | `w24` | 121 |
+| 13 | Waitress, day off | `s13` | **130** | `w13` | 100, left |
+| 14 | Teahouse owner, both poses | `s14` | **125** | `w14` | 100, left |
+| 15 | Ticket clerk | `s15` | **75** | `w15` | **100** |
+| 16 | Cook, travelling | `s16` | **140** | `w16` | 100, left |
+| 17 | Nobody | none | | `w17` | 100, left |
+| 18 | Woman | `s18a` | **130** | `w18` | 100, left |
+| 18 | Man | `s18b` | 115, left. **Ask him:** he may not have opened it | | |
+| 19 | Li Ming | `s19l` | **100** (`s: .86`) | `w19` | 100, left |
+| 19 | Wang Lan | `s19w` | **105** (`s: .987`) | | |
+| 19 | Driver | `s19d` | 100, left (`s: .82`) | | |
+| 20 and 21 | Wang Lan | `s20` | 115, left | `w20` | 100, left |
+| 22 | Wang Lan | `s22` | **120** | `w22` | 100, left |
+| 23 | Li Ming, indoors | `s23` | **105** | `w23` | **100** |
+| 24 | Li Ming | `s24l` | **125** | `w24` | **119** |
+| 24 | Wang Lan | `s24w` | 115, left. **Ask him** | | |
+| 24 | Newcomer | `s24n` | **Not set.** He didn't find her: she's behind a button over the sliders | | |
 
-- All in `sizes/real`, beside Lessons 1 to 12. **A name that isn't there means he left it where it starts.**
+## What he said, 1 January
+
+- **Ticket clerk:** the style is wrong. Redraw, simpler.
+- **Cook in travelling clothes:** doesn't look like his simple self from Lesson 9. Redraw.
+- **Teahouse owner:** he asked if this matches the one in the teahouse. It doesn't: same man and jacket, but the old wrinkled face. Both poses need redrawing from `l8-teahouse-owner-simple`.
+- **Lessons 17 and 23:** he asked why nobody's in 17, and why Li Ming is in your room with a blanket in 23. Explained from the scripts. Nothing changed, unless he says so.
+- **His sizes were set against the old drawings.** Fit each redraw to the same scale and eye height as below, and his numbers still hold.
+
+- All in `sizes/real`, beside Lessons 1 to 12. 
 - People start at the same person's size in Lessons 8, 9 and 12, or at about his average. Lesson 24's hall and Li Ming start at his Lesson 1 sizes.
 - **What 100 means for a person:** the player's own size, with the portrait at the scale below. In Lesson 19, 100 is the `s` already in `lesson19.js` (.86, .94, .82), so multiply: 110 for Wang Lan is `s: 1.034`.
 - **What 100 means for a background:** the whole painting's width is the screen's width.
@@ -41,7 +54,7 @@ Waiting for him to say he's finished.
 
 ## Who is too detailed beside Li Ming
 
-Picture: `workshop/sizing/everyone-beside-li-ming.png`. Claude's view, for Jake to decide:
+Picture: `workshop/sizing/everyone-beside-li-ming.png`. Claude's view. Jake agrees about the clerk and the cook; he hasn't said about the newcomer:
 
 - **Redraw:** the teahouse owner (both poses) and the cook still have the old wrinkled faces, and don't match the simple ones he approved for Lessons 8 and 9. The ticket clerk, as he already said. The newcomer: shaded grey eyes with lashes, full lips, many folds in her shirt.
 - **Borderline:** the waitress has small eyes, shaded lips and bunched sleeves, but he kept her as she is in Lesson 12 and this matches. The driver has small eyes and lines round his eyes and mouth. He's live in Lesson 4, and sits next to Li Ming in 19.
