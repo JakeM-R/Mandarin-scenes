@@ -32,8 +32,29 @@
 - **Ticket clerk:** the style is wrong. Redraw, simpler.
 - **Cook in travelling clothes:** doesn't look like his simple self from Lesson 9. Redraw.
 - **Teahouse owner:** he asked if this matches the one in the teahouse. It doesn't: same man and jacket, but the old wrinkled face. Both poses need redrawing from `l8-teahouse-owner-simple`.
-- **Lessons 17 and 23:** he asked why nobody's in 17, and why Li Ming is in your room with a blanket in 23. Explained from the scripts. Nothing changed, unless he says so.
+- **Lessons 17 and 23 change (Jake, 1 January).** See the next section.
 - **His sizes were set against the old drawings.** Fit each redraw to the same scale and eye height as below, and his numbers still hold.
+
+## Lessons 17 and 23, rethought by Jake
+
+**Jake's:**
+
+- **17:** no bedside phone and no empty room. You see a desk with a laptop on it, and Li Ming rings you there, like FaceTime.
+- **23:** Li Ming isn't in your room. He's in the corridor: you open the door, look out and see him. No bed and no blanket.
+
+**How to do it (Claude's suggestion).** Every Chinese line and recording stays. Only English text, pictures and `who` change:
+
+| | 17, video call | 23, at the door |
+|---|---|---|
+| Pictures | `l17-laptop`. Li Ming indoors (`ln-`) inside the screen, cut off at its edges | `l23-door-shut`, then `l23-door-open`, with Li Ming indoors in the doorway. Lesson 6's `shut` already does this |
+| Opening | "The phone by the bed is ringing." becomes "Your laptop's ringing. It's Li Ming." | "Li Ming has come to see why you aren't at breakfast." becomes "Someone's knocking." |
+| Other English | The note "No face to help you this time. Only his voice." goes. "It's a bad line" becomes a bad connection: his picture freezes when he mishears you, which keeps the catch. "Pick it up" becomes "Answer" | "In bed" and "Sit up" become "At the door" and "Open it" |
+| Things | The notebook paper, a pad by the hotel phone, becomes a pad by the laptop | The flask and dumplings aren't shown. There's nothing to stand them on, and he says what they are. The note he left by the bed is pushed under the door |
+
+- The player needs one new thing: a person inside a rectangle (17).
+- Lesson 18's call stays voice only. You're out in the rain, on your phone.
+- **`w17`, `w23` and `s23` no longer count.** Both lessons need new sizes once the three new pictures exist.
+- **The prompt for all the redraws and these three places:** `workshop/art/PROMPT-redraws-13-24.md`.
 
 - All in `sizes/real`, beside Lessons 1 to 12. 
 - People start at the same person's size in Lessons 8, 9 and 12, or at about his average. Lesson 24's hall and Li Ming start at his Lesson 1 sizes.
@@ -74,7 +95,7 @@ Picture: `workshop/sizing/everyone-beside-li-ming.png`. Claude's view. Jake agre
 7. **The clock (16):** its height on the picture is set for the longer picture.
 8. **The close-up places in 18** show the whole street. They aren't made yet.
 9. **Food in 19 and the flask in 23** are left out, because they aren't cut out yet.
-10. **Lesson 23's blanket is a stand-in,** and says so on it. Its back edge is at 60% of the page's picture.
+10. **Lesson 23's blanket** was a stand-in. Not needed any more.
 11. **Everyone in the open** (13, 14, 16, 18, 22) has `q: 1` in the `view`, so a tall bubble doesn't cover their eyes, and stands with their eyes near the horizon.
 
 ## Checked, in simulated Chrome
