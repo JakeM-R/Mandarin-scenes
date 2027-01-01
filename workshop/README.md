@@ -11,6 +11,8 @@ Source material and working files. Not part of the app: `tools/build.py` leaves 
 
 ## The desk woman (Lesson 3)
 
+**Since 1 January 2027, Lessons 1 to 6 show whole pictures at Jake's sizes.** Their `bg` and `front` pictures come from `art/whole_1_6.py`, then `art/final_1_6.py`, and `view` in each lesson file places them. `desk3.png`, `front5.png` and `front6.png` are now `.webp`. Where the sections on Lessons 3 to 6 give a picture's size or a counter's position, that's the older crop: see `done/sizes-1-6.md`.
+
 `art/deskwoman.py` makes `a/dw-*.png` and `art/desk.py` makes `a/bg3.jpg` and `a/desk3.png`. Try her at `test/deskwoman.html`; `test/shoot_deskwoman.py FOLDER` photographs every expression.
 
 Same files and same rules for showing them as Li Ming. What differs, in the player's CSS pixels:
