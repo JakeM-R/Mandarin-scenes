@@ -2,7 +2,23 @@
 
 *1 January 2027, branch `wang-lan-singing`, from `main` (a26b992). Nobody but Jake can judge the sound: everything here is measured, not heard.*
 
-**Status: waiting for Jake to choose A, B or C.** Nothing in `a/` or the lesson files has changed yet.
+**Status: done. Jake chose A (1 January).** All five are in `a/` under the same names, with their mouth movements in `lesson22.js` and `lesson24.js`. Nothing else in the lesson files changed. Jake hasn't heard the last three yet: they're at https://claude.ai/artifact/7jae2R2cNUnUDzsJqYKro6
+
+**For the main chat:** `tools/build.py` hasn't been run, so run it after merging. `check_lessons.js` gives the same 14 complaints with and without this work.
+
+## The five, as finished
+
+| | Clarity | Same person | Loudness |
+|---|---|---|---|
+| `w-22-song` | 3.28 | 0.68 | -20.5 dB |
+| `w-22-songbad` | 3.18 | 0.66 | -20.4 dB |
+| `w-22-songbad2` | 3.08 | 0.66 | -17.6 dB, louder on purpose |
+| `w-24-song` | 3.27 | 0.68 | -20.5 dB |
+| `w-24-songbad` | 3.36 | 0.60 | -20.5 dB |
+
+Her other lines are at -20.5 to -21.9 dB. Speech recognition hears every word of all five.
+**Least sure of `w-24-songbad`:** 0.60 is the bottom of her spoken range. Seven takes landed between 0.56 and 0.60: other samples of her voice, three semitones higher, and wrong notes written as a score.
+The two Lesson 22 clips Jake heard are used exactly as they were. The takes used are named in `put5.py`; `mkA.py p3 20 name:mode:seed` makes one.
 
 ## Where the phone-line sound came from
 
