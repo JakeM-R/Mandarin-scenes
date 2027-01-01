@@ -8,8 +8,8 @@ window.COURSE = {
     { name: 'Getting around', titles: ['Where is it?', 'Directions', 'The train station', 'Telling the time', 'Making plans', 'Lost'] },
     { name: 'People', titles: ['Li Ming’s friends', 'Family', 'Work', 'What you like', 'Feeling ill', 'The last night'] }
   ],
-  // what a finished lesson brings back. All of it ends up in the notebook; see rewards.js
-  gifts: { '01': 'a luggage tag', '02': 'a postcard', '03': 'a folded map', '04': 'a taxi receipt', '05': 'a key card', '06': 'a note from Wang Lan' }
+  // what a finished lesson brings back. All of it ends up in the notebook; see rewards.js and papers.js
+  gifts: { '01': 'a luggage tag', '02': 'a postcard', '03': 'a folded map', '04': 'a taxi receipt', '05': 'a key card', '06': 'a note from Wang Lan', '07': 'a fruit bag', '08': 'a tea bill', '09': 'an order slip', '10': 'a napkin', '11': 'a price tag', '12': 'the dinner bill' }
 };
 COURSE.titles = COURSE.chapters.flatMap(c => c.titles);
 COURSE.id = n => String(n + 1).padStart(2, '0');

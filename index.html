@@ -88,6 +88,7 @@ button{min-height:44px;background:none;border:0;cursor:pointer;padding:0 14px;to
 <script src="countries.js"></script>
 <script src="progress.js"></script>
 <script src="rewards.js"></script>
+<script src="papers.js"></script>
 <script src="notebook.js"></script>
 <script src="lib/three.min.js"></script>
 <script>
@@ -168,7 +169,7 @@ const ghosts={k01:loop([[1.73,1.235,-.237],[1.73,1.235,-.163],[1.73,1.1,-.163],[
 k02:loop([[1.5,1.27,-.99],[1.655,1.282,-.99],[1.6465,1.392,-.99],[1.4915,1.38,-.99],[1.5,1.27,-.99]]),
 k03:loop([[1.37,.79,-.37],[1.57,.79,-.37],[1.582,.79,-.5],[1.382,.79,-.5],[1.37,.79,-.37]],[[1.42,.79,-.37],[1.432,.79,-.5]],[[1.47,.79,-.37],[1.482,.79,-.5]],[[1.52,.79,-.37],[1.532,.79,-.5]]),
 k05:loop(ring(20,a=>[1.732,1.235+Math.cos(a)*.021,.02+Math.sin(a)*.021]),[[1.732,1.213,.02],[1.732,1.14,.02],[1.732,1.14,.04],[1.732,1.153,.04]],[[1.735,1.29,.02],[1.732,1.256,.02]]),
-k08:loop(ring(28,a=>[.24+Math.cos(a)*.045,.851,-.42+Math.sin(a)*.045]),[[0.195,0.851,-0.420],[0.202,0.808,-0.420],[0.218,0.784,-0.420],[0.262,0.784,-0.420],[0.278,0.808,-0.420],[0.285,0.851,-0.420]],[[0.282,0.838,-0.420],[0.307,0.836,-0.420],[0.307,0.808,-0.420],[0.276,0.801,-0.420]])};
+k08:loop(ring(32,a=>[1.5+Math.sin(a)*.152,2.2-Math.cos(a)*.118,-.66]),ring(20,a=>[1.5+Math.sin(a)*.06,2.2-Math.cos(a)*.118,-.66]),[[1.5,2.7,-.66],[1.5,2.318,-.66]],[[1.5,2.082,-.66],[1.5,2.0,-.66],[1.48,1.866,-.66],[1.52,1.866,-.66],[1.5,2.0,-.66]])};
 Object.assign(ghosts,{
 k16:loop(ring(40,a=>[.35+Math.cos(a)*.15,1.85+Math.sin(a)*.15,3.385]),[[.35,1.95,3.385],[.35,1.85,3.385],[.43,1.81,3.385]]),
 k22:loop([[1.79,1.2,.72],[1.79,1.2,1.22],[1.79,1.92,1.22],[1.79,1.92,.72],[1.79,1.2,.72]],[[1.79,1.34,.78],[1.79,1.34,1.16]],[[1.79,1.29,.78],[1.79,1.29,1.02]]),
@@ -202,7 +203,7 @@ const drawCard=()=>paint(cf,(x)=>{x.fillStyle='#f6eedf';x.fillRect(0,0,600,390);
 const drawNote=()=>paint(nf,(x)=>{x.fillStyle='#f1e8d8';x.fillRect(0,0,900,620);x.strokeStyle='#d8cab4';x.lineWidth=2;for(let y=110;y<600;y+=62){x.beginPath();x.moveTo(40,y);x.lineTo(860,y);x.stroke()}x.fillStyle='rgba(80,60,60,.16)';x.fillRect(446,0,8,620);x.fillStyle='#2f3347';const c=S.words!='Pinyin',p=S.words!='Characters';const w=[['你好','nǐ hǎo'],['我叫','wǒ jiào'],['什么','shénme'],['名字','míngzi']];w.forEach(([a,b],i)=>{const X=i%2?530:80,Y=i<2?190:420;if(c){x.font="132px WenKai,'Noto Serif SC',serif";x.fillText(a,X,Y+(p?0:20))}if(p){x.font=`${c?52:80}px WenKai,Outfit,sans-serif`;x.fillText(b,X+4,Y+(c?74:20))}})});
 // a finished lesson leaves something behind
 // Chapter 1's three stay on the desk until the chapter's done, then live in the notebook. After that each chapter leaves one thing, and only the next one is outlined
-const keep=()=>{const nx=[1,2,3,4].find(n=>!ch(n)),of={k05:1,k08:2,k18:3,k22:4};for(const k in ghosts){const d=S.finished.includes(k.slice(1))&&!ch(1);if(parts[k]){parts[k].visible=d;if(k=='k01'&&parts.tagface)parts.tagface.visible=d;ghosts[k].visible=!d&&!ch(1)}else ghosts[k].visible=of[k]==nx}redraw()};
+const keep=()=>{const nx=[1,2,3,4].find(n=>!ch(n)),of={k05:1,k08:2,k18:3,k22:4};for(const k in ghosts){const d=S.finished.includes(k.slice(1))&&!ch(1);if(parts[k]){parts[k].visible=d;if(k=='k01'&&parts.tagface)parts.tagface.visible=d;ghosts[k].visible=!d&&!ch(1)}else ghosts[k].visible=!!nx&&of[k]==nx}redraw()};
 // what you can tap
 const O={
 window:{n:'Window',at:[.7,1.5,.75],to:[.7,1.42,-1],dot:[.7,1.75,-1],h:'What’s outside?',o:Object.keys(VIEW),k:'view',o2:Object.keys(TM),k2:'time',f:setTime,room:1},
@@ -273,7 +274,7 @@ const home=[.58,1.5,1.72];let W=1,H=1,yaw=-.13,pit=-.13,vy=0,vp=0,at=null,busy=0
 const near=(a,b)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a));
 let note1=0;
 // back from a finished lesson: look at what it left behind, once
-let pend=0;const arrive=id=>{const r=read(),k=Object.keys(O).find(k=>O[k].of==id),seen=(r.room||{}).got||[];if(!S.finished.includes(id)||seen.includes(id)||!KEEPS[id])return 0;save({room:{...r.room,got:[...seen,id]}});pend=1;if(id=='06')go('key');else if(k&&got(O[k])){O[k].first=1;go(k)}else{NOTEBOOK.fresh=id;note1=3;go('notebook')}return 1};
+let pend=0;const arrive=id=>{const r=read(),k=Object.keys(O).find(k=>O[k].of==id),seen=(r.room||{}).got||[];if(!S.finished.includes(id)||seen.includes(id)||!KEEPS[id]||+id>COURSE.live)return 0;save({room:{...r.room,got:[...seen,id]}});pend=1;if(id=='06')go('key');else if(id=='12')go('lantern');else if(k&&got(O[k])){O[k].first=1;go(k)}else{NOTEBOOK.fresh=id;note1=3;go('notebook')}return 1};
 addEventListener('words',()=>{S.words=load().words;drawNote()});
 const go=k=>{const o=O[k];$('hint').style.opacity=0;$('list').hidden=true;$('lb').setAttribute('aria-expanded',false);if(k=='lamp'){S.lamp=!S.lamp;saveRoom();setLamp();return}
 at=k;Pg.set(...o.at);const d=new T.Vector3(...o.to).sub(Pg);yg=near(yaw,Math.atan2(-d.x,-d.z));pg=Math.atan2(d.y,Math.hypot(d.x,d.z));if(H>W&&k!='door')pg-=k=='window'?.12:.1;vy=vp=0;
@@ -286,7 +287,7 @@ $('back').onclick=back;addEventListener('keydown',e=>{if(NOTEBOOK.isOpen)return;
 const listing=()=>$('list').replaceChildren(...Object.keys(O).filter(k=>got(O[k])).map(k=>{const b=document.createElement('button');b.textContent=O[k].n;b.onclick=()=>go(k);return b}));
 $('lb').onclick=()=>{listing();const h=$('list').hidden=!$('list').hidden;$('lb').setAttribute('aria-expanded',!h)};
 const B3=(a,b)=>new T.Box3(new T.Vector3(...a),new T.Vector3(...b)),BIG={window:B3([.03,1.02,-1.1],[1.37,2.2,-1]),lamp:B3([.15,.78,-.84],[.35,1.18,-.62]),notebook:B3([.42,.77,-.64],[.88,.83,-.31]),card:B3([.97,.78,-.53],[1.19,.92,-.42]),speaker:B3([1.18,.78,-.84],[1.53,.97,-.6]),door:B3([-1.86,0,-.74],[-1.76,2.1,.15]),tag:B3([1.7,1.06,-.29],[1.77,1.33,-.11]),postcard:B3([1.46,1.24,-1],[1.69,1.42,-.97]),map:B3([1.34,.78,-.53],[1.62,.82,-.33])};
-const RW=REWARDS({T,sc,U,VS,FS,IDS,face,paint,redraw,parts,O,BIG,S:()=>S,read,save,still,go,shut:back,hear,B3,time:()=>S.time,pics:{pic1:p1,pic2:p2,pic3:p3}});for(const k in O){if(O[k].v)continue;O[k].v=new T.Vector3(...O[k].dot);const d=O[k].e=document.createElement('i');d.className=k;$('dots').append(d)}
+const RW=REWARDS({T,sc,U,VS,FS,IDS,face,paint,redraw,parts,O,BIG,S:()=>S,read,save,still,go,shut:back,hear,B3,hide,time:()=>S.time,pics:{pic1:p1,pic2:p2,pic3:p3}});for(const k in O){if(O[k].v)continue;O[k].v=new T.Vector3(...O[k].dot);const d=O[k].e=document.createElement('i');d.className=k;$('dots').append(d)}
 const ray=new T.Raycaster(),cv=$('c');let dn=null;
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);dn={x:e.clientX,y:e.clientY,m:0};vy=vp=0};
 cv.onpointermove=e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;dn.m+=Math.abs(dx)+Math.abs(dy);dn.x=e.clientX;dn.y=e.clientY;if(at)return;const k=cam.fov*Math.PI/180/H;vy=dx*k*1.15;vp=dy*k*.9;yaw+=vy;pit=Math.max(-.75,Math.min(.55,pit+vp));if(dn.m>30)$('hint').style.opacity=0};
