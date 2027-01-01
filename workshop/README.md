@@ -106,6 +106,10 @@ Li Ming `zm_010`, stallholder `zf_040`, waitress `zf_086`. `voice/rec10.py` reco
 - **The shut door:** `who.shut` is the picture, shown while `behind` turns run. `who.head` is the space above a smaller person's head, so the bubble sits lower. `who.fade` softens the bottom edge of someone with nothing in front of them.
 - `test/catches.py` tests the wrong hotel, the room number, the shut door and the owner's greeting.
 
+## Which lessons are open
+
+`live` in `course.js` is the last lesson people can open: 12 since 1 January 2027. Later lessons are in the app but closed, in the room, the list, the notebook and at the end of a lesson. `tools/build.py` leaves recordings and pictures only they use off phones. To work on one, open `lesson.html?l=13` directly. To open more: change `live`, run `tools/build.py`.
+
 ## Lessons that show the whole picture (7 to 12)
 
 - **`view` in the lesson file:** `s` is the person's size, `w` the picture's width in screens, `ar` its shape, `fill` the colour of the counter's front, which carries on below the picture. `s` and `w` are Jake's.

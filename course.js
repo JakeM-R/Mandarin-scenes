@@ -1,5 +1,6 @@
 // The shape of the course, used by the room's door, the notebook and the lesson pages.
 window.COURSE = {
+  live: 12, // the last lesson people can open. Later ones are in the app but closed, and tools/build.py leaves their recordings and pictures off phones
   name: 'Course 1', trip: 'A trip to China',
   chapters: [
     { name: 'First evening', titles: ['Meeting someone', 'Where are you from?', 'Sorry, say that again?', 'The taxi', 'The hotel desk', 'The wrong room'] },

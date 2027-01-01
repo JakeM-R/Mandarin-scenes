@@ -201,7 +201,7 @@ h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;margin:0;text-w
 <script src="lesson21.js"></script>
 <script>
 {
-const ALL=Object.keys(LESSONS).sort(),ask=new URLSearchParams(location.search).get('l'),ID=LESSONS[ask]?ask:'01',NEXT=ALL[ALL.indexOf(ID)+1],$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)');
+const ask=new URLSearchParams(location.search).get('l'),ALL=Object.keys(LESSONS).filter(i=>+i<=COURSE.live||i==ask).sort(),ID=LESSONS[ask]?ask:'01',NEXT=ALL[ALL.indexOf(ID)+1],$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // ---------- what's saved: one item, 'scene', shared with the room. Change only your own fields
 const read=()=>{try{return JSON.parse(localStorage.getItem('scene')||'{}')||{}}catch(e){return{}}};
