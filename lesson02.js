@@ -6,7 +6,8 @@
   id: '02', title: 'Where are you from?', country: 1,
   can: 'Say where you’re from, ask it back, put him right when he guesses wrong, and say you’re glad too.',
   icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-7 5-10 11-10 18s3 13 10 18c7-5 10-11 10-18S31 11 24 6z"/></svg>',
-  bg: 'bg2.jpg', bgAlt: 'The way out of the airport, just after sunset, with taxis waiting beyond the doors', glass: 'glass2.png', dusk: .03, dolly: .055, origin: '75% 49%',
+  bg: 'bg2.jpg', bgAlt: 'The way out of the airport, just after sunset, with taxis waiting beyond the doors', glass: 'glass2.png', dusk: .03, dolly: .055, origin: '75% 40.39%',
+  view: { s: 1.05, w: 1.22, q: 1, ar: .38093, up: .11655, mid: .43279, end: .82436 }, // Jake's sizes, 31 December: him or her, and the picture's width in screens. The rest is explained above fit() in lesson.html
   c: ['c-{c}', 'k-{c}'], g: ['c-{g}', 'k-{g}'], h: ['k-{h}'],
   uses: ['name', 'called', 'iam', 'iam-s', 'hi1', 'hi2', 'what', 'end'],
   scene: { enter: 0,

@@ -171,10 +171,8 @@ k03:loop([[1.37,.79,-.37],[1.57,.79,-.37],[1.582,.79,-.5],[1.382,.79,-.5],[1.37,
 k05:loop(ring(20,a=>[1.732,1.235+Math.cos(a)*.021,.02+Math.sin(a)*.021]),[[1.732,1.213,.02],[1.732,1.14,.02],[1.732,1.14,.04],[1.732,1.153,.04]],[[1.735,1.29,.02],[1.732,1.256,.02]]),
 k08:loop(ring(32,a=>[1.5+Math.sin(a)*.152,2.2-Math.cos(a)*.118,-.66]),ring(20,a=>[1.5+Math.sin(a)*.06,2.2-Math.cos(a)*.118,-.66]),[[1.5,2.7,-.66],[1.5,2.318,-.66]],[[1.5,2.082,-.66],[1.5,2.0,-.66],[1.48,1.866,-.66],[1.52,1.866,-.66],[1.5,2.0,-.66]])};
 Object.assign(ghosts,{
-k16:loop(ring(40,a=>[.35+Math.cos(a)*.15,1.85+Math.sin(a)*.15,3.385]),[[.35,1.95,3.385],[.35,1.85,3.385],[.43,1.81,3.385]]),
-k22:loop([[1.79,1.2,.72],[1.79,1.2,1.22],[1.79,1.92,1.22],[1.79,1.92,.72],[1.79,1.2,.72]],[[1.79,1.34,.78],[1.79,1.34,1.16]],[[1.79,1.29,.78],[1.79,1.29,1.02]]),
-k20:loop([[-1.56,.585,1.37],[-1.56,.585,1.55],[-1.6,.72,1.55],[-1.6,.72,1.37],[-1.56,.585,1.37]],ring(16,a=>[-1.582+Math.sin(a)*-.007,.66+Math.sin(a)*.024,1.45+Math.cos(a)*.022])),
-k18:loop([[-1.72,.02,0.900],[-1.76,.8,0.860],[-1.76,.86,0.860],[-1.745,.89,0.890],[-1.735,.86,0.920]],[[-1.725,.08,0.905],[-1.72,.35,0.950],[-1.755,.66,0.865]],[[-1.725,.08,0.895],[-1.75,.35,0.825],[-1.755,.66,0.865]])});
+k18:loop([[-1.683,.04,.877],[-1.66,.5,.89],[-1.68,.64,.935],[-1.683,.72,.896],[-1.69,.64,.852],[-1.68,.5,.87],[-1.683,.04,.877]],[[-1.727,.72,.896],[-1.73,.835,.9],[-1.732,.866,.918],[-1.732,.868,.944],[-1.73,.826,.962]],[[-1.683,.72,.896],[-1.727,.72,.896]]),
+k22:loop([[1.69,1.676,-.415],[1.72,1.965,-.415],[1.72,1.965,-.185],[1.69,1.676,-.185],[1.69,1.676,-.415]],[[1.695,1.72,-.38],[1.717,1.925,-.38],[1.717,1.925,-.22],[1.695,1.72,-.22],[1.695,1.72,-.38]])});
 const build=(meta,buf)=>{const n=meta.n;let o=0;const take=(A,k,z)=>{const a=new A(buf,o,n*k);o+=a.byteLength;return new T.BufferAttribute(a,k,z)};
 const at0={position:take(Int16Array,4,false),normal:take(Int8Array,4,true),col:take(Uint8Array,4,true),lm:take(Uint16Array,2,true),lit:take(Uint8Array,4,true),uv2:take(Int16Array,2,false)},ix=new T.BufferAttribute(new Uint16Array(buf,o,meta.i),1);
 const tx={card:cf.t,note:nf.t,pic1:p1.t,pic2:p2.t,pic3:p3.t,k02:pc.t,k03:mp.t,fu:fu.t,cal:cal.t,tagface:tg.t};
@@ -274,7 +272,7 @@ const home=[.58,1.5,1.72];let W=1,H=1,yaw=-.13,pit=-.13,vy=0,vp=0,at=null,busy=0
 const near=(a,b)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a));
 let note1=0;
 // back from a finished lesson: look at what it left behind, once
-let pend=0;const arrive=id=>{const r=read(),k=Object.keys(O).find(k=>O[k].of==id),seen=(r.room||{}).got||[];if(!S.finished.includes(id)||seen.includes(id)||!KEEPS[id]||+id>COURSE.live)return 0;save({room:{...r.room,got:[...seen,id]}});pend=1;if(id=='06')go('key');else if(id=='12')go('lantern');else if(k&&got(O[k])){O[k].first=1;go(k)}else{NOTEBOOK.fresh=id;note1=3;go('notebook')}return 1};
+let pend=0;const arrive=id=>{const r=read(),k=Object.keys(O).find(k=>O[k].of==id),seen=(r.room||{}).got||[];if(!S.finished.includes(id)||seen.includes(id)||!KEEPS[id]||+id>COURSE.live)return 0;save({room:{...r.room,got:[...seen,id]}});pend=1;const ob={'06':'key',12:'lantern',18:'umbrella',24:'photo'}[id];if(ob)go(ob);else if(k&&got(O[k])){O[k].first=1;go(k)}else{NOTEBOOK.fresh=id;note1=3;go('notebook')}return 1};
 addEventListener('words',()=>{S.words=load().words;drawNote()});
 const go=k=>{const o=O[k];$('hint').style.opacity=0;$('list').hidden=true;$('lb').setAttribute('aria-expanded',false);if(k=='lamp'){S.lamp=!S.lamp;saveRoom();setLamp();return}
 at=k;Pg.set(...o.at);const d=new T.Vector3(...o.to).sub(Pg);yg=near(yaw,Math.atan2(-d.x,-d.z));pg=Math.atan2(d.y,Math.hypot(d.x,d.z));if(H>W&&k!='door')pg-=k=='window'?.12:.1;vy=vp=0;

@@ -9,8 +9,8 @@ files = sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_f
 live = int(re.search(r'live: (\d+)', (root / 'course.js').read_text())[1])
 js = {f: (root / f).read_text() for f in files if f.endswith(('.js', '.html'))}
 later = ''.join(t for f, t in js.items() if re.fullmatch(r'lesson\d\d\.js', f) and int(f[6:8]) > live)
-# papers.js names a recording for every lesson's paper, open or not, so it doesn't count as using one
-now = ''.join(t for f, t in js.items() if t not in later and f != 'papers.js')
+# papers.js and rewards.js name recordings for every lesson and chapter, open or not, so they don't count as using one
+now = ''.join(t for f, t in js.items() if t not in later and f not in ('papers.js', 'rewards.js'))
 used = lambda name, text: re.search(r'(?<![\w-])' + re.escape(name) + r'(?![\w-])', text)
 wait = [f for f in files if f.startswith('a/') and used(pathlib.Path(f).stem, later) and not used(pathlib.Path(f).stem, now)]
 files = [f for f in files if f not in wait]

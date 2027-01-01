@@ -14,8 +14,9 @@
     can: 'Ask for a room, say how many days, count to five, and catch your room number.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle fill="#ffd0a0" fill-opacity=".24" cx="15" cy="24" r="9"/><path d="M24 24h19v7M36 24v5"/></svg>',
     bg: 'bg5.jpg', bgAlt: 'A hotel lobby at night', dusk: 0,
+    view: { s: 1, w: 1.06, q: .79487, ar: .31596, up: .26687, back: .60135, old: [-.12903, 0, 1.25806] }, // Jake's sizes, 31 December: him or her, and the picture's width in screens. The rest is explained above fit() in lesson.html
     // back and cross are Lesson 3's desk, to be replaced by the hotel counter's from the pictures chat
-    who: { she: 1, img: 'ho-', alt: 'The hotel’s owner, a woman of about 65, behind the counter', voice: 'h-', under: 16, lean: 1.06, head: 97, e: [156, 138, 80, 38], m: [168, 175, 56, 33], desk: 'front5.png', back: 1180 / 1688, cross: 345 },
+    who: { she: 1, img: 'ho-', alt: 'The hotel’s owner, a woman of about 65, behind the counter', voice: 'h-', under: 16, lean: 1.06, head: 97, e: [156, 138, 80, 38], m: [168, 175, 56, 33], desk: 'front5.webp', back: 1180 / 1688, cross: 345 },
     noise: 'lobby',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
     fin: ['h-bye', 'h-bye'],

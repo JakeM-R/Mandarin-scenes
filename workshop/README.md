@@ -11,6 +11,8 @@ Source material and working files. Not part of the app: `tools/build.py` leaves 
 
 ## The desk woman (Lesson 3)
 
+**Since 1 January 2027, Lessons 1 to 6 show whole pictures at Jake's sizes.** Their `bg` and `front` pictures come from `art/whole_1_6.py`, then `art/final_1_6.py`, and `view` in each lesson file places them. `desk3.png`, `front5.png` and `front6.png` are now `.webp`. Where the sections on Lessons 3 to 6 give a picture's size or a counter's position, that's the older crop: see `done/sizes-1-6.md`.
+
 `art/deskwoman.py` makes `a/dw-*.png` and `art/desk.py` makes `a/bg3.jpg` and `a/desk3.png`. Try her at `test/deskwoman.html`; `test/shoot_deskwoman.py FOLDER` photographs every expression.
 
 Same files and same rules for showing them as Li Ming. What differs, in the player's CSS pixels:
@@ -134,8 +136,8 @@ Li Ming `zm_010`, stallholder `zf_040`, waitress `zf_086`. `voice/rec10.py` reco
 
 - **Lessons 7 on:** `papers.js` adds to the same `KEEPS` and `PAPER` lists. A paper shows only if its lesson is finished and open (`COURSE.live`), so 13 to 24 stay hidden until `live` goes up. Their recordings don't count as used in `tools/build.py` until then. `p` and `hear` can depend on the saved data: the train ticket (`ticket`) and Wang Lan's drawing (`fam`) do. Every character must be in `fonts/lxgw-wenkai.woff2`.
 - **Chapter 2:** the red paper lantern, in `rewards.js`. It's lit at dusk, at night and in rain (`dusk`), and its light on the walls and ceiling is worked out as it's drawn (`pool`), so the stored light is untouched. Anyone who finished chapter 2 before it existed is shown it once (`treat`).
-- **Chapters 3 and 4:** ideas to choose from in `room/ideas/`. `ideas.js` builds them, `shoot.py OUT` photographs them in the real room. None of it is in the app.
-- **Tests and preview:** `test/papers.py` checks every paper, the lantern, older saved copies and playing offline. `preview/rewards.py OUT IDEAS` makes Jake's private page.
+- **Chapter 3:** Li Ming's umbrella by the door, with drips under it when it's raining outside. **Chapter 4:** a framed photo on the bookshelf. `room/photo.py` makes its picture, `room/photo.jpg`, from the lessons' own art. Both are in `rewards.js`, and stay hidden until `live` reaches 18 and 24. The ideas Jake chose from are in `room/ideas/`, not in the app.
+- **Tests and preview:** `test/papers.py` checks every paper, the lantern, older saved copies and playing offline. `preview/rewards.py OUT` makes Jake's private page.
 
 ## The room
 
