@@ -17,6 +17,7 @@ pics=set(re.findall(r"[\w-]+\.(?:png|jpg|webp)",code))|{x+'.png' for x in re.fin
 for b in {'','lm-',*re.findall(r"img: '([a-z]+-)'",code)}:pics|={f'{b}{x}.png' for x in('body','eyes1','eyes4','eyes5','mouth2','mouth3','mouth4','mouth5')}
 if set(L)&{'01','02'}:pics|={f.name for f in (R/'a').glob('w-*.png')}
 pics|={f'life{int(l)}.webp' for l in L}|({'w-coat.png','w-pack.png'} if '07' in L else set())|({'w-case.png'} if '05' in L else set())      # what moves in the background: life.js
+if '23' in L:pics|={f.name for f in (R/'a').glob('walk23-*')}      # the walk to the door
 for p in pics:
     if (R/'a'/p).exists():put('a/'+p)
 for f in sorted(set(re.findall(r'src="?([\w/]+\.js)',page))|{p.name for p in R.glob('lesson??.js')}|{'countries.js','course.js','progress.js','rewards.js','notebook.js',*(['ride4.js'] if '04' in L else [])}):

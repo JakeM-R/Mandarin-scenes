@@ -12,6 +12,9 @@ later = ''.join(t for f, t in js.items() if re.fullmatch(r'lesson\d\d\.js', f) a
 now = ''.join(t for f, t in js.items() if t not in later)
 used = lambda name, text: re.search(r'(?<![\w-])' + re.escape(name) + r'(?![\w-])', text)
 wait = [f for f in files if f.startswith('a/') and used(pathlib.Path(f).stem, later) and not used(pathlib.Path(f).stem, now)]
+# people are named by how their pictures start (img: 'wd-'), and the walk to the door in Lesson 23 by number
+people = set(re.findall(r"img: '([a-z]+-)'", later)) - set(re.findall(r"img: '([a-z]+-)'", now))
+wait += [f for f in files if f not in wait and (re.match(r'a/(' + '|'.join(map(re.escape, people or {'!'})) + r')(body|point|eyes\d|mouth\d)\.png$', f) or live < 23 and f.startswith('a/walk23-'))]
 files = [f for f in files if f not in wait]
 tpl = (root / 'tools/sw.template.js').read_text()
 h = hashlib.sha256(tpl.encode())

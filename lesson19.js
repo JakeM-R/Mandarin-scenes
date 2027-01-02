@@ -25,7 +25,7 @@
     can: 'Say who people are, ask who’s who, and be glad to meet a whole table.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M4 34h40v6H4z"/><circle cx="12" cy="17" r="5"/><circle cx="24" cy="13" r="5"/><circle cx="36" cy="17" r="5"/><path d="M4 34c0-10 14-10 16-4M28 30c2-6 16-6 16 4M16 26c2-6 14-6 16 0"/></svg>',
     bg: 'bg19.jpg', bgAlt: 'A warm restaurant room at night, with a round lattice window and a table with a white cloth', dusk: 0,
-    view: { s: 1, w: 1, q: 1, ar: 0.44444, on: 5, light: 'sepia(.3) saturate(1.2) brightness(.93)' }, // Jake’s sizes, 2 January: him or her, and the picture’s width in screens. The rest is explained above fit() in lesson.html
+    view: { s: 1, w: 1, q: 1, ar: 0.44444, on: 2.6, light: 'sepia(.3) saturate(1.2) brightness(.93)' }, // Jake’s sizes, 2 January: him or her, and the picture’s width in screens. The rest is explained above fit() in lesson.html
     // the table's numbers, and one entry for each person
     who: { they: 1, desk: 'front19.webp', back: 0.4567, cross: 330, under: 16, lean: 1.03, alt: '' },
     people: {
