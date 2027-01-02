@@ -43,7 +43,7 @@ const Z = ['M7 8.5C15 7.6 25 7.4 33.5 7', 'M20.5 8C20.8 16 20.6 25 20.4 33', 'M2
 const zheng = n => `<svg class="z" viewBox="0 0 40 40" role="img" aria-label="${n} of 5 strokes">${Z.map((d, i) => `<path class="${i < n ? 'y' : ''}" d="${d}"/>`).join('')}</svg>`;
 let LS = null, K = {}, root = null, now = 0, close = null;
 const need = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
-const lessons = async () => { if (LS) return; for (let i = 1; i <= 24; i++) { const f = `lesson${String(i).padStart(2, '0')}.js`; if (window.LESSONS && LESSONS[String(i).padStart(2, '0')]) continue; try { const r = await fetch(f, { method: 'GET' }); if (!r.ok) break; await need(f); } catch (e) { break; } } LS = window.LESSONS || {}; K = P.known(LS); };
+const lessons = async () => { if (LS) return; for (let i = 1; i <= COURSE.live; i++) { const f = `lesson${String(i).padStart(2, '0')}.js`; if (window.LESSONS && LESSONS[String(i).padStart(2, '0')]) continue; try { const r = await fetch(f, { method: 'GET' }); if (!r.ok) break; await need(f); } catch (e) { break; } } LS = window.LESSONS || {}; K = P.known(LS); };
 const fin = S => (S.finished || []).filter(i => LS[i]);
 const WORDS = S => S.words || 'Both';
 // the practice list keeps pinyin and meaning on one line, to fit more in

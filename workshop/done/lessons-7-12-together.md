@@ -74,3 +74,12 @@ Jake: "all looks good now", except that the background movement wasn't in. `back
 - `workshop/test/life.py`: no errors, nothing bad. Lessons 7 to 12 play from start to finish with it on.
 - It also adds movement to **Lessons 4 to 6, which are live.** They aren't in this preview, and they change on `main` when this branch goes there.
 - `sw.js` is rebuilt. Rebuild it again if anything changes before `main`.
+
+## Live (1 January 2027)
+
+Jake: "Yes put everything live". Lessons 7 to 12, and the movement in Lessons 4 to 12, are on `main`.
+
+- **Lessons 13 to 24 stay closed.** They have no pictures yet, and finishing 12 would have opened 13. `live: 12` in `course.js` stops that. See "Which lessons are open" in `workshop/README.md`.
+- **The app on a phone is 34.8 MB,** up from 18.5. Without the limit it would also have held the recordings for 13 to 24.
+- **Finishing Lessons 7 to 12 goes back to the room with nothing new,** because their notebook papers and chapter 2's object aren't drawn yet. Finishing one doesn't mark it as seen, so the paper can still arrive later.
+- **Checked:** `ways.py`, `notebook.py`, the room, door and list after Lessons 7 and 12, and Lessons 4, 8 and 12 with no internet.

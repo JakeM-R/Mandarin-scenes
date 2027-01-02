@@ -11,6 +11,8 @@ Source material and working files. Not part of the app: `tools/build.py` leaves 
 
 ## The desk woman (Lesson 3)
 
+**Since 1 January 2027, Lessons 1 to 6 show whole pictures at Jake's sizes.** Their `bg` and `front` pictures come from `art/whole_1_6.py`, then `art/final_1_6.py`, and `view` in each lesson file places them. `desk3.png`, `front5.png` and `front6.png` are now `.webp`. Where the sections on Lessons 3 to 6 give a picture's size or a counter's position, that's the older crop: see `done/sizes-1-6.md`.
+
 `art/deskwoman.py` makes `a/dw-*.png` and `art/desk.py` makes `a/bg3.jpg` and `a/desk3.png`. Try her at `test/deskwoman.html`; `test/shoot_deskwoman.py FOLDER` photographs every expression.
 
 Same files and same rules for showing them as Li Ming. What differs, in the player's CSS pixels:
@@ -105,6 +107,10 @@ Li Ming `zm_010`, stallholder `zf_040`, waitress `zf_086`. `voice/rec10.py` reco
 - **The taxi drives off** at the end of the final conversation, or when you don't notice the wrong hotel (`away()`).
 - **The shut door:** `who.shut` is the picture, shown while `behind` turns run. `who.head` is the space above a smaller person's head, so the bubble sits lower. `who.fade` softens the bottom edge of someone with nothing in front of them.
 - `test/catches.py` tests the wrong hotel, the room number, the shut door and the owner's greeting.
+
+## Which lessons are open
+
+`live` in `course.js` is the last lesson people can open: 12 since 1 January 2027. Later lessons are in the app but closed, in the room, the list, the notebook and at the end of a lesson. `tools/build.py` leaves recordings and pictures only they use off phones. To work on one, open `lesson.html?l=13` directly. To open more: change `live`, run `tools/build.py`.
 
 ## Lessons that show the whole picture (7 to 12)
 

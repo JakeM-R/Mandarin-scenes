@@ -61,7 +61,7 @@ let S={};try{S=JSON.parse(localStorage.getItem('scene')||'{}')||{}}catch(e){}
 const fin=new Set(S.finished||[]);if((S.done||[]).includes(5))fin.add('01');
 const plane='<svg width="42" height="42" viewBox="0 0 48 48" fill="#ffd0a0" aria-hidden="true"><path d="M44 5c-2-2-6-1-9 2l-7 7L8 9 5 12l16 9-8 8-6-1-3 3 7 4 4 7 3-3-1-6 8-8 9 16 3-3-5-20 7-7c3-3 4-7 2-9z"/></svg>';
 const list=document.getElementById('list'),esc=t=>t.replace(/&/g,'&amp;');
-COURSE.chapters.forEach((c,n)=>{const h=document.createElement('h2');h.textContent=`${n+1}. ${c.name}`;list.append(h);const made=c.titles.map((t,i)=>[COURSE.id(n*6+i),t]).filter(([id])=>LESSONS[id]);
+COURSE.chapters.forEach((c,n)=>{const h=document.createElement('h2');h.textContent=`${n+1}. ${c.name}`;list.append(h);const made=c.titles.map((t,i)=>[COURSE.id(n*6+i),t]).filter(([id])=>LESSONS[id]&&+id<=COURSE.live);
 if(!made.length){list.append(Object.assign(document.createElement('p'),{textContent:'Not made yet.'}));return}
 for(const[id,t]of made){const L=LESSONS[id],open=id=='01'||fin.has(id)||fin.has(COURSE.id(id-2)),e=document.createElement(open?'a':'div');if(open)e.href='lesson.html?l='+id;else e.className='off';
 e.innerHTML=`${L.icon||plane}<span>${esc(t)}<small>Lesson ${+id}</small></span><i>${fin.has(id)?'Done':open?'':'<span style="color:#a49cab">Locked</span>'}</i>`;list.append(e)}});

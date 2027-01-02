@@ -252,7 +252,7 @@ const id2=i=>String(i+1).padStart(2,'0'),made=new Set(['01']);let player='index.
 // a lesson counts as made once its file is in the app; lesson.html takes over from index.html once it exists
 const has=async f=>{try{return(await fetch(f)).ok}catch(e){return false}};
 const open1=i=>i==0||S.finished.includes(id2(i-1))||S.finished.includes(id2(i));
-const look=async()=>{if(await has('lesson.html'))player='lesson.html';for(let i=1;i<OUT.length&&open1(i);i++)if(await has(`lesson${id2(i)}.js`))made.add(id2(i));icons()};
+const look=async()=>{if(await has('lesson.html'))player='lesson.html';for(let i=1;i<COURSE.live&&open1(i);i++)if(await has(`lesson${id2(i)}.js`))made.add(id2(i));icons()};
 const say=t=>{const p=$('say');if(p)p.textContent=t};
 const nextL=()=>OUT.findIndex((o,i)=>open1(i)&&made.has(id2(i))&&!S.finished.includes(id2(i)));
 const icons=()=>{const nx=nextL(),all=OUT.map(([n,d],i)=>{const id=id2(i),ok=open1(i),go=ok&&made.has(id),b=document.createElement('button');
@@ -273,7 +273,7 @@ const home=[.58,1.5,1.72];let W=1,H=1,yaw=-.13,pit=-.13,vy=0,vp=0,at=null,busy=0
 const near=(a,b)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a));
 let note1=0;
 // back from a finished lesson: look at what it left behind, once
-let pend=0;const arrive=id=>{const r=read(),k=Object.keys(O).find(k=>O[k].of==id),seen=(r.room||{}).got||[];if(!S.finished.includes(id)||seen.includes(id))return 0;save({room:{...r.room,got:[...seen,id]}});pend=1;if(id=='06')go('key');else if(k&&got(O[k])){O[k].first=1;go(k)}else{NOTEBOOK.fresh=id;note1=3;go('notebook')}return 1};
+let pend=0;const arrive=id=>{const r=read(),k=Object.keys(O).find(k=>O[k].of==id),seen=(r.room||{}).got||[];if(!S.finished.includes(id)||seen.includes(id)||!KEEPS[id])return 0;save({room:{...r.room,got:[...seen,id]}});pend=1;if(id=='06')go('key');else if(k&&got(O[k])){O[k].first=1;go(k)}else{NOTEBOOK.fresh=id;note1=3;go('notebook')}return 1};
 addEventListener('words',()=>{S.words=load().words;drawNote()});
 const go=k=>{const o=O[k];$('hint').style.opacity=0;$('list').hidden=true;$('lb').setAttribute('aria-expanded',false);if(k=='lamp'){S.lamp=!S.lamp;saveRoom();setLamp();return}
 at=k;Pg.set(...o.at);const d=new T.Vector3(...o.to).sub(Pg);yg=near(yaw,Math.atan2(-d.x,-d.z));pg=Math.atan2(d.y,Math.hypot(d.x,d.z));if(H>W&&k!='door')pg-=k=='window'?.12:.1;vy=vp=0;
