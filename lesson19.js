@@ -25,11 +25,12 @@
     can: 'Say who people are, ask who’s who, and be glad to meet a whole table.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M4 34h40v6H4z"/><circle cx="12" cy="17" r="5"/><circle cx="24" cy="13" r="5"/><circle cx="36" cy="17" r="5"/><path d="M4 34c0-10 14-10 16-4M28 30c2-6 16-6 16 4M16 26c2-6 14-6 16 0"/></svg>',
     bg: 'bg19.jpg', bgAlt: 'A warm restaurant room at night, with a round lattice window and a table with a white cloth', dusk: 0,
-    // the table's numbers, and one entry for each person. e and m for Li Ming are stand-ins until his indoor pictures are cut out
-    who: { they: 1, desk: 'front19.png', back: .585, cross: 330, edge: '62%', under: 16, lean: 1.03, alt: '' },
+    view: { s: 1, w: 1, q: 1, ar: 0.44444, on: 5, light: 'sepia(.3) saturate(1.2) brightness(.93)' }, // Jake’s sizes, 2 January: him or her, and the picture’s width in screens. The rest is explained above fit() in lesson.html
+    // the table's numbers, and one entry for each person
+    who: { they: 1, desk: 'front19.webp', back: 0.4567, cross: 330, under: 16, lean: 1.03, alt: '' },
     people: {
-      lm: { name: 'Li Ming', seat: 0, img: 'ln-', voice: '', alt: 'Li Ming, in a dark blue jumper with a red collar', s: .86, y: 16, e: [138, 71.5, 118.5, 80.5], m: [167, 160.5, 68, 42], head: 8 },
-      wl: { name: 'Wang Lan', seat: 1, img: 'wl-', voice: 'w-', alt: 'Wang Lan, in a blue cardigan', s: .94, y: 32, e: [151, 108, 85, 46], m: [166, 152, 56, 36], head: 60 },
+      lm: { name: 'Li Ming', seat: 0, img: 'ln-', voice: '', alt: 'Li Ming, in a dark blue jumper with a red collar', s: .86, y: 16, head: 14, e: [138.0, 85.0, 113.0, 60.0], m: [158.0, 149.0, 68.0, 51.0] },
+      wl: { name: 'Wang Lan', seat: 1, img: 'wl-', voice: 'w-', alt: 'Wang Lan, in a blue cardigan', s: .987, y: 32, e: [151, 108, 85, 46], m: [166, 152, 56, 36], head: 60 },
       dr: { name: 'The driver', seat: 2, img: 'dr-', voice: 't-', alt: 'The taxi driver, still in his green jacket', s: .82, y: 12, e: [135, 63, 125, 55], m: [150, 116, 95, 58], head: 8 }
     },
     noise: 'dinner', bed: 'dinner-bed',

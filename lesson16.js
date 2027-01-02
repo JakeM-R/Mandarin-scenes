@@ -28,9 +28,11 @@
     id: '16', title: 'Telling the time', uses: ['z-thx', 'z-no', 'z-what', 'z-hurt', 'z-notgood', 'z-bye'],
     can: 'Ask the time, find out when a train leaves, and know if you’re late.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="26" r="16" fill="#ffd0a0" fill-opacity=".24"/><path d="M24 16v10l7 5M24 4v6"/></svg>',
-    bg: 'bg16.jpg', bgAlt: 'A station platform in the morning, with a big round clock and a white train waiting', px: 22, dusk: 0,
+    bg: 'bg16.jpg', bgAlt: 'A station platform in the morning, with a big round clock and a white train waiting', dusk: 0,
     // e, m, under, lean, back and cross are the driver's, who also stands in the open. To be replaced by the travelling cook's from the pictures chat
-    who: { img: 'ct-', alt: 'The cook, in a dark red jumper with a bag across his chest', voice: 'z-', under: 16, lean: 1.06, e: [135, 63, 125, 55], m: [150, 116, 95, 58], back: .4, cross: 92 },
+    view: { s: 1.4, w: 1, q: 1, ar: 0.44444 }, // Jake’s sizes, 2 January: him or her, and the picture’s width in screens. The rest is explained above fit() in lesson.html
+    ck: 19.54, // how far down the picture the middle of the clock is
+    who: { img: 'ct-', alt: 'The cook, in a dark red jumper with a bag across his chest', voice: 'z-', under: 16, lean: 1.06, head: 85, cross: 167, e: [147.0, 132.0, 98.0, 52.0], m: [163.0, 190.0, 64.0, 43.0], back: 0.45752, soft: '86%,transparent 98%' },
     noise: 'platform',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
     fin: ['z-bye', 'z-16-gone'],

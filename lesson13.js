@@ -27,9 +27,10 @@
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M24 43C14 31 10 25 10 18a14 14 0 0 1 28 0c0 7-4 13-14 25z"/><circle cx="24" cy="18" r="5"/></svg>',
     bg: 'bg13.jpg', bgAlt: 'A city street at midday: a restaurant and a park gate on the left, a small shop on the right with a supermarket behind it', dusk: 0,
     // left, top, width, height, as a percentage of bg13.jpg. They fit the whole of l13-street, 780 wide, with pavement added below
-    map: { [S]: [58, 27, 23, 24], [H]: [81, 31, 19, 27], [R]: [0, 33, 20, 23], [P]: [21, 38, 14, 14] },
+    map: {'去超市': [58, 25.97, 23, 23.08], '去商店': [81, 29.82, 19, 25.97], '去饭店': [0, 31.74, 20, 22.12], '去饭店后边': [21, 36.55, 14, 13.47]},
     // under, lean, e, m, back and cross are the driver's, to be replaced by hers from the pictures chat
-    who: { she: 1, img: 'wd-', alt: 'The waitress on her day off, with the same topknot and coral hair clip', voice: 'x-', under: 16, lean: 1.06, e: [135, 63, 125, 55], m: [150, 116, 95, 58], back: .4, cross: 92 },
+    view: { s: 1.3, w: 1, q: 1, ar: 0.44444 }, // Jake’s sizes, 2 January: him or her, and the picture’s width in screens. The rest is explained above fit() in lesson.html
+    who: { she: 1, img: 'wd-', alt: 'The waitress on her day off, with the same topknot and coral hair clip', voice: 'x-', under: 16, lean: 1.06, head: 50, cross: 163.5, e: [144.0, 139.0, 100.0, 40.0], m: [166.0, 190.0, 61.0, 38.0], back: 0.42484, soft: '86%,transparent 98%' },
     noise: 'street',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], []] },
     fin: ['x-bye', 'x-bye'],

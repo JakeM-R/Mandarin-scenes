@@ -18,7 +18,7 @@ def counters():
         elif len(top)<60:T=T*(1+(grain-1)*.5)
         out=np.vstack([im[:back+2],T,im[front-1:]])[:h];save(f'bg{n}.jpg',out,[1,91])
         A=np.zeros((h,780),np.uint8);A[back+1:]=255;A[back]=150;save(f'front{n}.png',np.dstack([np.where(A[...,None]>0,out,0),A]));b=out[-8:].mean((0,1));print(n,'fill #%02x%02x%02x'%tuple(int(round(v)) for v in b[::-1]))
-FLAT=dict(plate=.74,dumplings=.8,fruit=.86,eggs=.86,buns=.86,noodles=.92,empty=.92,rice=.93,steamer=.84)
+FLAT=dict(fish=.9,duck=.84,greens=.84,soup=.95,plate=.74,dumplings=.8,fruit=.86,eggs=.86,buns=.86,noodles=.92,empty=.92,rice=.93,steamer=.84)
 SIZE={'i10-bigbun':.84}
 UP,DOWN,PAD=74,24,9          # CSS pixels above the foot line, below it, and at each side
 def nolid():
@@ -31,8 +31,8 @@ def nolid():
 # how far round the base goes, as a share of its width, for things whose sides go straight down. The rest are measured at the foot
 BASE={'i10-steamer':1,'i9-steamer':1}
 PAPER={'i10-bun':1.17,'i10-bigbun':1.10}
-def things():
-    for f in sorted((H/'things').glob('*.png')):
+def things(only='*'):
+    for f in sorted((H/'things').glob(only+'.png')):
         n=f.stem;s=3 if n[:3]=='i10' else 4;I=nolid() if n=='i9-steamer' else cv2.imread(str(f),-1).astype(f32);a=I[...,3]/255;c=I[...,:3];h,w=a.shape
         solid=a>.85;ys=np.where(solid.sum(1)>6)[0];foot=ys.max()+1;yy=np.arange(h)[:,None]
         # take the old shadow off: dark, see-through, and near the foot

@@ -1,9 +1,9 @@
-// Lesson 17: Making plans. Your hotel room at sunset, on the phone with Li Ming. Only his voice: nobody is in the picture.
-// Two catches. He suggests a time you're busy, and the line's bad, so he may mishear one thing you say: the time or the place.
+// Lesson 17: Making plans. A library at sunset, and Li Ming calls you on your laptop (Jake, 1 January). He’s on its screen: 'screen' in 'who'.
+// Two catches. He suggests a time you're busy, and the connection's bad, so he may mishear one thing you say: the time or the place.
 // 'line' is picked when you answer the phone and decides what he mishears. Sometimes it's nothing. Say 好 to the wrong thing and he believes you.
 // 'free' is where the plan stands: ask (you've only said you're busy), y (he knows you're free tonight), n (you agreed to the wrong day).
 // It has to end at seven tonight at your hotel, because Lesson 18 starts there. If it doesn't, he rings back, and the results page says so.
-// 'none' in 'who' means a voice and no face, as for Lesson 15's clerk, and 'at' is where it comes from. See workshop/lessons-16-18-needs.md.
+// 'none' in 'who' means nobody's standing in the picture, and 'at' is where the bubble points. See workshop/lessons-16-18-needs.md.
 (window.LESSONS = window.LESSONS || {})['17'] = (() => {
   const en = {}, J = (...c) => c.reduce((a, b) => a.flatMap(([z, e]) => b.map(([y, f]) => [z + y, [e, f].filter(Boolean).join(' ')]))).map(([z, e]) => { en[z] = (e[0].toUpperCase() + e.slice(1)).replace(/\.$/, ''); return z; }).join('|');
   const from = (list, f) => Object.fromEntries(list.flatMap(f)), LINE = ['none', 'ten', 'one', 'book', 'shop'], FREE = ['ask', 'y'], HUH = { say: ['what'], mood: 'puzzled' };
@@ -25,17 +25,19 @@
     id: '17', title: 'Making plans', uses: ['what', 'l10-bye'],
     can: 'Answer the phone, say when you’re busy and when you aren’t, and arrange to meet.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M10 38l5-16h18l5 16z"/><path d="M6 20c0-12 36-12 36 0l-8 1-2-5H16l-2 5z"/><circle cx="24" cy="30" r="4"/></svg>',
-    bg: 'bg17.jpg', bgAlt: 'Your hotel room at sunset, with a telephone on the table by the bed', dusk: 0,
-    // the voice comes from the phone, 62% across the picture and 56% down
-    who: { none: 1, at: [62, 56], voice: '', alt: '' },
+    bg: 'bg17.jpg', bgAlt: 'A library at sunset, with your laptop open on the desk in front of you', dusk: 0,
+    view: { s: 1.1, w: 1, q: 1, ar: 0.4 }, // Jake’s sizes, 2 January: him or her, and the picture’s width in screens. The rest is explained above fit() in lesson.html
+    // screen: where the laptop's screen is, in % of the picture. His size is in 'view', and grows from the bottom edge
+    who: { none: 1, at: [50, 37.09], voice: '', alt: 'Li Ming on your laptop, in a dark blue jumper with a red collar', screen: [18.842, 33.640, 62.500, 16.618], img: 'ln-', e: [138.0, 85.0, 113.0, 60.0], m: [158.0, 149.0, 68.0, 51.0] },
+    freeze: ['l17-ten', 'l17-one', 'l17-book', 'l17-shop'], // his picture stops while he says these
     noise: 'hotelroom', ring: 'ring',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
     fin: ['l10-bye', 'l10-bye'],
     txt: { met: 'Seven tonight, at your hotel. He’s got it.', wrong: 'You and Li Ming have made different plans.', fix: 'He got something wrong, and you said yes to it. He’s rung back to check: seven tonight, at your hotel. Next time say 不是, then the right one.', silent: 'It was your turn to speak.', believes: '', still: '' },
-    arrive: [['Back from Shanghai.', 1900], ['It’s getting dark, and you haven’t eaten.', 2500], ['The phone by the bed is ringing.', 2400]],
+    arrive: [['Back from Shanghai.', 1900], ['It’s getting dark, and you haven’t eaten.', 2500], ['You’re in the library, and your laptop’s ringing.', 2400]],
     parts: [
-      { t: 'On the phone', beats: [
-        { k: 'tap', c: 'l17-wei-s', g: ['hello?'], n: 'On the phone, hello is 喂, said like a question. Pick up and say it.', line: ['喂'], then: 'l17-me', tg: ['hello', 'I', 'am', 'Li Ming'], tn: 'No face to help you this time. Only his voice.' },
+      { t: 'On a call', beats: [
+        { k: 'tap', c: 'l17-wei-s', g: ['hello?'], n: 'On a call, hello is 喂, said like a question. Answer, and say it.', line: ['喂'], then: 'l17-me', tg: ['hello', 'I', 'am', 'Li Ming'] },
         { k: 'tap', c: 'l17-shanghai-s', g: ['Shanghai', 'how is it?'], n: '怎么样 asks how something is, or was. Tell him Shanghai was great.', line: ['上海', '非常', '好'], then: 'l17-good', tg: ['good', 'I', 'also', 'like', 'Shanghai'] },
         { k: 'ear', n: 'Is he asking how it is, or where it is?', o: ['How it is', 'Where it is'], r: [['l17-shanghai', 0], ['l17-wherehotel', 1], ['l17-hotelhow', 0], ['l17-wherehotel', 1]] } ] },
       { t: 'Are you busy?', beats: [
@@ -56,17 +58,17 @@
         { k: 'free', n: 'He wants to eat at half past nine. Say that’s too late.', ok: ['九点半太晚了', '太晚了'], tiles: ['半', '太', '九', '了', '点', '晚', '小时', '忙'] },
         { k: 'free', n: 'Say it’s two hours to Shanghai.', ok: ['到上海要两个小时', '去上海要两个小时', '到上海两个小时', '去上海两个小时'], tiles: ['小时', '两', '到', '上海', '要', '个', '去', '点', '二'] },
         { k: 'free', n: 'Say you like eggs and big buns in the morning.', ok: ['我早上喜欢吃鸡蛋和大包子', '早上我喜欢吃鸡蛋和大包子', '我早上喜欢吃大包子和鸡蛋', '早上我喜欢吃大包子和鸡蛋', '我早上喜欢鸡蛋和大包子', '早上我喜欢鸡蛋和大包子', '我早上喜欢大包子和鸡蛋', '早上我喜欢大包子和鸡蛋', '早上喜欢吃鸡蛋和大包子', '早上喜欢吃大包子和鸡蛋'], tiles: ['鸡蛋', '早上', '大', '我', '和', '包子', '喜欢', '吃', '晚上'] },
-        { k: 'free', n: 'The line’s bad. Ask him to say it again, a bit slower.', ok: ['请再说一遍慢一点儿', '再说一遍慢一点儿', '请慢一点儿再说一遍', '慢一点儿再说一遍', '再说一遍请慢一点儿'], tiles: ['一遍', '慢', '再', '请', '说', '一点儿', '会'] },
+        { k: 'free', n: 'His picture’s frozen. Ask him to say it again, a bit slower.', ok: ['请再说一遍慢一点儿', '再说一遍慢一点儿', '请慢一点儿再说一遍', '慢一点儿再说一遍', '再说一遍请慢一点儿'], tiles: ['一遍', '慢', '再', '请', '说', '一点儿', '会'] },
         { k: 'free', n: 'You’re at a shop window. Say this one’s too expensive.', ok: ['这个太贵了', '太贵了'], tiles: ['贵', '这个', '了', '太', '晚', '大'] },
         { k: 'free', n: 'There’s a big white building outside. Ask if that’s a hospital.', ok: ['那是医院吗'], tiles: ['是', '吗', '那', '医院', '书店', '在'] } ] },
-      { t: 'The phone rings', meet: 1, go: 'Pick it up', intro: 'You’re free tonight from seven, and busy every other time he’ll think of. You’re at the hotel. It’s a bad line, so listen to what he says back.' }
+      { t: 'He’s calling', meet: 1, go: 'Answer', intro: 'You’re free tonight from seven, and busy every other time he’ll think of. You’ll be back at the hotel by seven. The connection’s bad and his picture keeps freezing, so listen to what he says back.' }
     ],
     py: { '喂': 'wéi', '打电话': 'dǎ diànhuà', '给': 'gěi', '晚上': 'wǎnshang', '中午': 'zhōngwǔ', '忙': 'máng', '见': 'jiàn', '星期': 'xīngqī', '饭': 'fàn', '找': 'zhǎo', '怎么样': 'zěnmeyàng', '一点': 'yì diǎn' },
     tone: { '喂': [2], '打电话': [3, 4, 4], '给': [3], '晚上': [3, 0], '中午': [1, 3], '忙': [2], '见': [4], '星期': [1, 1], '饭': [4], '找': [3], '怎么样': [3, 0, 4], '一点': [4, 3] },
     gl: { '喂': 'hello', '打电话': 'phone', '给': 'to', '晚上': 'evening', '中午': 'midday', '忙': 'busy', '见': 'see', '星期': 'the day-of-the-week word', '饭': 'a meal', '找': 'find' },
     why: { '是忙': 'No 是 with 忙. It’s 很忙, or 不忙.', '中午是忙': 'No 是 with 忙. It’s 很忙.', '不是忙': 'It’s 不忙, not 不是.', '晚上不是忙': 'It’s 不忙, not 不是.', '打电话给我': 'People do say that. In this course 给我 goes first: 给我打电话.', '见晚上': 'When comes first: 晚上见.', '星期今天五': '今天 comes first.', '五星期': '星期 comes first: 星期五.', '今天五星期': '星期 comes first: 今天星期五.' },
     turns: [
-      { id: 'pickup', part: 0, keep: 'line', task: 'It’s ringing. Pick up.', v: from(LINE, l => [[l, { ask: [[]], good: ['喂？', '喂，你好！'] }]]), tiles: ['喂', '你好', '我', '是', '{N}', '你', '李明', '吗', '再见'],
+      { id: 'pickup', part: 0, keep: 'line', task: 'It’s ringing. Answer it.', v: from(LINE, l => [[l, { ask: [[]], good: ['喂？', '喂，你好！'] }]]), tiles: ['喂', '你好', '我', '是', '{N}', '你', '李明', '吗', '再见'],
         r: { [J([['喂', 'Hello?'], ['喂你好', 'Hello! Hi.'], ['你好', 'Hello.'], ['喂我是{N}', 'Hello! I’m {N}.'], ['喂你好我是{N}', 'Hello! Hi, I’m {N}.'], ['你好我是{N}', 'Hello. I’m {N}.'], ['我是{N}', 'I’m {N}.'], ['喂你是李明吗', 'Hello! Are you Li Ming?'], ['喂李明', 'Hello! Li Ming?'], ['喂是李明吗', 'Hello! Is that Li Ming?']])]: { ok: 1, say: ['l17-me'] }, '再见': HUH } },
 
       { id: 'trip', part: 0, task: 'Tell him what you think.', ask: [['l17-shanghai']], good: ['上海非常好！', '非常好！', '很好！'], tiles: ['上海', '非常', '很', '好', '好看', '好吃', '不', '人', '太', '贵', '了'],
@@ -97,12 +99,12 @@
           [J([['', ''], ['好', 'OK,'], ['是', 'Yes,'], ['晚上', 'This evening,'], ['好晚上', 'OK, this evening,']], [['十点', 'ten.'], ['一点', 'one.']])]: { mood: 'puzzled', why: 'Not that. You’re meeting at seven.' }, [J([['不是', 'No.'], ['不是十点', 'Not ten.'], ['不是一点', 'Not one.'], ['对不起', 'Sorry.']])]: { v: COMBO(l => ({ say: ['l17-when'], asked: 1, mood: 'puzzled' })) } } },
 
       { id: 'where', part: 3, pick: 'free', only: 1, task: 'Answer him.', v: from(FREE, f => [[f, { ask: [['l17-whereq']], good: ['我在饭店。', '在饭店。'] }]]), tiles: ['我', '你', '在', '去', '饭店', '书店', '医院', '这儿', '房间', '里'],
-        r: { [J([['', ''], ['我', 'I’m']], [['在饭店', 'at the hotel.'], ['在饭店里', 'in the hotel.'], ['在房间里', 'in my room.'], ['在饭店房间里', 'in my hotel room.']])]: { ok: 1 }, [J([['饭店', 'The hotel.'], ['在房间', 'In my room.'], ['我在房间', 'I’m in my room.']])]: { ok: 1 }, [J([['我在这儿', 'I’m here.'], ['在这儿', 'Here.'], ['我去饭店', 'I’m going to the hotel.'], ['去饭店', 'To the hotel.']])]: { say: ['what'], mood: 'puzzled', why: 'He can’t see you. Say where you are, with 在.' }, [J([['', ''], ['我', 'I’m']], [['在书店', 'at the bookshop.'], ['在医院', 'at the hospital.']])]: { mood: 'puzzled', why: 'That’s not where you are. Look round the room.' } } },
+        r: { [J([['', ''], ['我', 'I’m']], [['在饭店', 'at the hotel.'], ['在饭店里', 'in the hotel.'], ['在房间里', 'in my room.'], ['在饭店房间里', 'in my hotel room.']])]: { ok: 1 }, [J([['饭店', 'The hotel.'], ['在房间', 'In my room.'], ['我在房间', 'I’m in my room.']])]: { ok: 1 }, [J([['我在这儿', 'I’m here.'], ['在这儿', 'Here.'], ['我去饭店', 'I’m going to the hotel.'], ['去饭店', 'To the hotel.']])]: { say: ['what'], mood: 'puzzled', why: 'He can’t see you. Say where you are, with 在.' }, [J([['', ''], ['我', 'I’m']], [['在书店', 'at the bookshop.'], ['在医院', 'at the hospital.']])]: { mood: 'puzzled', why: 'That’s not where you’ll be. You’ll be back at the hotel.' } } },
 
       // 饭店, 书店 and 商店 all end the same way
       { id: 'place', part: 3, pick: ['free', 'line'], only: 1, task: 'Answer him.', v: COMBO(l => ['book', 'shop'].includes(l) ? { ask: [[HEARD[l][1]]], good: [`不是${HEARD[l][0]}，是饭店！`, '我在饭店！'] } : { ask: [['l17-hotel']], good: ['好！', '好，谢谢！'] }), tiles: ['好', '不是', '是', '我', '在', '去', '饭店', '书店', '商店', '谢谢', '对不起'],
         r: { [J(YES)]: agree(['book', 'shop']), [J(NOT(['书店', '商店', '在书店', '在商店', '去书店', '去商店'], ['the bookshop', 'the shop', 'at the bookshop', 'at the shop', 'to the bookshop', 'to the shop']), HOTEL)]: { ok: 1, say: ['l17-sorryhotel'] }, [J([['好', 'OK.'], ['是', 'Yes.']], [['我在饭店', 'I’m at the hotel.'], ['饭店', 'The hotel.']]).split('|').filter(k => k != '是饭店').join('|')]: { ok: 1 },
-          [J([['', ''], ['好', 'OK,'], ['是', 'Yes,'], ['我在', 'I’m at'], ['在', 'At']], [['书店', 'the bookshop.'], ['商店', 'the shop.']])]: { mood: 'puzzled', why: 'Not there. You’re at the hotel.' }, [J([['不是', 'No.'], ['不是书店', 'Not the bookshop.'], ['不是商店', 'Not the shop.'], ['我不在书店', 'I’m not at the bookshop.'], ['我不在商店', 'I’m not at the shop.'], ['对不起', 'Sorry.']])]: { v: COMBO(() => ({ say: ['l17-whereq'], asked: 1, mood: 'puzzled' })) } } },
+          [J([['', ''], ['好', 'OK,'], ['是', 'Yes,'], ['我在', 'I’m at'], ['在', 'At']], [['书店', 'the bookshop.'], ['商店', 'the shop.']])]: { mood: 'puzzled', why: 'Not there. You’ll be at the hotel.' }, [J([['不是', 'No.'], ['不是书店', 'Not the bookshop.'], ['不是商店', 'Not the shop.'], ['我不在书店', 'I’m not at the bookshop.'], ['我不在商店', 'I’m not at the shop.'], ['对不起', 'Sorry.']])]: { v: COMBO(() => ({ say: ['l17-whereq'], asked: 1, mood: 'puzzled' })) } } },
 
       { id: 'callme', part: 3, task: 'You might not hear him arrive. Tell him to call you.', ask: [[]], good: ['给我打电话。', '到了给我打电话。', '你给我打电话吧。'], tiles: ['你', '给', '我', '打电话', '到', '了', '请', '吧', '去', '好'],
         r: { [J([['', ''], ['好', 'OK.']], [['', ''], ['请', 'Please'], ['你', 'You'], ['到了', 'When you’re here,'], ['你到了', 'When you’re here,'], ['请你', 'Please']], [['给我打电话', 'call me.'], ['给我打电话吧', 'give me a call.']])]: { ok: 1, say: ['l17-okcall', 'l17-praise'] }, [J([['', ''], ['好', 'OK.'], ['到了', 'When I’m there,']], [['我给你打电话', 'I’ll call you.'], ['我给你打电话吧', 'let me call you.'], ['给你打电话', 'call you.']])]: { say: ['what'], mood: 'puzzled', why: 'That’s you calling him. You want 给我, to me.' }, [J([['打电话', 'Phone.'], ['你打电话', 'You phone.'], ['请打电话', 'Please phone.'], ['你打电话吧', 'You phone, then.']])]: { mood: 'puzzled', why: 'Phone who? Put 给我, to me, in front.' } } },

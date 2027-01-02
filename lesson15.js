@@ -39,7 +39,8 @@
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M13 7h22c3 0 4 2 4 5v20c0 3-2 5-5 5H14c-3 0-5-2-5-5V12c0-3 1-5 4-5z"/><path d="M9 23h30M24 7v16M15 37l-4 6M33 37l4 6M16 30h.1M32 30h.1"/></svg>',
     bg: 'bg15.jpg', bgAlt: 'A ticket window at a train station, with a warm light behind the glass', dusk: 0,
     // stand-in numbers until her pictures are cut out. front15.png is the counter and window frame, drawn over her
-    who: { she: 1, img: 'tk-', alt: 'The ticket clerk behind the glass, in a navy uniform and a dark red tie', voice: 'tk-', under: 16, lean: 1.06, e: [138, 75, 116, 61], m: [156, 142, 78, 44], desk: 'front15.png', back: 1180 / 1688, cross: 345 },
+    view: { s: 0.75, w: 1, q: 1, ar: 0.44444 }, // Jake’s sizes, 2 January: him or her, and the picture’s width in screens. The rest is explained above fit() in lesson.html
+    who: { she: 1, img: 'tk-', alt: 'The ticket clerk behind the glass, in a navy uniform and a dark red tie', voice: 'tk-', under: 16, lean: 1.06, head: 37, cross: 330, e: [145.0, 90.0, 102.0, 51.0], m: [172.0, 154.0, 49.0, 38.0], desk: 'front15.webp', back: 0.48032 },
     noise: 'station',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], [], []] },
     fin: ['tk-bye', 'tk-bye'],

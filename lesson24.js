@@ -35,10 +35,11 @@
     can: 'Say goodbye to your friends, using everything. No new words, and no help.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="#ffd0a0" aria-hidden="true"><g transform="matrix(-1 0 0 1 48 0)"><path d="M44 5c-2-2-6-1-9 2l-7 7L8 9 5 12l16 9-8 8-6-1-3 3 7 4 4 7 3-3-1-6 8-8 9 16 3-3-5-20 7-7c3-3 4-7 2-9z"/></g></svg>',
     // the same place, the same light and the same travellers as Lesson 1
-    bg: 'bg.jpg', bgAlt: 'The airport arrivals hall at sunset, where you first met Li Ming', frames: 'frames.png', dusk: 0,
-    sky: { land: { w: 120, from: [120, 470], to: [760, 770], a: 7, ms: 9500 }, climb: { w: 84, from: [100, 700], to: [800, 330], a: -13, ms: 12000 }, low: { w: 330, from: [-260, 520], to: [900, 300], a: -7, ms: 4400, c: '#1a1c34' } },
+    bg: 'bg1.jpg', bgAlt: 'The airport arrivals hall at sunset, where you first met Li Ming', glass: 'glass1.webp', dusk: 0,
+    view: { s: 1.25, w: 1.17, q: 1, ar: .43094, mid: .40202, end: .76575, old: [.05737, .00022, .8207] }, // Jake’s sizes, 2 January: him or her, and the picture’s width in screens. The rest is explained above fit() in lesson.html
+    sky: { land: { w: 98, from: [-108, 268], to: [800, 694], a: 7, ms: 16400 }, climb: { w: 69, from: [-79, 684], to: [800, 219], a: -13, ms: 18400 }, low: { w: 271, from: [-281, 448], to: [800, 243], a: -7, ms: 5000, c: '#1a1c34' } },
     who: { they: 1, img: '', alt: 'Li Ming, in a navy jacket and red scarf', voice: '' },
-    people: { lm: { img: '', alt: 'Li Ming, in a navy jacket and red scarf', voice: '', label: 'Li Ming said' }, wl: { img: 'wl-', alt: 'Wang Lan', voice: 'w-', label: 'Wang Lan said', under: 16, lean: 1.06, head: 60, fade: 1, e: [151, 108, 85, 46], m: [166, 152, 56, 36] }, nc: { img: 'nc-', alt: 'A young woman with fair hair and a green backpack', voice: 'nc-', label: 'She said', under: 46, lean: 1.06, e: [138, 71.5, 118.5, 80.5], m: [167, 160.5, 68, 42] } },
+    people: { lm: { img: '', alt: 'Li Ming, in a navy jacket and red scarf', voice: '', label: 'Li Ming said', soft: '74%,transparent 88%' }, wl: { img: 'wl-', alt: 'Wang Lan', voice: 'w-', label: 'Wang Lan said', under: 16, lean: 1.06, head: 60, size: 1.5, soft: '86%,transparent 98%', e: [151, 108, 85, 46], m: [166, 152, 56, 36] }, nc: { img: 'nc-', alt: 'A young woman with fair hair and a green backpack', voice: 'nc-', label: 'She said', under: 16, lean: 1.06, size: 1.4, soft: '86%,transparent 98%', head: 43, cross: 130, e: [147.0, 98.0, 95.0, 51.0], m: [164.0, 159.0, 58.0, 36.0] } },
     noise: 'noise',
     scene: { arrive: [['jet', 'climb'], ['case', 1040, 900], ['pack', 1100, 4200]], meet: [['coat', 1000], ['jet', 'climb']], cut: [[]] },
     fin: ['l24-fin', 'l10-bye'],

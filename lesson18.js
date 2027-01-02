@@ -45,8 +45,9 @@
     bg: 'bg18.jpg', bgAlt: 'A city street at night in light rain, with a supermarket, a small shop and a hospital in the distance', dusk: 0,
     // the whole street, then three closer views cut from the same picture
     places: { street: 'bg18.jpg', super: 'bg18-super.jpg', shop: 'bg18-shop.jpg', hosp: 'bg18-hosp.jpg' },
-    who: { img: 'sa-', plain: 1, they: 1, alt: 'A woman in a beige raincoat under a blue umbrella. You can’t see her face', voice: 'sa-', under: 16, lean: 1.03, back: .4, cross: 92 },
-    people: { sa: { img: 'sa-', plain: 1, alt: 'A woman in a beige raincoat under a blue umbrella. You can’t see her face', voice: 'sa-', under: 16, lean: 1.03, back: .4, cross: 92 }, sb: { img: 'sb-', plain: 1, alt: 'A man in a suit with a briefcase, under a black umbrella. You can’t see his face', voice: 'sb-', under: 16, lean: 1.03, back: .4, cross: 92 }, phone: { none: 1, at: [50, 50], voice: '', alt: '' }, lm: { img: '', alt: 'Li Ming, in a navy jacket and red scarf, out in the rain', voice: '', light: .8 } },
+    view: { s: 1.25, w: 1, q: 1, ar: 0.44444 }, // Jake’s sizes, 2 January: him or her, and the picture’s width in screens. The rest is explained above fit() in lesson.html
+    who: { img: 'sa-', plain: 1, they: 1, alt: 'A woman in a beige raincoat under a blue umbrella. You can’t see her face', voice: 'sa-', under: 16, lean: 1.03, head: 4, cross: 150, back: 0.42484, soft: '86%,transparent 98%', size: 1.3 },
+    people: { sa: { img: 'sa-', plain: 1, alt: 'A woman in a beige raincoat under a blue umbrella. You can’t see her face', voice: 'sa-', under: 16, lean: 1.03, head: 4, cross: 150, back: 0.42484, soft: '86%,transparent 98%', size: 1.3 }, sb: { img: 'sb-', plain: 1, alt: 'A man in a suit with a briefcase, under a black umbrella. You can’t see his face', voice: 'sb-', under: 16, lean: 1.03, head: 2, cross: 140, back: 0.42484, soft: '86%,transparent 98%', size: 1.15 }, phone: { none: 1, at: [50, 50], voice: '', alt: '' }, lm: { img: '', alt: 'Li Ming, in a navy jacket and red scarf, out in the rain', voice: '', light: .8 } },
     noise: 'rain', bed: 'rain-bed', ring: 'ringout',
     scene: { arrive: [], meet: [], cut: [[]] },
     fin: ['l18-fin', 'l18-fin'],

@@ -29,9 +29,10 @@
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M8 9h25l7 6-7 6H8zM40 25H17l-7 6 7 6h23z"/><path d="M24 5v4M24 21v4M24 37v7"/></svg>',
     bg: 'bg14.jpg', bgAlt: 'Further along the street: a hospital on the left, and on the right a bookshop upstairs with a shop below it', dusk: 0,
     // left, top, width, height, as a percentage of bg14.jpg. They fit the whole of l14-hospital-street, 780 wide, with street added below
-    map: { [H]: [0, 20, 37, 35], [B]: [67, 23, 33, 21], [D]: [61, 45, 39, 16] },
+    map: {'去医院': [0, 19.24, 37, 33.66], '去书店': [67, 22.12, 33, 20.2], '去商店': [61, 43.28, 39, 15.39]},
     // under, lean, head, e, m, back and cross are stand-ins, to be replaced by his from the pictures chat. 'point' is his pointing picture, tc-point.png
-    who: { img: 'tc-', alt: 'The teahouse owner, holding a bird in a cage', voice: 'o-', point: 1, under: 16, lean: 1.06, head: 30, e: [135, 63, 125, 55], m: [150, 116, 95, 58], back: .4, cross: 92 },
+    view: { s: 1.25, w: 1, q: 1, ar: 0.44444 }, // Jake’s sizes, 2 January: him or her, and the picture’s width in screens. The rest is explained above fit() in lesson.html
+    who: { img: 'tc-', alt: 'The teahouse owner, holding a bird in a cage', voice: 'o-', point: 1, under: 16, lean: 1.06, head: 94, cross: 172.6, e: [148.0, 138.0, 94.0, 53.0], m: [167.0, 195.0, 61.0, 41.0], box: [-65.0, 0, 520, 455], back: 0.47647, soft: '86%,transparent 98%' },
     noise: 'street',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], []] },
     fin: ['o-14-tea', 'o-14-tea'],

@@ -31,9 +31,10 @@
     can: 'Say what you love doing, and say what you think, even when she doesn’t agree.',
     icon: '<svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#ffd0a0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ffd0a0" fill-opacity=".24" d="M6 20h36v20H6z"/><path d="M6 20l2-9 34-5 1 8zM15 10l5 8M26 8l5 9"/></svg>',
     bg: 'bg22.jpg', bgAlt: 'A cinema with a curved tiled roof in the evening, a poster of the moon over mountains on its left and one of a boat on a lake on its right', dusk: .04,
-    sign: ['电影院', 34, 28, 33, 7],
+    sign: ['电影院', 34, 22.12, 33, 5.53],
+    view: { s: 1.25, w: 1, q: 1, ar: 0.44444 }, // Jake’s sizes, 2 January: him or her, and the picture’s width in screens. The rest is explained above fit() in lesson.html
     // e and m are from Lesson 6. She stands in the open here, so there's nothing in front of her
-    who: { she: 1, img: 'wl-', alt: 'Wang Lan, outside the cinema', voice: 'w-', under: 16, lean: 1.06, head: 60, fade: 1, e: [151, 108, 85, 46], m: [166, 152, 56, 36], back: .6, cross: 131 },
+    who: { she: 1, img: 'wl-', alt: 'Wang Lan, outside the cinema', voice: 'w-', under: 16, lean: 1.06, head: 60, e: [151, 108, 85, 46], m: [166, 152, 56, 36], back: 0.50154, cross: 138, soft: '86%,transparent 98%' },
     noise: 'street',
     scene: { arrive: [], meet: [], cut: [[], [], [], [], []] },
     fin: ['w-22-fin', 'w-22-mine'],
