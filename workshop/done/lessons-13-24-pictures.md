@@ -41,3 +41,7 @@
 - Lesson 21 still has an empty table. A teapot and cup would be nice: see `lessons-19-21-needs.md`.
 - Lesson 18's three close views are enlarged almost three times, so they're softer than the street.
 - `front23.png`, `bg17` as a hotel room and the two `l23-door-` pictures aren't needed.
+
+## Link
+
+https://claude.ai/artifact/5exumR42GN2rj2fjUtQb7K
