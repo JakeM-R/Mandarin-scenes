@@ -43,13 +43,18 @@
 - **17:** you're at a desk in the library, and Li Ming rings you on your laptop, like FaceTime.
 - **23:** he isn't in your room. You open the door, look out and see him.
 
-**How 23 works now (Claude's answer to Jake's point about the room; he hasn't seen it yet).** It's the real door of the menu's room, the one you tap for the lessons, photographed by `workshop/sizing/room_door.py` on a rainy day, shut and open. Beyond it is Lesson 6's corridor, taken from `l6-shut.jpg`. If the room's door changes, run that again, then `art_13_24.py`.
+**How 23 starts (Jake, 2 January, from a screen recording of the menu).** Exactly the menu's own move: you're across your room with the shut door, the coat and the slippers in view. "Someone's knocking." You tap "Open the door" and walk up to it as it swings open, and Li Ming is in the hallway where the lessons would be.
+
+- It's filmed in the menu's real room by `workshop/sizing/room_walk.py`, by day like his recording, at the menu's own speed (1.3 s). Lesson 6's corridor stands outside the door as a wall in the 3D room. 39 steps, 1.3 MB, in `workshop/sizing/walk/`. If the room changes, run it again, then `art_13_24.py`.
+- Li Ming isn't in the film. The page draws him into the doorway at whatever size Jake sets, behind the door as it swings, and the last step is exactly the lesson's picture. The code is `walk` in `inside.js`.
+- **The player can't do this yet.** It needs `walk` from `inside.js`, or the real 3D room. There's no knock sound yet: the page only says it.
+- The lesson file calls it a grey morning. The room is now a bright one, so that line in the picture's description changes.
 
 Every Chinese line and recording stays. Only English text, pictures and `who` change:
 
 | | 17, video call in the library | 23, at your door |
 |---|---|---|
-| Pictures | `l17-library`. Li Ming indoors (`ln-`) inside the screen, cut off at its edges | `w23s.jpg` shut, `w23.jpg` open, `wf23.webp` the frame, drawn over him. `who.shut` already does this |
+| Pictures | `l17-library`. Li Ming indoors (`ln-`) inside the screen, cut off at its edges | The walk to the door, then `w23.jpg`, with `wf23.webp`, the door frame, drawn over him |
 | Opening | "The phone by the bed is ringing." becomes "You're in the library, and your laptop's ringing." | "Li Ming has come to see why you aren't at breakfast." becomes "Someone's knocking." |
 | Other English | The note "No face to help you this time. Only his voice." goes. "It's a bad line" becomes a bad connection: his picture freezes when he mishears you, which keeps the catch. "Pick it up" becomes "Answer" | "In bed" and "Sit up" become "At the door" and "Open the door" |
 | Things | The notebook paper, a pad by the hotel phone, becomes a pad by the laptop | The flask and dumplings aren't shown: he says what they are. The note he left by the bed is pushed under the door |

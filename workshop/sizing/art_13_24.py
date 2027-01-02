@@ -49,14 +49,10 @@ def place(n,src,keep,tall,end=None,back=None,vp=None,**k):
 place('w13','l13-street',1480,2.25,back=1040,vp=(503,1088));place('w18','l18-street-night',1480,2.25,back=1040,vp=(503,1088))
 place('w14','l14-hospital-street',1560,2.25,back=1235,vp=(610,1240));place('w16','l16-platform',1480,2.25,back=1120,vp=(539,1114));place('w22','l22-cinema',1560,2.25,back=1300,vp=(576,1235))
 place('w17','l17-library',1620,2.5,back=900)       # back: the top of the laptop, where the bubble points
-# Lesson 23: the door of the menu's own room (room_door.py), with Lesson 6's hotel corridor beyond it. Two parts of Jake's painting: the wall with the lamp, and plain wall to fill the width
-I=cv2.imread(str(A/'l23-room-open.png'));C=cv2.imread(str(A/'l6-shut.jpg'));X0,X1,Y0,Y1=136,1047,335,2545;z=1.17;rail=1415
-yy,xx=np.meshgrid(np.arange(Y0,Y1,dtype=f32),np.arange(X0,X1,dtype=f32),indexing='ij');sx=(xx-X0)/z;plain=262;sx=np.where(sx<plain,sx,plain+(sx-plain)*.09)
-K=cv2.remap(C,sx.astype(f32),(1050+(yy-rail)/z).astype(f32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(f32)
-K=blur(K,1.2)*np.clip(1-.5*np.exp(-np.minimum(xx-X0,X1-xx)/26),0,1)[...,None]*(.96-.86*np.clip((yy-1750)/480,0,1)**1.3)[...,None];I[Y0:Y1,X0:X1]=K.clip(0,255)
-h,w=I.shape[:2]
+# Lesson 23: the door of the menu's own room, with Lesson 6's corridor beyond it, both from room_walk.py. The walk up to the door ends on exactly this picture
 def longer(I):return grow(I,2200,2.45,2500)[0]
-J=longer(I);save('w23.jpg',J,86);save('w23s.jpg',longer(cv2.imread(str(A/'l23-room-shut.png'))),86);m=np.full((h,w),255,np.uint8);m[Y0:Y1,X0:X1]=0;save('wf23.webp',np.dstack([J,longer(np.dstack([m]*3))[...,0]]),88)
+I=cv2.imread(str(A/'l23-room-open.png'));h,w=I.shape[:2];J=longer(I);m=255-cv2.imread(str(A/'l23-room-gap.png'),0);m[2440:]=m[2440]
+save('w23.jpg',J,88);save('wf23.webp',np.dstack([J,longer(np.dstack([m]*3))[...,0]]),88)
 N['w23']=dict(ar=round(w/J.shape[0],5),part=1,back=round(1500/J.shape[0],5))          # back: level with his chest, which stays put as he grows
 I,J=place('w15','l15-ticket-window-close',1480,2.25,1900,back=1245)
 # the clerk sits inside the window: everything but the opening goes in front of her, and so do the things on the counter

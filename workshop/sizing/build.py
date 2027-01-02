@@ -37,7 +37,7 @@ NEW={'13':dict(set=dict(bg='w13.jpg',map=rects('w13',S13)),view=view('w13'),who=
  '20':dict(set=dict(bg='w19.jpg'),view=view('w19'),who=dict(WL,desk='wf19.webp',back=B19),modes=dict(_=['howmany20'])),
  '21':dict(set=dict(bg='w19.jpg'),view=view('w19'),who=dict(WL,desk='wf19.webp',back=B19),modes=dict(_=['job21'])),
  '22':dict(set=dict(bg='w22.jpg'),view=view('w22'),who=dict(WL,back=M['w22']['back'],cross=138,fade=0),modes=dict(_=['like']),sign=['电影院',34,round(28*M['w22']['part'],2),33,round(7*M['w22']['part'],2)]),
- '23':dict(set=dict(bg='w23.jpg'),view=view('w23'),who=who('pln',230,back=M['w23']['back'],shut='w23s.jpg',desk='wf23.webp'),modes=dict(open=['wrong'],shut=['wrong']),door=1),
+ '23':dict(set=dict(bg='w23.jpg'),view=view('w23'),who=who('pln',230,back=M['w23']['back'],desk='wf23.webp'),modes=dict(start=['wrong'],open=['wrong']),walk=json.loads((HERE/'walk/walk.json').read_text())),
  '24':dict(hall=1,who=dict(pic='body.png',plain=1,soft='74%,transparent 88%'),people=dict(lm=dict(pic='body.png',plain=1,soft='74%,transparent 88%'),wl=dict(WL,fade=0),nc=who('pnc')),modes=dict(lm=['well'],wl=['study'],nc=['areyou']))}
 SET.update({'13':('The waitress on her day off',125,100),'14':('The teahouse owner',120,100),'15':('The ticket clerk',100,100),'16':('The cook, travelling',110,100),'17':('Li Ming calls you in the library',100,100),'18':('Two strangers at night',0,100),'19':('Dinner for four',0,100),
  '20':('Wang Lan at dinner',115,100),'21':('Wang Lan at dinner',115,100),'22':('Wang Lan at the cinema',115,100),'23':('Li Ming at your door',105,100),'24':('The last night',0,121)})
@@ -48,7 +48,7 @@ UI.update({'13':dict(pick=[['talk','Talking'],['tap','Tapping']],see=see(S13,{'�
  '14':dict(pick=[['stand','Standing'],['point','Pointing'],['tap','Tapping']],see=see(S14,{'去医院':'Hospital','去书店':'Bookshop','去商店':'Shop'}),reach=dict(stand=['The cage',179],point=['His hand',228],tap=['His hand',228])),
  '18':dict(pick=[['sa','Woman','s18a',115],['sb','Man','s18b',115]],reach=dict(sa=['Her umbrella',179],sb=['His umbrella',178])),
  '19':dict(pick=[['lm','Li Ming','s19l',100],['wl','Wang Lan','s19w',100],['dr','Driver','s19d',100]]),'20':dict(sk='s20',wk='w20',also='Same sizes as Lesson 21'),'21':dict(sk='s20',wk='w20',also='Same sizes as Lesson 20'),
- '23':dict(pick=[['open','Door open'],['shut','Door shut']],sk='s23b',wk='w23b'),'22':dict(see=[['Moon poster',12.5,13],['Boat poster',75.5,13.5]]),'24':dict(pick=[['lm','Li Ming','s24l',125],['wl','Wang Lan','s24w',115],['nc','Newcomer','s24n',115]])})
+ '23':dict(pick=[['start','The start'],['open','At the door']],still=['start','Tap “Open the door”, then set his size'],sk='s23b',wk='w23b'),'22':dict(see=[['Moon poster',12.5,13],['Boat poster',75.5,13.5]]),'24':dict(pick=[['lm','Li Ming','s24l',125],['wl','Wang Lan','s24w',115],['nc','Newcomer','s24n',115]])})
 page=(R/'lesson.html').read_text()
 for n in(22,23,24):                     # the player doesn't load these yet
     if f'lesson{n}.js' not in page:page=page.replace(f'<script src="lesson{n-1}.js"></script>',f'<script src="lesson{n-1}.js"></script>\n<script src="lesson{n}.js"></script>')
@@ -89,6 +89,8 @@ for f in used:shutil.copy(P/'a'/f,O/'a'/f)
 for b in('','dw-','dr-','ho-','wl-','st-','to-','ck-','lm-','sn-','wt-'):
     for x in('body','eyes1','eyes4','eyes5','mouth2','mouth3','mouth4','mouth5'):shutil.copy(R/'a'/f'{b}{x}.png',O/'a')
 for f in('glass2.png','glass3.png','glass1.webp','bg1.jpg'):shutil.copy(R/'a'/f,O/'a')
+(O/'walk').mkdir()
+for f in(HERE/'walk').glob('*.webp'):shutil.copy(f,O/'walk')      # Lesson 23's walk to the door
 (O/'fonts').mkdir()
 for f in(R/'fonts').glob('*.woff2'):shutil.copy(f,O/'fonts'/f.name)
 (O/'index.html').write_text((HERE/'shell.html').read_text().replace('/*SET*/',json.dumps({l:[*z[:3],UI.get(l,{})] for l,z in SET.items()},ensure_ascii=False)))
