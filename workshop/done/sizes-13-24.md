@@ -6,7 +6,7 @@
 
 ## His sizes
 
-**He finished on 1 January, 3 pm.** Read from `sizes/real`, version 249. Lessons 1 to 12 are unchanged. *Left* means nothing was saved, so it stays where it started.
+**He finished on 2 January, 8 pm** ("Set them all"). Read from `sizes/real`, version 279, with the redraws and both new scenes in. This is the final set. Lessons 1 to 12 are unchanged. *Left* means nothing was saved, so it stays where it started.
 
 | Lesson | Who | Saved as | Person | Saved as | Background |
 |---|---|---|---|---|---|
@@ -14,18 +14,18 @@
 | 14 | Teahouse owner, both poses | `s14` | **125** | `w14` | 100, left |
 | 15 | Ticket clerk | `s15` | **75** | `w15` | **100** |
 | 16 | Cook, travelling | `s16` | **140** | `w16` | 100, left |
-| 17 | Li Ming on the laptop | `s17` | Not set. Starts at 100: his head is 62% of the screen's height | `w17` | Not set |
+| 17 | Li Ming on the laptop | `s17` | **110** (at 100 his head is 62% of the screen's height) | `w17` | 100, left |
 | 18 | Woman | `s18a` | **130** | `w18` | 100, left |
-| 18 | Man | `s18b` | 115, left. **Ask him:** he may not have opened it | | |
+| 18 | Man | `s18b` | 115, left | | |
 | 19 | Li Ming | `s19l` | **100** (`s: .86`) | `w19` | 100, left |
 | 19 | Wang Lan | `s19w` | **105** (`s: .987`) | | |
 | 19 | Driver | `s19d` | 100, left (`s: .82`) | | |
 | 20 and 21 | Wang Lan | `s20` | 115, left | `w20` | 100, left |
-| 22 | Wang Lan | `s22` | **120** | `w22` | 100, left |
-| 23 | Li Ming, indoors | `s23b` | Not set. The old scene's `s23` was 105 | `w23b` | Not set. Ignore `w23` |
-| 24 | Li Ming | `s24l` | **125** | `w24` | **119** |
-| 24 | Wang Lan | `s24w` | 115, left. **Ask him** | | |
-| 24 | Newcomer | `s24n` | **Not set.** He didn't find her: she's behind a button over the sliders | | |
+| 22 | Wang Lan | `s22` | **125** | `w22` | 100, left |
+| 23 | Li Ming, indoors | `s23b` | **110** (`s23`, 105, was the old scene: ignore it) | `w23b` | 100, left (ignore `w23`) |
+| 24 | Li Ming | `s24l` | **125** | `w24` | **117** |
+| 24 | Wang Lan | `s24w` | **150** | | |
+| 24 | Newcomer | `s24n` | **140** | | |
 
 ## What he said, 1 January
 
@@ -67,7 +67,7 @@ Every Chinese line and recording stays. Only English text, pictures and `who` ch
 
 ## The redraws, 1 January, 4 pm
 
-Jake made all of them from `workshop/art/PROMPT-redraws-13-24.md`: clerk, cook, teahouse owner (both poses) and newcomer, as `-simple`, with `-simple-faces`. They're on the page at the same head size as before, so **his sizes still hold**. All match Li Ming now. The clerk's `s15` of 75 was set against the old drawing and looks small: ask him.
+Jake made all of them from `workshop/art/PROMPT-redraws-13-24.md`: clerk, cook, teahouse owner (both poses) and newcomer, as `-simple`, with `-simple-faces`. They're on the page at the same head size as before, so **his sizes still hold**. All match Li Ming now. The clerk's `s15` stays at 75: he was asked about it with the new drawing in, and kept it.
 
 - All in `sizes/real`, beside Lessons 1 to 12. 
 - People start at the same person's size in Lessons 8, 9 and 12, or at about his average. Lesson 24's hall and Li Ming start at his Lesson 1 sizes.
